@@ -3,11 +3,10 @@ window.EXAM = (function () {
   "use strict";
   var MINUTES = 105, PASS = 70, ASLEEP = 120000;
   var ABOUT_THE_TEST = "exam-day";                    // these questions are about the exam, not on it
-  var REPEATS = ["Who declares a dividend?"];         // the common stock lesson asks the same thing
   var LAST = /^(both|neither|(all|none) of (these|the above))$/i;
 
   function key(it) { return it[0] + ":" + it[1]; }
-  // A question is [lesson, number]: 0 to 4 are the lesson's quiz, and "x0", "x1"... are exam-only questions.
+  // A question is [lesson, number]: "x0", "x1"... are exam-only questions. Older saved exams also have 0 to 4, from the lesson's quiz.
   function extra(id) { return (window.EXAM_ONLY || {})[id] || []; }
   function isNew(it) { return typeof it[1] === "string"; }
   function ask(it) { return isNew(it) ? extra(it[0])[Number(it[1].slice(1))] : LESSONS[it[0]].quiz[it[1]]; }
@@ -15,35 +14,25 @@ window.EXAM = (function () {
     for (var i = list.length - 1; i > 0; i--) { var k = Math.floor(rnd() * (i + 1)), t = list[i]; list[i] = list[k]; list[k] = t; }
     return list;
   }
-  function questionsOf(id) {
-    if (id === ABOUT_THE_TEST) return [];
-    return LESSONS[id].quiz.map(function (q, k) { return [id, k]; }).filter(function (it) { return REPEATS.indexOf(ask(it).q) < 0; })
-      .concat(extra(id).map(function (q, k) { return [id, "x" + k]; }));
-  }
+  function questionsOf(id) { return id === ABOUT_THE_TEST ? [] : extra(id).map(function (q, k) { return [id, "x" + k]; }); }      // never the quiz ones: people have seen those
   function pool() { return SECTIONS.reduce(function (all, s) { return all.concat.apply(all, s.lessons.map(questionsOf)); }, []); }
 
-  // One question at a time: from the lesson used least in this exam, then the one with the most questions you haven't had.
-  // Half come from the quizzes and half are exam-only, unless that would repeat a question while an unseen one is left.
+  // One question at a time: an unseen one if any is left, from the lesson used least in this exam, then the one with the most unseen questions.
   function draw(seen, rnd) {
-    function times(it) { return it ? seen[key(it)] || 0 : Infinity; }
+    function times(it) { return seen[key(it)] || 0; }
     var all = [];
     SECTIONS.forEach(function (s) {
-      var want = [Math.floor(s.count / 2 + rnd()), 0];                         // [quiz, exam-only]
-      want[1] = s.count - want[0];
-      var groups = shuffle(s.lessons.map(function (id) {
-        var qs = shuffle(questionsOf(id), rnd).sort(function (a, b) { return times(a) - times(b); });
-        return { taken: 0, kinds: [qs.filter(function (it) { return !isNew(it); }), qs.filter(isNew)] };
-      }), rnd);
-      function best(g) { return Math.min(times(g.kinds[0][0]), times(g.kinds[1][0])); }
-      function fresh(g) { var b = best(g); return g.kinds[0].concat(g.kinds[1]).filter(function (it) { return times(it) === b; }).length; }
+      var groups = shuffle(s.lessons.map(function (id) { return count({ taken: 0, list: shuffle(questionsOf(id), rnd).sort(function (a, b) { return times(a) - times(b); }) }); }), rnd);
+      function count(g) {                                                      // best: how often its least-used question has come up. fresh: how many are like that
+        g.best = g.list.length ? times(g.list[0]) : Infinity;
+        g.fresh = g.list.filter(function (it) { return times(it) === g.best; }).length;
+        return g;
+      }
       for (var n = 0; n < s.count; n++) {
-        groups = groups.filter(function (g) { return best(g) < Infinity; });
-        groups.sort(function (a, b) { return a.taken - b.taken || best(a) - best(b) || fresh(b) - fresh(a); });
-        var g = groups[0], k = want[1] > want[0] || (want[1] === want[0] && rnd() < .5) ? 1 : 0;
-        if (times(g.kinds[k][0]) > times(g.kinds[1 - k][0])) k = 1 - k;
-        want[k] -= 1;
-        g.taken += 1;
-        all.push(g.kinds[k].shift());
+        groups.sort(function (a, b) { return (a.best === b.best ? 0 : a.best - b.best) || a.taken - b.taken || b.fresh - a.fresh; });
+        all.push(groups[0].list.shift());
+        groups[0].taken += 1;
+        count(groups[0]);
       }
     });
     return shuffle(all, rnd).map(function (it) {
@@ -67,6 +56,12 @@ window.EXAM = (function () {
       missed: Object.keys(missed).map(function (id) { return { id: id, count: missed[id], of: asked[id] }; }).sort(function (a, b) { return b.count - a.count; }) };
   }
 
+  // What is kept of a finished exam: the score, right answers by section, and how many questions had come up on an earlier one
+  function record(x, seen, now, minutes) {
+    var g = grade(x.items, x.picks);
+    return { at: now, percent: g.percent, right: g.right, minutes: minutes, parts: g.sections.map(function (s) { return [s.right, s.total]; }), old: x.items.filter(function (it) { return seen[key(it)] > 0; }).length };
+  }
+
   // The clock: "end" is when time runs out; while paused it is null and "left" holds the time.
   function start(seen, rnd, now) {
     var items = draw(seen, rnd);
@@ -88,7 +83,7 @@ window.EXAM = (function () {
         x.items.every(function (it) { return ask(it).a.length === it[2].length; });
     } catch (e) { return false; }
   }
-  return { MINUTES: MINUTES, PASS: PASS, key: key, ask: ask, pool: pool, draw: draw, grade: grade, start: start, left: left, pause: pause, resume: resume, slept: slept, usable: usable };
+  return { MINUTES: MINUTES, PASS: PASS, key: key, ask: ask, pool: pool, draw: draw, grade: grade, record: record, start: start, left: left, pause: pause, resume: resume, slept: slept, usable: usable };
 })();
 
 (function () {
@@ -132,7 +127,7 @@ window.EXAM = (function () {
   function lobby() {
     address("");
     var rules = ["Skip a question or mark it for review, then come back whenever you like.", "Answers and explanations show at the end.", "If you pause or leave, the clock stops and your answers are saved in this browser.",
-      "About half the questions are new and half come from your lesson quizzes. The real exam has different questions, plus 5 that don't count."];
+      "None of these questions are in the lessons, and ten exams go by before one repeats. The real exam has different questions, plus 5 that don't count."];
     var kids = [el("div", { class: "wrap cols" }, [
       el("div", { class: "desk card ready" }, [el("div", {}, [el("h2", {}, "How it works"),
         el("ul", { class: "rules" }, rules.map(function (t) { return el("li", {}, [SIE.icon("check"), el("span", {}, t)]); })),
@@ -140,7 +135,8 @@ window.EXAM = (function () {
         SIE.actor("principal", "point")]),
       el("section", { class: "how", "aria-labelledby": "early" }, [el("h2", { id: "early" }, "Don't feel ready?"),
         el("p", {}, "Take it anyway. Trying questions before you know the answers helps you learn them later."),
-        el("p", {}, "At the end you'll see your weakest topics, with a video and practice questions for each.")])])];
+        el("p", {}, "At the end you'll see your weakest topics, with a video and practice questions for each."),
+        el("p", {}, ["Want a warm-up first? ", el("a", { href: "numbers.html" }, "Go over the numbers to know"), "."])])])];
     if (store.past.length) {
       var rows = store.past.map(function (p) {
         return el("tr", {}, [el("td", {}, new Date(p.at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })),
@@ -259,10 +255,10 @@ window.EXAM = (function () {
     clearInterval(timer);
     var x = store.now, now = Date.now(), g = EXAM.grade(x.items, x.picks);
     EXAM.pause(x, now);
+    var minutes = Math.max(1, Math.round((EXAM.MINUTES * 60000 - x.left) / 60000)), record = EXAM.record(x, store.seen, now, minutes);
     x.items.forEach(function (it) { var k = EXAM.key(it); store.seen[k] = (store.seen[k] || 0) + 1; });
-    var minutes = Math.max(1, Math.round((EXAM.MINUTES * 60000 - x.left) / 60000));
     store.last = { exam: x, late: late, minutes: minutes };
-    store.past = [{ at: now, percent: g.percent, right: g.right, minutes: minutes }].concat(store.past).slice(0, 20);
+    store.past = [record].concat(store.past).slice(0, 20);
     store.now = null;
     save();
     LEARN.change(function (st) { LEARN.count(st, store); LEARN.did(st, "exam", now); });       // every answer counts toward your weak spots

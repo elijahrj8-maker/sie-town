@@ -26,7 +26,7 @@
   function card(title, text, kids) { desk.replaceChildren(el("h2", {}, title), el("p", {}, text), el("div", { class: "row" }, kids)); }
   function open() {
     if (one || mixed) return start();
-    var due = LEARN.due(st, now), n = Math.min(12, due.length), first = LEARN.order()[0];
+    var due = LEARN.due(st, now), n = due.length && LEARN.review(st, bests, now, Math.random).length, first = LEARN.order()[0];
     if (!Object.keys(bests).length && !Object.keys(st.a).length) return card("Nothing to review yet", "Finish your first lesson, and its questions will start coming back here on the right days.", el("a", { class: "btn", href: SIE.link(first) }, "Start the first lesson"));
     if (n && location.hash === "#go") return start();
     if (n) return card(many(n, "question") + " for today", (due.length > n ? "You have " + due.length + " due, and these are the most important. " : "") + "It takes about " + many(Math.max(1, Math.ceil(n / 2)), "minute") + ". Anything you miss comes back until you get it right.", SIE.button("Start today's review", start));
@@ -37,6 +37,8 @@
     el("p", {}, one ? "Questions you missed come first." : mixed ? "A mix of the topics you've had the most trouble with." : "A few questions a day, right before you'd forget them.")]),
     el("div", { class: "wrap cols" }, [desk, el("section", { class: "how", "aria-labelledby": "how" }, [el("h2", { id: "how" }, "Why questions come back"),
       el("p", {}, "Pulling an answer out of your head, then doing it again days later, helps you remember far longer than rereading."),
-      el("p", {}, "A question you know comes back in a week, then two weeks, then a month. One you missed comes back the same day, the next day, then after 3 days, until it sticks.")])]));
+      el("p", {}, "A question you know comes back in a week, then two weeks, then a month. One you missed comes back the same day, the next day, then after 3 days, until it sticks."),
+      el("h2", {}, "Numbers to know"), el("p", {}, "The exam loves limits, percentages and deadlines."), el("a", { class: "btn small plain", href: "numbers.html" }, "See and drill the numbers"),
+      el("h2", { class: "or" }, "Definition cards"), el("p", {}, "Every term in the lessons, on cards you flip."), el("a", { class: "btn small plain", href: "cards.html" }, "Flip some cards")])]));
   open();
 })();

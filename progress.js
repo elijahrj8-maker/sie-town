@@ -8,7 +8,7 @@
   function row(kids) { return el("div", { class: "row" }, kids); }
   function link(href, text, cls) { return el("a", { class: cls || "btn", href: href }, text); }
 
-  // ---------------------------------------------------------------- what to work on, and the three signs you're ready
+  // ---------------------------------------------------------------- what to work on, and the five signs you're ready
   function focus(d) {
     var weak = LEARN.weak(d.st, d.bests, d.now);
     if (weak.length) return card("focus", "Focus on these next", [SIE.focusList(weak.slice(0, 5)), weak.length > 5 ? el("details", {}, [el("summary", {}, "Show " + (weak.length - 5) + " more"), SIE.focusList(weak.slice(5))]) : null,
@@ -21,14 +21,29 @@
     var text = {
       lessons: function (x) { return ["Pass every lesson", x.have + " of " + x.need + " passed"]; },
       weak: function (x) { return ["No topic that needs work", x.done ? "Every topic is in good shape" : x.left ? many(x.left, "topic") + (x.left === 1 ? " needs" : " need") + " work" : d.asked ? "None right now, with more lessons to go" : "Not started"]; },
-      exams: function (x) { return ["Two practice exams in a row at " + LEARN.GOAL + "% or more", last ? x.have + " of " + x.need + ", and your last score was " + last.percent + "%" : "No practice exams yet"]; }
+      exams: function (x) { return ["Two practice exams in a row at " + LEARN.GOAL + "% or more", !last ? "No practice exams yet" : !last.parts ? "Your older exams reused lesson questions, so take a new one" : x.have + " of " + x.need + ", and your last score was " + last.percent + "%"
+        + (last.old > 8 ? ". It repeated " + last.old + " questions, so it needs " + LEARN.REPEATS + "%" : "")]; },
+      parts: function (x) { return ["Every section at " + LEARN.PART + "% or more", x.percent === null ? "Counted over your last two practice exams" : x.done ? "Your lowest is " + SECTIONS[x.low].name + " at " + x.percent + "%" : SECTIONS[x.low].name + " is at " + x.percent + "%"]; },
+      finra: function (x) { return ["FINRA's own practice test at 80% or more", x.right === null ? "Free on finra.org. Count how many you get right" : "You got " + x.right + " of 75 right"]; }
     };
     return card("ready", "Ready for the real exam?", [
       el("ul", { class: "signs" }, r.map(function (x) {
         var t = text[x.kind](x);
-        return el("li", { class: x.done ? "done" : "" }, [el("span", { class: "mark", "aria-hidden": "true" }, x.done ? SIE.icon("check") : null), el("div", {}, [el("b", {}, t[0]), el("p", {}, t[1]), x.kind === "lessons" && !x.done ? SIE.meter(x.have / x.need, t[1], "plain") : null])]);
+        return el("li", { class: x.done ? "done" : "" }, [el("span", { class: "mark", "aria-hidden": "true" }, x.done ? SIE.icon("check") : null), el("div", {}, [el("b", {}, t[0]), el("p", {}, t[1]), x.kind === "lessons" && !x.done ? SIE.meter(x.have / x.need, t[1], "plain") : x.kind === "finra" ? theirs(x.right) : null])]);
       })),
-      el("p", { class: "muted" }, all ? "You've got all three. You look ready!" : "The real exam takes " + PASS + "% to pass. These aren't the real questions, so aim a little higher here.")]);
+      el("p", { class: "muted" }, all ? "You've got all five. That's a strong sign you're ready to book it, though no study site can promise a pass." : "The real exam takes " + PASS + "% to pass. Its questions are different from these, so aim well above that here.")]);
+  }
+  function theirs(right) {                           // FINRA's practice test happens on their site, so the score is typed in here
+    var input = el("input", { type: "number", id: "theirs", "aria-label": "How many you got right, out of 75", min: 0, max: 75, inputmode: "numeric", value: right === null ? null : right }), say = el("p", { role: "status" });
+    return el("form", { class: "theirs", novalidate: "", on: { submit: function (e) {
+      e.preventDefault();
+      var n = input.value.trim() === "" ? NaN : Number(input.value), ok = false;
+      LEARN.change(function (s) { ok = LEARN.official(s, n, Date.now()); if (ok) LEARN.did(s, "finra", Date.now()); });
+      if (!ok) { say.textContent = "Type a number from 0 to 75."; input.focus(); return; }
+      draw();
+      document.getElementById("theirs").focus({ preventScroll: true });
+    } } }, [el("a", { class: "btn small plain", href: SIE.OFFICIAL, target: "_blank", rel: "noopener" }, "Open FINRA's test"),
+      el("span", { class: "score75" }, [el("label", { for: "theirs" }, "I got"), input, "of 75", el("button", { class: "btn small", type: "submit" }, "Save")]), say]);
   }
 
   // ---------------------------------------------------------------- every topic
@@ -158,4 +173,5 @@
   }
   addEventListener("storage", function (e) { if (e.key === null || /^sie-(progress|exam|learn)/.test(e.key)) draw(); });      // changed in another tab
   draw();
+  if (location.hash === "#ready") document.getElementById("ready").closest(".card").scrollIntoView({ block: "center" });
 })();

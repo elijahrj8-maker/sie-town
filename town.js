@@ -4,7 +4,9 @@
   var el = SIE.el, svg = SIE.svg, many = SIE.many, root = document.getElementById("town");
   var NS = ["exchange", "shops", "brokerage", "townhall"], PLACE = ["the Stock Exchange", "Market Street", "the Brokerage", "Town Hall"];
   var GAME = { match: ["Play Term match", "Pair terms with meanings before time runs out"], floor: ["Work a shift on the Trading floor", "Eight customers, one right answer each"],
-    lab: ["Try the Chart lab", "Drag prices and rates, hit the target"], boss: ["Fight a boss", "Right answers hit, wrong ones cost a heart"] };
+    lab: ["Try the Chart lab", "Drag prices and rates, hit the target"], boss: ["Fight a boss", "Right answers hit, wrong ones cost a heart"],
+    sort: ["Play Quick sort", "Three topics, every card to the right pile"], mail: ["Clear the Red flag inbox", "Eight messages. Which ones break a rule?"],
+    desk: ["Take a turn at the Order desk", "Pick the order that does what the customer wants"], math: ["Do some Quick math", "New numbers every time, with help when you're stuck"] };
   var CAST = { mia: "Mia", jax: "Jax", kai: "Kai" };
   var now = Date.now(), st = SIE.state(), bests = SIE.bests(), order = LEARN.order(), exam = SIE.exam();
   var next = LEARN.next(bests), weak = LEARN.weak(st, bests, now), me = SIE.me();
@@ -21,7 +23,10 @@
       var q = Math.min(s.n, 12);
       return ["review.html#go", "review", q ? "Review " + many(q, "question") : "Daily review", s.n > q ? q + " of the " + s.n + " that are due" : q ? "About " + many(Math.max(1, Math.ceil(q / 2)), "minute") : "All caught up"];
     }
-    if (s.kind === "lesson") return [SIE.link(s.id), "play", LESSONS[s.id].title, "Stop " + (order.indexOf(s.id) + 1) + ": a one-minute video and 5 questions"];
+    if (s.kind === "lesson") return [SIE.link(s.id), "play", LESSONS[s.id].title, s.of > 1 ? "Lesson " + (s.have + 1) + " of " + s.of + " for today" : "Stop " + (order.indexOf(s.id) + 1) + ": a one-minute video and 5 questions"];
+    if (s.kind === "numbers") return ["numbers.html#go", "numbers", "Drill the numbers", "Ten limits, percentages and deadlines"];
+    if (s.kind === "finra") return ["progress.html#ready", "exam", "Take FINRA's own practice test", "75 questions, free, on finra.org"];
+    if (s.kind === "examday") return ["numbers.html", "star", "It's exam day. Good luck!", "Bring your ID, arrive early, and answer every question"];
     if (s.kind === "exam") return ["exam.html", "exam", "Take a practice exam", "75 questions in 105 minutes"];
     if (s.kind === "weak") return ["review.html?focus=" + s.id, "alert", "Practice: " + LESSONS[s.id].title, "You missed " + s.missed + " of " + s.of];
     return ["games.html?play=" + s.game, "games", GAME[s.game][0], GAME[s.game][1]];
@@ -29,7 +34,9 @@
   function finished(s) {                             // what you did today, and what comes after it
     var up = s.id ? "Done. Next up: " + LESSONS[s.id].title : "Done";
     if (s.kind === "review") return ["review.html", "check", "Daily review", s.n ? "Done. " + s.n + " more " + (s.n === 1 ? "is" : "are") + " due if you want to keep going" : "Done"];
-    if (s.kind === "lesson") return [SIE.link(s.id), "check", "One new lesson", up];
+    if (s.kind === "lesson") return [s.id ? SIE.link(s.id) : "review.html", "check", s.of > 1 ? "All " + s.of + " lessons for today" : "One new lesson", up];
+    if (s.kind === "numbers") return ["numbers.html", "check", "Drill the numbers", up];
+    if (s.kind === "finra") return ["progress.html#ready", "check", "Take FINRA's own practice test", up];
     if (s.kind === "weak") return ["review.html?focus=" + s.id, "check", "Practice a weak spot", up];
     return s.kind === "exam" ? ["exam.html", "check", "Take a practice exam", up] : ["games.html", "check", "Play a game", up];
   }
@@ -41,7 +48,11 @@
         var t = step(s);
         return el("li", {}, el("a", { href: t[0], class: "step" + (s.done ? " done" : "") + (i === first ? " first" : "") }, [
           el("span", { class: "mark" }, SIE.icon(t[1])), el("span", {}, [el("b", {}, t[2]), el("small", {}, t[3])])]));
-      }))]);
+      })), el("p", { class: "to-plan" }, [SIE.icon("calendar"), el("a", { href: "plan.html" }, countdown())]), el("p", { class: "to-plan" }, [SIE.icon(started ? "cards" : "play"), started ? el("a", { href: "cards.html" }, "Flip some definition cards") : el("a", { href: "how.html" }, "New here? See how it works in two minutes")])]);
+  }
+  function countdown() {                             // the link under today's plan
+    var a = LEARN.agenda(st, bests, now), n = st.plan ? st.plan.end - LEARN.day(now) : 0;
+    return !a ? "Make a day-by-day study plan" : a.over ? "Your exam day has passed. Update your plan" : a.today ? "See your study plan" : many(n, "day") + " until your exam. See the whole plan";
   }
   function hero() {
     var days = LEARN.streak(st, now), passed = order.filter(function (id) { return bests[id] >= SIE.PASS; }).length;
@@ -217,7 +228,7 @@
   root.append(hero(), el("div", { class: "meadow" }, [focus(),
     el("div", { class: "wrap tools" }, [finder(), el("nav", { class: "jump", "aria-label": "Parts of the exam" }, SECTIONS.map(function (s, n) { return el("a", { href: "#part-" + n }, s.name); })), walkers()])]
     .concat(SECTIONS.map(part), el("footer", { class: "wrap" }, [el("p", {}, "Your progress is saved in this browser. You can move it to another one from the Progress page."),
-      el("p", {}, "SIE Town is a study helper and isn't connected to FINRA. Rules change, so check finra.org before exam day.")]))));
+      el("p", {}, el("a", { href: "how.html" }, "How to use SIE Town")), el("p", {}, "SIE Town is a study helper and isn't connected to FINRA. Rules change, so check finra.org before exam day.")]))));
   place();
   addEventListener("resize", place);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);

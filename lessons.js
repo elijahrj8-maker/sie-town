@@ -182,8 +182,7 @@ window.LESSONS = {
     "why": "It requires customer identification and anti-money-laundering programs."
    }
   ],
-  "transcript": "Hop in the time machine! Eight laws, one minute. Hold on tight. 1933. The market has crashed, so new securities must be registered, and buyers get a prospectus. That's the Securities Act. 1934. The Exchange Act. It covers the trading that comes after, and it creates the SEC. 1939. The Trust Indenture Act. Big corporate bonds need a trustee to protect investors. Jump to 1940, for a double. The Investment Company Act sets rules for mutual funds. The Investment Advisers Act makes people who sell advice sign up. 1970. Brokers are going broke, so Congress creates SIPC. It covers up to $500,000 per customer, and up to 250,000 of that can be cash. 1988. Insider traders can owe three times what they made. 2001. The Patriot Act. Know your customers, and watch for dirty money. The exam loves mixing up the first two. So remember. '33 is for new. '34 is for everything after. Time's up! Which law created the SEC? The Exchange Act of 1934.",
-  "new": 1
+  "transcript": "Hop in the time machine! Eight laws, one minute. Hold on tight. 1933. The market has crashed, so new securities must be registered, and buyers get a prospectus. That's the Securities Act. 1934. The Exchange Act. It covers the trading that comes after, and it creates the SEC. 1939. The Trust Indenture Act. Big corporate bonds need a trustee to protect investors. Jump to 1940, for a double. The Investment Company Act sets rules for mutual funds. The Investment Advisers Act makes people who sell advice sign up. 1970. Brokers are going broke, so Congress creates SIPC. It covers up to $500,000 per customer, and up to 250,000 of that can be cash. 1988. Insider traders can owe three times what they made. 2001. The Patriot Act. Know your customers, and watch for dirty money. The exam loves mixing up the first two. So remember. '33 is for new. '34 is for everything after. Time's up! Which law created the SEC? The Exchange Act of 1934."
  },
  "the-fed": {
   "title": "How the Fed moves money",
@@ -459,8 +458,7 @@ window.LESSONS = {
     "why": "Fixed payments buy less as prices climb. People who owe money at a fixed rate actually come out ahead."
    }
   ],
-  "transcript": "Ladies and gentlemen, it's fight night! Two famous economists. One question. What really moves the economy? In the blue corner, Keynes. In the orange corner, Friedman. Keynes says it's spending. Friedman says it's the money supply. In a slump, Keynes wants the government to spend more and cut taxes. Friedman wants money to grow slow and steady. So one calls Congress, and the other calls the Fed. So what counts as money? M1 is what you can spend fast. Cash, checking, and savings. M2 is all of that, plus small CDs and money market funds. When too much money chases too few goods, prices rise. That's inflation. When prices fall, that's deflation. And when prices rise while growth stalls and jobs disappear? That's stagflation, the worst of both. Final round! A recession hits, and the government mails everyone a check. Whose idea was that? Keynes! Spending is his whole thing.",
-  "new": 1
+  "transcript": "Ladies and gentlemen, it's fight night! Two famous economists. One question. What really moves the economy? In the blue corner, Keynes. In the orange corner, Friedman. Keynes says it's spending. Friedman says it's the money supply. In a slump, Keynes wants the government to spend more and cut taxes. Friedman wants money to grow slow and steady. So one calls Congress, and the other calls the Fed. So what counts as money? M1 is what you can spend fast. Cash, checking, and savings. M2 is all of that, plus small CDs and money market funds. When too much money chases too few goods, prices rise. That's inflation. When prices fall, that's deflation. And when prices rise while growth stalls and jobs disappear? That's stagflation, the worst of both. Final round! A recession hits, and the government mails everyone a check. Whose idea was that? Keynes! Spending is his whole thing."
  },
  "financial-statements": {
   "title": "Read a company in 60 seconds",
@@ -738,6 +736,99 @@ window.LESSONS = {
   ],
   "transcript": "A company sells you sneakers once. After that, you can resell them to anybody. Stocks work the same way. The first sale is the primary market. After that it's the secondary market, where investors trade with each other. The company gets nothing. The secondary market has four rooms. First market: listed stocks, on an exchange. Second: unlisted stocks, traded over the counter. Third: listed stocks, but traded over the counter. Fourth: big institutions, trading directly with each other. And some trades happen in the dark. Dark pools are legal private systems where big orders stay hidden until they're done. Why hide? Because if everyone sees a giant buy order coming, the price runs away before it's filled. Quick check. Two pension funds trade directly over an electronic network. Which market? The fourth market."
  },
+ "trading-halts": {
+  "title": "The day the market hits pause",
+  "video": "media/trading-halts.mp4",
+  "poster": "media/trading-halts.jpg",
+  "idea": "Circuit breakers pause the whole market when the S&P 500 falls 7%, 13% or 20% from the day before. Single stocks can be halted too.",
+  "summary": [
+   "Market-wide circuit breakers compare the S&P 500 with the previous day's close. A 7% drop (Level 1) or 13% drop (Level 2) before 3:25 p.m. ET stops trading for 15 minutes. A 20% drop (Level 3) at any time ends trading for the day.",
+   "A single stock can be halted while important news comes out. It's also paused for five minutes when its price moves outside set bands too quickly. The SEC can suspend trading in a stock for up to 10 business days.",
+   "Exchanges such as the NYSE, Nasdaq and Cboe are self-regulatory organizations. They write and enforce rules for their members, under SEC oversight. Cboe is best known for listed options.",
+   "The DTCC's companies clear and settle trades and hold securities electronically. The Options Clearing Corporation (OCC) issues and guarantees listed options."
+  ],
+  "terms": [
+   [
+    "Circuit breaker",
+    "An automatic stop to all U.S. stock trading after a big drop in the S&P 500."
+   ],
+   [
+    "Trading halt",
+    "A temporary stop in one security, often because important news is coming."
+   ],
+   [
+    "Trading suspension",
+    "The SEC stops trading in a stock for up to 10 business days to protect investors."
+   ],
+   [
+    "Cboe",
+    "A self-regulatory exchange best known for listed options."
+   ],
+   [
+    "DTCC",
+    "The company whose units clear and settle U.S. trades and hold securities electronically."
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "At 1:00 p.m. the S&P 500 is 14% below the previous close, and trading already stopped once today at 7%. What happens now?",
+    "a": [
+     "Trading stops for another 15 minutes",
+     "Trading ends for the day",
+     "Trading continues as usual",
+     "Trading stops for 10 days"
+    ],
+    "c": 0,
+    "why": "13% is Level 2: a second 15-minute halt. Only a 20% drop closes the day."
+   },
+   {
+    "q": "Which index do the market-wide circuit breakers follow?",
+    "a": [
+     "The Dow Jones Industrial Average",
+     "The S&P 500",
+     "The Nasdaq Composite",
+     "The Russell 2000"
+    ],
+    "c": 1,
+    "why": "The drop is measured from the S&P 500's previous close."
+   },
+   {
+    "q": "A company is about to announce a merger, and its exchange stops trading in the stock. Why?",
+    "a": [
+     "Because the company broke a law",
+     "To protect the company's profit",
+     "So investors can learn the news first",
+     "Because the stock is worthless"
+    ],
+    "c": 2,
+    "why": "A news halt gives everyone a fair chance to read it."
+   },
+   {
+    "q": "Who can suspend trading in a stock for up to 10 business days?",
+    "a": [
+     "SIPC",
+     "The Federal Reserve",
+     "The SEC",
+     "The transfer agent"
+    ],
+    "c": 2,
+    "why": "The SEC uses it when information about a company looks false or is missing."
+   },
+   {
+    "q": "Cboe, FINRA and the MSRB all belong to which group?",
+    "a": [
+     "Federal agencies",
+     "Self-regulatory organizations",
+     "Clearing corporations",
+     "State regulators"
+    ],
+    "c": 1,
+    "why": "They make rules for their members or their market, and the SEC oversees them."
+   }
+  ],
+  "transcript": "It's ten in the morning, and everything is red. Stocks are falling fast. Then every screen freezes. Nobody unplugged it. The market has brakes, called circuit breakers. They watch the S&P 500, compared with yesterday's close. Down 7%, everything stops for 15 minutes. Down 13%, another 15 minutes. Down 20%, everybody goes home. The market is closed for the day. One stock can get its own pause, too. If big news is coming, the exchange stops it so everybody can read first. If the price jumps too far too fast, it's paused for five minutes. And if something looks fishy, the SEC can shut it off for up to ten business days. So who's in charge here? Exchanges like the New York Stock Exchange, Nasdaq and Cboe police their own members. The D T C C moves the shares and the money. And the O C C stands behind every listed option. Alarm test! It's 11 a.m., and the S&P 500 is down 8%. What happens? A 15 minute break. It passed 7%, but not 13.",
+  "new": 1
+ },
  "ipo": {
   "title": "How a company goes public",
   "video": "media/ipo.mp4",
@@ -1012,7 +1103,99 @@ window.LESSONS = {
     "why": "Coordination runs alongside the SEC filing. Qualification is with the state alone."
    }
   ],
-  "transcript": "We're going public! Can I run a huge ad? Only a tombstone. A what? Like, for a grave? It's a plain ad with just the facts. New issue. How many shares. The price. And who's selling them. No hype. It isn't even an offer. It just points you to the prospectus. It's day one, and the price is sinking! The underwriter can step in and buy. That's a stabilizing bid. At any price? Never above the offering price. A year later, he wants more cash. If the company sells new shares, that's a follow-on offering. The company gets the money, and everyone's slice shrinks. If he sells his own shares, that's a secondary. He gets the money. The company gets nothing. Need money in pieces? File once. Sell whenever it makes sense, for up to three years. That's a shelf registration. Last text. The founder sells two million of his own shares to the public. Who gets the money? The founder. No new shares, so nothing for the company.",
+  "transcript": "We're going public! Can I run a huge ad? Only a tombstone. A what? Like, for a grave? It's a plain ad with just the facts. New issue. How many shares. The price. And who's selling them. No hype. It isn't even an offer. It just points you to the prospectus. It's day one, and the price is sinking! The underwriter can step in and buy. That's a stabilizing bid. At any price? Never above the offering price. A year later, he wants more cash. If the company sells new shares, that's a follow-on offering. The company gets the money, and everyone's slice shrinks. If he sells his own shares, that's a secondary. He gets the money. The company gets nothing. Need money in pieces? File once. Sell whenever it makes sense, for up to three years. That's a shelf registration. Last text. The founder sells two million of his own shares to the public. Who gets the money? The founder. No new shares, so nothing for the company."
+ },
+ "ipo-extras": {
+  "title": "Greenshoe? Wall Street's weirdest names",
+  "video": "media/ipo-extras.mp4",
+  "poster": "media/ipo-extras.jpg",
+  "idea": "A greenshoe lets underwriters sell up to 15% more shares. A free writing prospectus is extra sales material that must lead you to the real prospectus.",
+  "summary": [
+   "A greenshoe, or overallotment option, lets the underwriters buy up to 15% more shares from the issuer at the offering price. They use it when demand is strong. It's named after the Green Shoe Manufacturing Company.",
+   "A free writing prospectus is any written or electronic offer besides the official prospectus, such as slides or an email. It must carry a legend that tells investors how to get the prospectus, and it can't conflict with it. It's generally filed with the SEC.",
+   "Under Rule 145, asking shareholders to approve a merger or reclassification that swaps their securities for new ones counts as an offer. The new securities generally have to be registered.",
+   "Regulation A has two tiers: up to $20 million (Tier 1) or $75 million (Tier 2) in 12 months. Rule 144A lets qualified institutional buyers, which generally have at least $100 million invested in securities, trade unregistered securities with each other. Rule 147 is for buyers in one state."
+  ],
+  "terms": [
+   [
+    "Greenshoe",
+    "The underwriters' option to sell up to 15% more shares than planned. Also called an overallotment option."
+   ],
+   [
+    "Free writing prospectus",
+    "Extra written sales material for a registered offering. It must point investors to the real prospectus."
+   ],
+   [
+    "Rule 145",
+    "Treats a merger or similar deal that swaps your securities for new ones as an offer."
+   ],
+   [
+    "Regulation A",
+    "A smaller public offering of up to $75 million in 12 months, with lighter paperwork."
+   ],
+   [
+    "Legend (prospectus)",
+    "The required notice that tells investors where to get the full prospectus."
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "An IPO is for 2,000,000 shares. What is the most the greenshoe option can add?",
+    "a": [
+     "30,000 shares",
+     "200,000 shares",
+     "300,000 shares",
+     "2,000,000 shares"
+    ],
+    "c": 2,
+    "why": "15% of 2,000,000 is 300,000."
+   },
+   {
+    "q": "An issuer emails investors a slide show about its registered offering. What is the slide show?",
+    "a": [
+     "A tombstone ad",
+     "A red herring",
+     "A free writing prospectus",
+     "An official statement"
+    ],
+    "c": 2,
+    "why": "It's a written offer besides the official prospectus, so it needs the legend."
+   },
+   {
+    "q": "Shareholders vote on a merger that would swap their shares for the buyer's shares. Which rule treats this as an offer?",
+    "a": [
+     "Rule 144",
+     "Rule 145",
+     "Rule 147",
+     "Rule 415"
+    ],
+    "c": 1,
+    "why": "Rule 145 covers mergers, reclassifications and similar swaps."
+   },
+   {
+    "q": "What is the most a company can raise in 12 months under Regulation A, Tier 2?",
+    "a": [
+     "$5 million",
+     "$20 million",
+     "$75 million",
+     "$100 million"
+    ],
+    "c": 2,
+    "why": "Tier 1 is up to $20 million and Tier 2 is up to $75 million."
+   },
+   {
+    "q": "Who can buy in a Rule 144A resale?",
+    "a": [
+     "Any accredited investor",
+     "Residents of one state",
+     "Employees of the issuer",
+     "Qualified institutional buyers"
+    ],
+    "c": 3,
+    "why": "These are institutions that generally have at least $100 million invested in securities."
+   }
+  ],
+  "transcript": "Welcome to What On Earth Is That? Today's topic: going public. Mia, you ready? A greenshoe is something bankers wear on Saint Patrick's Day. Nope! It lets underwriters sell up to 15% more shares if everyone wants in. Green Shoe was the company that did it first. A free writing prospectus is a coupon for a free book. Nice try. It's extra sales material, like a slide show or an email. It has to point you to the real prospectus. Rule 145 says a merger can count as a stock sale. True! Trade your old shares for new ones, and you're buying something. So you get the paperwork. Lightning round. Who can buy? Regulation A, almost anyone, up to 75 million dollars a year. Rule 144A, only giant institutions with 100 million invested. Rule 147, only people in one state. Final question! One million shares are for sale. How many extra can a greenshoe add? Up to 150,000. That's 15%.",
   "new": 1
  },
  "exempt-offerings": {
@@ -2026,7 +2209,99 @@ window.LESSONS = {
     "why": "The issuer adds money over time so it can pay off the bonds."
    }
   ],
-  "transcript": "Mia bought a $1,000 bond. The bill says $1,015. Somebody call a detective. Clue one. The bond pays 6%, so that's $30 twice a year. Clue two. The last payment was three months ago. Clue three. The seller owned it for those three months. Case closed! He earned $15, so Mia pays him. It's called accrued interest. Did Mia lose money? No. Three months later, she gets the full $30. Subtract the 15 she paid. She keeps 15, for exactly the three months she owned it. How do you count the days? Corporate and muni bonds pretend every month has 30 days, and every year has 360. Treasuries use the real calendar. Two more things hide in the fine print. The CUSIP is the bond's ID, like a license plate. A sinking fund is cash the company sets aside to pay the bond off. It's safer for you, but it can end your bond early. One more case. You sell a bond two months after its last payment. Do you lose that interest? No. The buyer pays it to you.",
+  "transcript": "Mia bought a $1,000 bond. The bill says $1,015. Somebody call a detective. Clue one. The bond pays 6%, so that's $30 twice a year. Clue two. The last payment was three months ago. Clue three. The seller owned it for those three months. Case closed! He earned $15, so Mia pays him. It's called accrued interest. Did Mia lose money? No. Three months later, she gets the full $30. Subtract the 15 she paid. She keeps 15, for exactly the three months she owned it. How do you count the days? Corporate and muni bonds pretend every month has 30 days, and every year has 360. Treasuries use the real calendar. Two more things hide in the fine print. The CUSIP is the bond's ID, like a license plate. A sinking fund is cash the company sets aside to pay the bond off. It's safer for you, but it can end your bond early. One more case. You sell a bond two months after its last payment. Do you lose that interest? No. The buyer pays it to you."
+ },
+ "yield-to-worst": {
+  "title": "Always plan for the worst yield",
+  "video": "media/yield-to-worst.mp4",
+  "poster": "media/yield-to-worst.jpg",
+  "idea": "Yield to worst is the lowest yield you could get without a default. For a callable bond that costs more than par, that's usually the yield to call.",
+  "summary": [
+   "Yield to call assumes the issuer calls the bond on the first possible date. Yield to maturity assumes you hold it to the end. Yield to worst is the lowest of all the possible yields, not counting a default.",
+   "Premium bond (price above par): coupon > current yield > yield to maturity > yield to call. The extra you paid is lost over a shorter time if the bond is called.",
+   "Discount bond (price below par): the order flips. Coupon < current yield < yield to maturity < yield to call. Being called early helps you, because you get par sooner.",
+   "A put bond lets the investor sell it back to the issuer, usually at par, on set dates. That protects the investor when rates rise, so put bonds pay a little less. Callable bonds pay a little more, because the call helps the issuer."
+  ],
+  "terms": [
+   [
+    "Yield to worst",
+    "The lowest yield a bond can pay if the issuer doesn't default. Compare every call date and maturity."
+   ],
+   [
+    "Put bond",
+    "A bond the investor can sell back to the issuer early, usually at par."
+   ],
+   [
+    "Callable bond",
+    "A bond the issuer can pay off early, usually after rates fall."
+   ],
+   [
+    "Premium bond",
+    "A bond that costs more than par because its coupon is higher than current rates."
+   ],
+   [
+    "First call date",
+    "The earliest day an issuer can call a bond."
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "A callable bond is selling at a premium. What is its yield to worst most likely to be?",
+    "a": [
+     "Its coupon rate",
+     "Its current yield",
+     "Its yield to maturity",
+     "Its yield to call"
+    ],
+    "c": 3,
+    "why": "On a premium bond, an early call leaves the least time to earn back the extra you paid."
+   },
+   {
+    "q": "A callable bond is selling below par. Which yield is the highest?",
+    "a": [
+     "Coupon rate",
+     "Current yield",
+     "Yield to maturity",
+     "Yield to call"
+    ],
+    "c": 3,
+    "why": "On a discount bond, a call gives you the gain sooner, so yield to call is the highest."
+   },
+   {
+    "q": "Interest rates jump. Which bond lets the investor get par back early?",
+    "a": [
+     "A callable bond",
+     "A put bond",
+     "A zero-coupon bond",
+     "A debenture"
+    ],
+    "c": 1,
+    "why": "The put feature belongs to the investor. They can take the money and buy a bond that pays more."
+   },
+   {
+    "q": "Compared with a similar bond that can't be called, a callable bond usually has what?",
+    "a": [
+     "A lower yield",
+     "A government guarantee",
+     "A longer rating",
+     "A higher yield"
+    ],
+    "c": 3,
+    "why": "Investors want extra pay for the risk that it's called."
+   },
+   {
+    "q": "What does yield to worst leave out?",
+    "a": [
+     "The first call date",
+     "The maturity date",
+     "The price paid",
+     "The chance of a default"
+    ],
+    "c": 3,
+    "why": "It's the lowest yield if the issuer pays as promised."
+   }
+  ],
+  "transcript": "This is Principal Grim. He plans for the worst. He wears a raincoat on sunny days. He'd be great at buying bonds. Here's one. It pays 6%, but it costs 1,080 dollars, because rates have dropped. Oh, and the company can call it, meaning pay it off early, in just three years. What will he really earn? The coupon says 6%. The current yield says about 5.6. Hold it all ten years, and it's 5. But if they call it in three, it's just 3.2. Why so low? He paid 80 dollars extra, and only has three years to make it back. So assume the worst. Look at every way it could end, pick the lowest number, and that's the yield to worst. If you can live with that, buy it. There's a cheerful version, too. With a callable bond, the company can end it early. With a put bond, you can. If rates jump, you hand it back for your full thousand. A callable bond costs more than par. Which yield is the lowest? Yield to call. Less time to earn back the extra you paid.",
   "new": 1
  },
  "ratings-and-calls": {
@@ -2303,8 +2578,7 @@ window.LESSONS = {
     "why": "Primary dealers also trade with the New York Fed when it carries out monetary policy."
    }
   ],
-  "transcript": "Do I hear four percent? Four ten! Four fifteen! Going once, going twice, sold! That's pretty much how the government borrows money. The Treasury wants the lowest rate it can get, so it lines up the bids. Bank A will take 4.10. Fund B, 4.15. Bank C, 4.20. Fund D wants 4.30. It starts at the top, and once the bonds are gone, that's it. Fund D goes home with nothing. Now the twist. Every winner gets the same rate, the highest one that won. Bank A asked for 4.10, and gets 4.20. So does Fund B. So does Bank C. And what about you? Big firms make competitive bids. They name a rate, and they might lose. You'd make a noncompetitive bid. You take whatever rate wins, and your order gets filled, up to $10 million. Going once, going twice! You want a Treasury bill, and you'll take any rate. Which bid? Noncompetitive! Sold, to you.",
-  "new": 1
+  "transcript": "Do I hear four percent? Four ten! Four fifteen! Going once, going twice, sold! That's pretty much how the government borrows money. The Treasury wants the lowest rate it can get, so it lines up the bids. Bank A will take 4.10. Fund B, 4.15. Bank C, 4.20. Fund D wants 4.30. It starts at the top, and once the bonds are gone, that's it. Fund D goes home with nothing. Now the twist. Every winner gets the same rate, the highest one that won. Bank A asked for 4.10, and gets 4.20. So does Fund B. So does Bank C. And what about you? Big firms make competitive bids. They name a rate, and they might lose. You'd make a noncompetitive bid. You take whatever rate wins, and your order gets filled, up to $10 million. Going once, going twice! You want a Treasury bill, and you'll take any rate. Which bid? Noncompetitive! Sold, to you."
  },
  "yield-curve": {
   "title": "The line that spooks Wall Street",
@@ -2580,7 +2854,99 @@ window.LESSONS = {
     "why": "Competitive sales are common for general obligation bonds."
    }
   ],
-  "transcript": "Town tour! Stop one. This street just got a brand new sidewalk. Who pays for it? Only the homes on this street. That's a special assessment bond. Stop two. The town built a factory for a private company. Who pays this time? The company does, with its rent. That's an industrial development bond. So check the company's credit, not the town's. Stop three. The school fund might run short, and the state says, we'd probably help. Is that a promise? Morally, yes. Legally, no. That's a moral obligation bond. So who checks that a bond is real? A lawyer, called the bond counsel. Is the bond valid? Is the interest tax free? If so, the lawyer signs a legal opinion. And read it, because some munis are taxable. Last stop. How does a town pick its underwriter? It can take bids, and the lowest cost wins. That's competitive, and common for general obligation bonds. Or it picks one firm and works out a deal. That's negotiated, and common for revenue bonds. Your turn. New street lights, paid for only by the shops on Main Street. Which bond is it? Special assessment. Only the people who benefit pay.",
+  "transcript": "Town tour! Stop one. This street just got a brand new sidewalk. Who pays for it? Only the homes on this street. That's a special assessment bond. Stop two. The town built a factory for a private company. Who pays this time? The company does, with its rent. That's an industrial development bond. So check the company's credit, not the town's. Stop three. The school fund might run short, and the state says, we'd probably help. Is that a promise? Morally, yes. Legally, no. That's a moral obligation bond. So who checks that a bond is real? A lawyer, called the bond counsel. Is the bond valid? Is the interest tax free? If so, the lawyer signs a legal opinion. And read it, because some munis are taxable. Last stop. How does a town pick its underwriter? It can take bids, and the lowest cost wins. That's competitive, and common for general obligation bonds. Or it picks one firm and works out a deal. That's negotiated, and common for revenue bonds. Your turn. New street lights, paid for only by the shops on Main Street. Which bond is it? Special assessment. Only the people who benefit pay."
+ },
+ "taxable-munis": {
+  "title": "The tax-free bond that wasn't",
+  "video": "media/taxable-munis.mp4",
+  "poster": "media/taxable-munis.jpg",
+  "idea": "Most municipal interest is free of federal tax, but some munis are taxable, some trigger the AMT, and selling any of them at a profit is taxed.",
+  "summary": [
+   "Some municipal bonds are taxable because the project doesn't qualify for the federal tax break. They pay higher rates. Build America Bonds, issued in 2009 and 2010, are a well-known example.",
+   "Private activity bonds mainly help a private company or user. Their interest may count toward the alternative minimum tax (AMT), a second way of figuring tax that some higher earners must use.",
+   "Tax-free munis suit investors in high tax brackets, in regular taxable accounts. They're a poor fit for an IRA or a pension fund, which already has its own tax break.",
+   "Short-term municipal notes cover a gap until money arrives: TANs (taxes), RANs (other revenue), BANs (a future bond) and TRANs (both taxes and revenue). Investors can read official statements and see trade prices for free on EMMA, the MSRB's website."
+  ],
+  "terms": [
+   [
+    "Taxable muni",
+    "A municipal bond whose interest is taxed, usually because the project doesn't qualify for the tax break."
+   ],
+   [
+    "Private activity bond",
+    "A municipal bond that mainly helps a private company. Its interest may count for the AMT."
+   ],
+   [
+    "AMT",
+    "The alternative minimum tax. A second tax calculation that some higher earners must use."
+   ],
+   [
+    "Anticipation notes",
+    "Short-term municipal debt repaid from money on its way: TANs, RANs and BANs."
+   ],
+   [
+    "EMMA",
+    "The MSRB's free website with municipal bond documents and trade prices."
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "Which investor gets the least benefit from a tax-free municipal bond?",
+    "a": [
+     "A doctor in the top tax bracket",
+     "A married couple with high incomes",
+     "A business owner with a taxable account",
+     "A pension fund"
+    ],
+    "c": 3,
+    "why": "A pension fund doesn't pay tax on its earnings, so it gives up yield for nothing."
+   },
+   {
+    "q": "A customer sells a tax-free municipal bond for more than they paid. What is taxed?",
+    "a": [
+     "The profit from the sale",
+     "All the interest received",
+     "The bond's full price",
+     "Nothing"
+    ],
+    "c": 0,
+    "why": "Only the interest is tax free. A capital gain is still taxable."
+   },
+   {
+    "q": "A city sells short-term notes that it will repay when a new long-term bond is issued. What are they?",
+    "a": [
+     "TANs",
+     "BANs",
+     "RANs",
+     "STRIPS"
+    ],
+    "c": 1,
+    "why": "A BAN is a bond anticipation note."
+   },
+   {
+    "q": "Which bond's interest is most likely to count toward the AMT?",
+    "a": [
+     "A school district GO bond",
+     "A private activity bond",
+     "A Treasury bond",
+     "A Build America Bond"
+    ],
+    "c": 1,
+    "why": "Bonds that mainly help private companies can trigger the AMT."
+   },
+   {
+    "q": "Where can an investor read a muni's official statement for free?",
+    "a": [
+     "EDGAR",
+     "EMMA",
+     "BrokerCheck",
+     "OFAC"
+    ],
+    "c": 1,
+    "why": "The MSRB runs EMMA. EDGAR is the SEC's site for company filings."
+   }
+  ],
+  "transcript": "I bought municipal bonds so I'd never pay tax on them. So what is this letter from the IRS? Most munis are free of federal tax. But three surprises are hiding out there. Door one, a muni that's simply taxable. Some projects don't qualify for the tax break. Door two, a bond that helps a private company. Its interest can count for a special tax called the A M T. Door three, selling at a profit. The interest is tax free. The profit isn't. Then why would anyone buy a taxable one? It pays more. And some buyers don't pay tax anyway, like a pension fund or an IRA. A tax break does nothing for them. Towns also need quick cash, so they sell short notes. A TAN is paid back with taxes. A RAN, with other revenue. And a BAN, with a bigger bond that's coming soon. Want the details on any of them? Look it up for free on EMMA, the municipal market's website. So. Which bond belongs in my IRA? The taxable one. An IRA already has its own tax break.",
   "new": 1
  },
  "money-market": {
@@ -2951,6 +3317,99 @@ window.LESSONS = {
   ],
   "transcript": "Two funds. Same stocks. Same returns. But one investor retires with $90,000 less. Fees did that. Watch it happen. Put in $50,000 at 7%. With a tiny yearly fee, it grows to about $370,000. With a fee of about 1.1%, it stops near $277,000. Sales charges come in classes. Class A: pay up front. Class B: pay when you leave, and it shrinks each year. Class C: a smaller fee, every single year. Class A has a bonus. Invest more, and more, and the charge drops. Those levels are called breakpoints. So here's the violation. Your customer is about to invest $49,000, and the next level starts at $50,000. If you don't tell them, that's a breakpoint sale. Not allowed. Quick check. You're investing a big lump sum for 20 years. Which class usually wins? Class A. One discounted charge, then low yearly costs."
  },
+ "fund-discounts": {
+  "title": "How to pay less for a mutual fund",
+  "video": "media/fund-discounts.mp4",
+  "poster": "media/fund-discounts.jpg",
+  "idea": "Breakpoints lower a fund's sales charge when you invest more. A letter of intent counts money you promise to add, and rights of accumulation count what you already have.",
+  "summary": [
+   "A breakpoint is an amount at which the front-end sales charge drops. $48,000 at 5.75% costs $2,760, but $50,000 at 4.5% costs only $2,250. Encouraging a customer to invest just below a breakpoint without telling them is a violation called a breakpoint sale.",
+   "A letter of intent (LOI) gives the discount now if the investor promises to reach the breakpoint within 13 months. It can be backdated up to 90 days. If they don't make it, they owe the higher charge. It doesn't force them to invest.",
+   "Rights of accumulation (ROA) count what the investor already owns, plus the new purchase. There's no time limit. Members of a household can often combine accounts.",
+   "The expense ratio is a fund's yearly operating costs divided by its average net assets. It covers management fees, 12b-1 fees and administration, and it comes out of the fund every year. Sales charges are separate."
+  ],
+  "terms": [
+   [
+    "Rights of accumulation",
+    "Your existing fund holdings count toward a breakpoint. No time limit."
+   ],
+   [
+    "Expense ratio",
+    "A fund's yearly operating costs as a percentage of its average net assets."
+   ],
+   [
+    "Breakpoint sale",
+    "Letting a customer buy just under a breakpoint without telling them. It's a violation."
+   ],
+   [
+    "Backdating (LOI)",
+    "A letter of intent can count purchases made up to 90 days earlier."
+   ],
+   [
+    "Management fee",
+    "What a fund pays its adviser. Usually the largest part of the expense ratio."
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "An investor signs a letter of intent. How long do they have to reach the breakpoint?",
+    "a": [
+     "12 months",
+     "13 months",
+     "24 months",
+     "90 days"
+    ],
+    "c": 1,
+    "why": "It can also be backdated up to 90 days."
+   },
+   {
+    "q": "A representative tells a customer to invest $49,900, without mentioning that the sales charge drops at $50,000. What is this?",
+    "a": [
+     "A breakpoint sale",
+     "A letter of intent",
+     "Selling away",
+     "A no-load sale"
+    ],
+    "c": 0,
+    "why": "Reps must tell customers about breakpoints they're close to."
+   },
+   {
+    "q": "What does a fund's expense ratio include?",
+    "a": [
+     "The front-end sales charge",
+     "Management and 12b-1 fees",
+     "The investor's income taxes",
+     "The surrender charge"
+    ],
+    "c": 1,
+    "why": "It covers yearly operating costs. Sales charges are separate."
+   },
+   {
+    "q": "A customer has $60,000 in a fund family and adds $40,000. Which feature gives them the $100,000 breakpoint?",
+    "a": [
+     "Rights of accumulation",
+     "Forward pricing",
+     "A contingent deferred sales charge",
+     "Dollar cost averaging"
+    ],
+    "c": 0,
+    "why": "The new purchase is added to what they already own."
+   },
+   {
+    "q": "Why does a 1% expense ratio matter so much over time?",
+    "a": [
+     "It's paid once, at the start",
+     "It's added to the fund's NAV",
+     "It's refunded when you sell",
+     "It's taken every year from a growing balance"
+    ],
+    "c": 3,
+    "why": "The cost repeats every year, and the lost money can't grow."
+   }
+  ],
+  "transcript": "I never pay full price. Not for soup, not for shoes, and not for mutual funds. Watch and learn, Milo. Coupon one, the breakpoint. Buy more, pay a lower percent. Put in 48,000 at 5.75%, and the charge is 2,760 dollars. Put in 50,000 at 4.5%, and it's 2,250. More invested, smaller bill! A broker who lets you stop just short of a breakpoint without telling you is breaking the rules. Coupon two and coupon three. A letter of intent is a promise about the future. Say you'll reach the breakpoint within 13 months, and you get the lower charge today. Rights of accumulation look at the past. What you already own counts, and it never runs out. Last, the price you pay every year. That's the expense ratio. On 10,000 dollars, a 1% fund costs 100 dollars a year. An index fund at five hundredths of a percent costs 5. Pop quiz, Milo. I own 40,000 in a fund, and I'm adding 10,000. The breakpoint is 50. Do I get the discount? Yes! Rights of accumulation. Now, about that soup.",
+  "new": 1
+ },
  "etfs-and-friends": {
   "title": "ETFs vs everything else",
   "video": "media/etfs-and-friends.mp4",
@@ -3135,6 +3594,99 @@ window.LESSONS = {
   ],
   "transcript": "Tess owns part of a mall, two hospitals and 40 apartment buildings. She's never fixed a toilet. She owns a REIT. It collects rent, pays out at least 90% of its taxable income to shareholders, and in return, skips corporate tax on it. Three types. Equity REITs own the buildings. Mortgage REITs lend the money. Hybrids do both. Hedge funds are a different planet. Wealthy investors only. They borrow, bet against stocks, and take big swings. And your money can be locked up for years. They charge like it, too. It's called two and twenty. On a million dollars that earns 10%, you pay 2% just for being there, plus 20% of the profit. That's $40,000. Quick check. Which one passes losses through to investors: a REIT, or a limited partnership? The partnership. REITs pass income, never losses."
  },
+ "reit-types": {
+  "title": "REIT hunters: three ways to own a mall",
+  "video": "media/reit-types.mp4",
+  "poster": "media/reit-types.jpg",
+  "idea": "Listed REITs trade on an exchange. Registered non-listed REITs file with the SEC but are hard to sell. Private REITs do neither.",
+  "summary": [
+   "Listed REITs are registered with the SEC and trade on an exchange, so they're liquid and their price is easy to see.",
+   "Registered non-listed (non-traded) REITs file reports with the SEC but don't trade on an exchange. They're hard to sell, hard to value, and often have high upfront fees. Some pay investors with borrowed money or other investors' money.",
+   "Private REITs are sold in exempt offerings, usually to accredited or institutional investors. They don't file regular reports with the SEC and are very hard to sell.",
+   "Equity REITs own property and earn rent. Mortgage REITs own loans and earn interest, so they're sensitive to interest rates. Hybrid REITs do both. A REIT must have at least 75% of its assets in real estate, cash and government securities, get at least 75% of its income from real estate, and pay out at least 90% of its taxable income."
+  ],
+  "terms": [
+   [
+    "Listed REIT",
+    "A REIT that trades on an exchange. Easy to buy, sell and price."
+   ],
+   [
+    "Registered non-listed REIT",
+    "Files with the SEC but doesn't trade on an exchange, so it's hard to sell."
+   ],
+   [
+    "Private REIT",
+    "Sold in a private offering, with no regular SEC reports."
+   ],
+   [
+    "Equity REIT",
+    "Owns property and earns rent."
+   ],
+   [
+    "Mortgage REIT",
+    "Owns real estate loans and earns interest."
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "Which REIT files reports with the SEC but doesn't trade on an exchange?",
+    "a": [
+     "A listed REIT",
+     "A private REIT",
+     "A registered non-listed REIT",
+     "A mortgage REIT"
+    ],
+    "c": 2,
+    "why": "It's registered, so it files. It isn't listed, so it's hard to sell."
+   },
+   {
+    "q": "A customer wants real estate income but may need the money soon. Which is the best fit?",
+    "a": [
+     "A private REIT",
+     "A non-listed REIT",
+     "A listed equity REIT",
+     "A real estate limited partnership"
+    ],
+    "c": 2,
+    "why": "Only the listed REIT can be sold quickly at a clear price."
+   },
+   {
+    "q": "How does a mortgage REIT earn most of its money?",
+    "a": [
+     "Interest on real estate loans",
+     "Rent from tenants",
+     "Selling houses",
+     "Property tax refunds"
+    ],
+    "c": 0,
+    "why": "Equity REITs collect rent. Mortgage REITs collect interest."
+   },
+   {
+    "q": "What is a common warning about non-traded REITs?",
+    "a": [
+     "Unlimited liability for investors",
+     "Prices that change every second",
+     "High upfront fees and few ways to sell",
+     "No connection to real estate"
+    ],
+    "c": 2,
+    "why": "They can be hard to sell and hard to value."
+   },
+   {
+    "q": "At least how much of a REIT's assets must be in real estate, cash and government securities?",
+    "a": [
+     "50%",
+     "75%",
+     "90%",
+     "100%"
+    ],
+    "c": 1,
+    "why": "The 75% test is about what it owns. The 90% rule is about what it pays out."
+   }
+  ],
+  "transcript": "Dad has five thousand dollars, and wants to own a shopping mall. On today's show, three REITs. Which one will he pick? Number one, the listed REIT. It trades on an exchange, so he can sell it any day the market's open. It files reports with the SEC, and it's easy to sell. Number two, registered, but not listed. It files with the SEC too, but there's no exchange. He could be stuck for years, and the fees up front can be steep. Number three, the private REIT. No SEC reports, and usually only for wealthy, accredited investors. One more choice. What does it own? An equity REIT owns the buildings, and collects rent. A mortgage REIT owns the loans, and collects interest. Decision time! Dad might need his money next month. Which one? The listed one. It's the only one he can sell in a hurry.",
+  "new": 1
+ },
  "limited-partnerships": {
   "title": "The silent partner",
   "video": "media/limited-partnerships.mp4",
@@ -3317,8 +3869,7 @@ window.LESSONS = {
     "why": "The area is proven, but the new wells aren't yet."
    }
   ],
-  "transcript": "Psst. Want to get rich? Let's drill right here! Hold on. There are three kinds of oil programs. Exploratory, also called wildcat. You drill where nobody's found oil. It's usually dry, but a hit pays big. Developmental. You drill next to wells that already work. Better odds, smaller prize. Income. You buy wells that are already pumping. That's the safest one. Why do wealthy people like these? Tax breaks. The cost of drilling, like labor and fuel, can often be deducted right away. Depletion is for oil that's been used up. Depreciation is for machines that wear out. And it's not only oil. Some programs buy planes and computers, and rent them out. Some buy raw land. No rent, no depreciation, just waiting. And some build low-income housing, for the tax credits. They all have the same catch. They're really hard to sell. So never use money you'll need soon. Last one. Which oil program has the most risk, and the biggest possible payday? Exploratory. The wildcat.",
-  "new": 1
+  "transcript": "Psst. Want to get rich? Let's drill right here! Hold on. There are three kinds of oil programs. Exploratory, also called wildcat. You drill where nobody's found oil. It's usually dry, but a hit pays big. Developmental. You drill next to wells that already work. Better odds, smaller prize. Income. You buy wells that are already pumping. That's the safest one. Why do wealthy people like these? Tax breaks. The cost of drilling, like labor and fuel, can often be deducted right away. Depletion is for oil that's been used up. Depreciation is for machines that wear out. And it's not only oil. Some programs buy planes and computers, and rent them out. Some buy raw land. No rent, no depreciation, just waiting. And some build low-income housing, for the tax credits. They all have the same catch. They're really hard to sell. So never use money you'll need soon. Last one. Which oil program has the most risk, and the biggest possible payday? Exploratory. The wildcat."
  },
  "annuities": {
   "title": "A paycheck that never quits",
@@ -3502,7 +4053,99 @@ window.LESSONS = {
     "why": "It's a yardstick, not a promise."
    }
   ],
-  "transcript": "Last month my check was $500. This month it's 520. Did I win something? No, Grandma. You own a variable annuity. While you paid in, you bought accumulation units. When you retired, they turned into annuity units. That number is locked for good. But what each unit is worth can change every month. So what moves it? The insurer picks a target return. It's called the AIR. Let's say 4%. Beat the target, and the next check goes up. Match it, and nothing changes. Miss it, and the check goes down. Here's the sneaky part. In January the fund makes 8%. Up goes the check. In February, 4%. Same check. In March, 3%. She still made money, but her check drops, because 3 is less than 4. So it isn't about making money. It's about beating the target! You got it, Grandma. Last one. The target is 5%, and the fund earns 4. What happens to the check? It goes down. 4 is less than 5.",
+  "transcript": "Last month my check was $500. This month it's 520. Did I win something? No, Grandma. You own a variable annuity. While you paid in, you bought accumulation units. When you retired, they turned into annuity units. That number is locked for good. But what each unit is worth can change every month. So what moves it? The insurer picks a target return. It's called the AIR. Let's say 4%. Beat the target, and the next check goes up. Match it, and nothing changes. Miss it, and the check goes down. Here's the sneaky part. In January the fund makes 8%. Up goes the check. In February, 4%. Same check. In March, 3%. She still made money, but her check drops, because 3 is less than 4. So it isn't about making money. It's about beating the target! You got it, Grandma. Last one. The target is 5%, and the fund earns 4. What happens to the check? It goes down. 4 is less than 5."
+ },
+ "variable-life": {
+  "title": "Life insurance that plays the market",
+  "video": "media/variable-life.mp4",
+  "poster": "media/variable-life.jpg",
+  "idea": "Variable life insurance puts its cash value in investments, so it's a security. A 1035 exchange lets you swap certain policies without paying tax now.",
+  "summary": [
+   "Term insurance covers a set number of years and builds no cash value. Whole life lasts for life and builds cash value at a guaranteed rate. Variable life lasts for life too, but its cash value goes into a separate account and can rise or fall.",
+   "Variable life has a guaranteed minimum death benefit as long as premiums are paid. Its cash value isn't guaranteed. It's sold with a prospectus, and the seller needs both a securities registration and a state insurance license.",
+   "Variable universal life adds flexible premiums. The owner can change how much and when they pay, as long as there's enough cash value to keep the policy going.",
+   "A Section 1035 exchange delays tax on these swaps: life to life, life to annuity, and annuity to annuity. An annuity can't be swapped tax free for life insurance. A new policy may bring new surrender charges, so the swap has to make sense for the customer."
+  ],
+  "terms": [
+   [
+    "Variable life insurance",
+    "Lifetime coverage whose cash value is invested in a separate account. It's a security."
+   ],
+   [
+    "Term insurance",
+    "Coverage for a set number of years, with no cash value."
+   ],
+   [
+    "1035 exchange",
+    "A swap of insurance or annuity contracts with no tax due now."
+   ],
+   [
+    "Cash value",
+    "The savings part of a permanent life insurance policy."
+   ],
+   [
+    "Variable universal life",
+    "Variable life with flexible premiums."
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "What is guaranteed in a variable life policy when premiums are paid?",
+    "a": [
+     "A minimum cash value",
+     "A fixed rate of return",
+     "A yearly dividend",
+     "A minimum death benefit"
+    ],
+    "c": 3,
+    "why": "The cash value depends on the investments in the separate account."
+   },
+   {
+    "q": "Which exchange does NOT qualify as tax free under Section 1035?",
+    "a": [
+     "Life insurance to annuity",
+     "Annuity to life insurance",
+     "Annuity to annuity",
+     "Life insurance to life insurance"
+    ],
+    "c": 1,
+    "why": "You can move from life insurance to an annuity, but not back."
+   },
+   {
+    "q": "What does a person need in order to sell variable life insurance?",
+    "a": [
+     "Only an insurance license",
+     "Only a securities registration",
+     "A securities registration and an insurance license",
+     "Only a passing SIE score"
+    ],
+    "c": 2,
+    "why": "It's both an insurance product and a security."
+   },
+   {
+    "q": "Why is variable life insurance a security, while whole life isn't?",
+    "a": [
+     "It costs more",
+     "It pays a death benefit",
+     "It lasts for life",
+     "The policy owner takes the investment risk"
+    ],
+    "c": 3,
+    "why": "Whole life's cash value grows at a guaranteed rate, so the insurer takes the risk."
+   },
+   {
+    "q": "A representative suggests a 1035 exchange. What is the biggest concern for the customer?",
+    "a": [
+     "An immediate tax on all past gains",
+     "Losing their Social Security",
+     "A margin call",
+     "New surrender charges on the new contract"
+    ],
+    "c": 3,
+    "why": "The exchange delays tax, but a new surrender period may start."
+   }
+  ],
+  "transcript": "Remy sings, dances, and has two kids. He needs life insurance. The question is, which kind? Term is simple. You rent it for a set number of years. No savings inside. Whole life lasts your whole life, and builds cash at a set pace. Variable life builds cash too, but you invest it. So it can grow, or shrink. With variable life, there's a promise. The death benefit can't fall below a guaranteed minimum, if you keep paying. And there's no promise. The cash value could drop to nothing. That second part makes it a security. Now, the swap meet! A 10 35 exchange lets you trade policies with no tax bill today. Life for life? Yes. Life for an annuity? Yes. Annuity for annuity? Yes. Annuity for life? No way. But no tax doesn't mean free. A swap can restart years of surrender charges, so ask who really benefits. Swap or no swap? Remy wants to trade his annuity for life insurance, tax free. No swap! It only works the other way.",
   "new": 1
  },
  "529-and-able": {
@@ -4055,7 +4698,99 @@ window.LESSONS = {
     "why": "The sale ends the position, with a gain of $200."
    }
   ],
-  "transcript": "Welcome back to Pick a Door! Kai's option is worth money, and he's got three ways out! Door one. Sell the option to somebody else. He bought it to open, so he sells it to close. That's what most people do. Door two. Exercise it, and buy the stock at the strike price. Door three. Do nothing, and let it expire. The secret is to do the opposite. If you opened with a buy, you close with a sale. If you opened with a sale, you close with a buy, and your obligation is gone. Bonus round! Myth or fact? Exercise an index option, and you get all 500 stocks. Myth! Nobody's delivering 500 stocks. Index options pay you in cash. Want to play for real? There's paperwork first. You get a booklet about the risks. A principal approves your account. And you sign the options agreement within 15 days. If you don't, you can only close trades, not open new ones. Final question! You sold a call, and now you want out. What do you do? You buy it back! That's a closing purchase.",
+  "transcript": "Welcome back to Pick a Door! Kai's option is worth money, and he's got three ways out! Door one. Sell the option to somebody else. He bought it to open, so he sells it to close. That's what most people do. Door two. Exercise it, and buy the stock at the strike price. Door three. Do nothing, and let it expire. The secret is to do the opposite. If you opened with a buy, you close with a sale. If you opened with a sale, you close with a buy, and your obligation is gone. Bonus round! Myth or fact? Exercise an index option, and you get all 500 stocks. Myth! Nobody's delivering 500 stocks. Index options pay you in cash. Want to play for real? There's paperwork first. You get a booklet about the risks. A principal approves your account. And you sign the options agreement within 15 days. If you don't, you can only close trades, not open new ones. Final question! You sold a call, and now you want out. What do you do? You buy it back! That's a closing purchase."
+ },
+ "straddles-and-spreads": {
+  "title": "The Bold and the Bullish",
+  "video": "media/straddles-and-spreads.mp4",
+  "poster": "media/straddles-and-spreads.jpg",
+  "idea": "A long straddle is a call and a put at the same strike. It wins on any big move. A short straddle wins when nothing happens.",
+  "summary": [
+   "Long straddle: buy a call and a put with the same strike and expiration. Most you can lose = both premiums. Break-evens = strike + total premium, and strike - total premium. With a $50 strike and $5 total, that's $55 and $45.",
+   "Short straddle: sell both. The most you can make is the premiums, and the loss is unlimited because the call side has no ceiling. It fits a quiet market.",
+   "A spread is buying one option and selling another of the same type on the same stock, with a different strike or expiration. It limits both the gain and the loss. Buying the lower-strike call and selling the higher-strike call is bullish.",
+   "LEAPS are long-term options that last more than a year, up to about three years. More time costs more premium. A combination is like a straddle, but the strikes or expirations differ."
+  ],
+  "terms": [
+   [
+    "Long straddle",
+    "Buy a call and a put with the same strike and expiration. Wins on a big move either way."
+   ],
+   [
+    "Short straddle",
+    "Sell a call and a put at the same strike. Wins if the stock stays put."
+   ],
+   [
+    "Spread (options)",
+    "Buy one option and sell another of the same type on the same stock."
+   ],
+   [
+    "LEAPS",
+    "Options that last more than a year, up to about three years."
+   ],
+   [
+    "Combination",
+    "A call and a put on the same stock with different strikes or expirations."
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "An investor buys a 60 call at $4 and a 60 put at $3. What are the break-even prices?",
+    "a": [
+     "$53 and $67",
+     "$56 and $64",
+     "$57 and $63",
+     "$60 and $67"
+    ],
+    "c": 0,
+    "why": "Add and subtract the total premium: 60 + 7 and 60 - 7."
+   },
+   {
+    "q": "Which investor should buy a straddle?",
+    "a": [
+     "One who expects no change",
+     "One who wants dividends",
+     "One who expects a big move but isn't sure which way",
+     "One who is sure the stock will rise"
+    ],
+    "c": 2,
+    "why": "Either direction works, as long as the move is large."
+   },
+   {
+    "q": "What is the most that the seller of an uncovered straddle can lose?",
+    "a": [
+     "The premiums received",
+     "An unlimited amount",
+     "The strike price x 100",
+     "Nothing"
+    ],
+    "c": 1,
+    "why": "The call side has no ceiling because a stock can keep rising."
+   },
+   {
+    "q": "An investor buys a 40 call and sells a 50 call on the same stock. What is this?",
+    "a": [
+     "A spread",
+     "A straddle",
+     "A covered call",
+     "A protective put"
+    ],
+    "c": 0,
+    "why": "Buying one and selling another of the same type is a spread. This one is bullish."
+   },
+   {
+    "q": "What makes LEAPS different from ordinary options?",
+    "a": [
+     "They have no premium",
+     "They can't be exercised",
+     "They last more than a year",
+     "They cover 1,000 shares"
+    ],
+    "c": 2,
+    "why": "Extra time costs more, but gives the idea longer to work."
+   }
+  ],
+  "transcript": "Last time, on The Bold and the Bullish. Drama Corp's big trial ends Friday. Win, and the stock soars. Lose, and it's toast. It could go way up, or way down. I don't know which. I only know it'll be huge. So she buys both sides. A 50 call for 3 dollars, and a 50 put for 2. That's 500 dollars. It's called a long straddle. Now look. If nothing happens, she loses all 500. But past 55, or below 45, she's winning. The bigger the drama, the better. And I sold her that straddle. I'm betting on a nice, boring week. Two more words before the credits. A spread means buying one option and selling another of the same kind. It costs less, but it caps your profit. And LEAPS are options that last more than a year, up to about three. The finale! The trial gets delayed, and the stock stays at 50. Who wins? Red. He keeps all 500. To be continued!",
   "new": 1
  },
  "investment-risks": {
@@ -4149,6 +4884,99 @@ window.LESSONS = {
    }
   ],
   "transcript": "Welcome to Name That Risk, the only game show where everybody loses money! Round one. The whole market crashes, and your stock goes with it. That's market risk, also called systematic. One CEO gets arrested, and only that stock sinks. That's business risk, or nonsystematic. Speed round. Prices rise faster than your income: inflation risk. Your bond pays off when rates are low: reinvestment risk. Nobody wants to buy what you're selling: liquidity risk. The issuer stops paying: credit risk. Which bond has the most inflation risk? Think. A 30-year bond pays the same $40 in year 30. By then, $40 may only buy what $16 does today. Now rank them. A T-bill is down here. An investment grade bond, a little higher. Blue chip stock, higher. And options? Up there. Final round. A new law in another country freezes your investment. Name that risk. Political risk. And that's the game!"
+ },
+ "name-that-risk": {
+  "title": "Name that risk, round two",
+  "video": "media/name-that-risk.mp4",
+  "poster": "media/name-that-risk.jpg",
+  "idea": "Match the story to the risk: money gone (capital), paid off early (call), can't sell (liquidity), issuer can't pay (credit), exchange rates (currency).",
+  "summary": [
+   "Capital risk is the chance of losing the money you invested. Credit or default risk is the chance that a borrower doesn't pay. A company's own bad news is business risk, a kind of nonsystematic risk.",
+   "Call risk: the issuer pays off your bond early, usually when rates fall. Reinvestment risk: you then have to invest at lower rates. Zero-coupon bonds have no reinvestment risk on interest, because they pay none until the end.",
+   "Interest rate risk: bond prices fall when rates rise, and long bonds fall most. Inflation risk: fixed payments buy less over time. Liquidity risk: you can't sell quickly at a fair price.",
+   "Ways to lower risk: diversify (company risk), rebalance (keeps your mix from drifting), hedge with options or other positions (market risk), and match investments to when you need the money."
+  ],
+  "terms": [
+   [
+    "Capital risk",
+    "The chance of losing some or all of the money you invested."
+   ],
+   [
+    "Call risk",
+    "The chance that an issuer pays off your bond early, usually when rates are low."
+   ],
+   [
+    "Business risk",
+    "The chance that one company does badly. Diversifying reduces it."
+   ],
+   [
+    "Default risk",
+    "The chance that a borrower stops paying. Another name for credit risk."
+   ],
+   [
+    "Hedging",
+    "Taking a second position that gains when your first one loses."
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "A bond investor gets their money back early because rates fell. Which two risks are these?",
+    "a": [
+     "Call and reinvestment risk",
+     "Credit and currency risk",
+     "Market and political risk",
+     "Liquidity and inflation risk"
+    ],
+    "c": 0,
+    "why": "The bond is called, and the money then earns less somewhere else."
+   },
+   {
+    "q": "Which risk is highest for a 30-year bond with a fixed coupon, held by a retiree?",
+    "a": [
+     "Currency risk",
+     "Inflation risk",
+     "Political risk",
+     "Call risk on Treasuries"
+    ],
+    "c": 1,
+    "why": "Fixed payments buy less and less over 30 years."
+   },
+   {
+    "q": "What does rebalancing do?",
+    "a": [
+     "Guarantees a profit",
+     "Brings a portfolio back to its planned mix",
+     "Removes all market risk",
+     "Doubles the best investment"
+    ],
+    "c": 1,
+    "why": "It sells some of what grew and buys what lagged."
+   },
+   {
+    "q": "Which investment has the most liquidity risk?",
+    "a": [
+     "A Treasury bill",
+     "A limited partnership interest",
+     "A share of an S&P 500 ETF",
+     "A money market fund"
+    ],
+    "c": 1,
+    "why": "There's almost no market for partnership interests."
+   },
+   {
+    "q": "An investor owns 40 stocks in many industries and buys puts on the S&P 500. What do the puts protect against?",
+    "a": [
+     "Business risk",
+     "Credit risk",
+     "Systematic risk",
+     "Liquidity risk"
+    ],
+    "c": 2,
+    "why": "Diversifying already lowers company risk. The puts help with a market-wide drop."
+   }
+  ],
+  "transcript": "Welcome back to Name That Risk! This is round two. I tell you what went wrong, and you name the risk. Hands on the buzzers! Jax put in ten thousand, and the company went broke. His money is gone. Capital risk! You can lose what you put in. Mia's 7% bond got paid off early, as soon as rates fell. Call risk. And now she has to invest that money at 4%. That's reinvestment risk, its best friend. He owns a Japanese stock. It's up 10%, but he lost money anyway. Currency risk! The yen fell against the dollar. Bonus round! How do you fight back? Spread your money out, to beat company risk. Rebalance, so one winner doesn't take over. Hedge with puts, for a market crash. And keep some cash, so you're never forced to sell. For the win! A dictator takes over, and seizes every foreign factory. Name that risk. Political risk! And we're out of time.",
+  "new": 1
  },
  "diversification": {
   "title": "Don't put all your eggs in one stock",
@@ -4424,8 +5252,7 @@ window.LESSONS = {
     "why": "Each NYSE stock is assigned to one designated market maker."
    }
   ],
-  "transcript": "Welcome to Stock Burger! May I take your order? And please, use the right words. Three customers want 1,000 shares. The first says, all or none. Give me all 1,000. I can wait. The second says, fill or kill. All of it, right now, or forget it. The third says, immediate or cancel. Give me whatever you've got, and cancel the rest. Some orders pick a time. At the open means the first trades of the day, or not at all. Market on close means as near the final price as possible. And not held means the broker picks the moment. Now, whose idea was it? If you asked for it, the order is unsolicited. If the broker suggested it, it's solicited. The firm has to write that down. And who's back in the kitchen? On the New York Stock Exchange, one designated market maker looks after each stock. On Nasdaq, lots of market makers compete for your order. Next customer! You want 5,000 shares, all at once, this second, or nothing. What do you say? Fill or kill! Coming right up.",
-  "new": 1
+  "transcript": "Welcome to Stock Burger! May I take your order? And please, use the right words. Three customers want 1,000 shares. The first says, all or none. Give me all 1,000. I can wait. The second says, fill or kill. All of it, right now, or forget it. The third says, immediate or cancel. Give me whatever you've got, and cancel the rest. Some orders pick a time. At the open means the first trades of the day, or not at all. Market on close means as near the final price as possible. And not held means the broker picks the moment. Now, whose idea was it? If you asked for it, the order is unsolicited. If the broker suggested it, it's solicited. The firm has to write that down. And who's back in the kitchen? On the New York Stock Exchange, one designated market maker looks after each stock. On Nasdaq, lots of market makers compete for your order. Next customer! You want 5,000 shares, all at once, this second, or nothing. What do you say? Fill or kill! Coming right up."
  },
  "bid-ask": {
   "title": "Why you lose money the second you buy",
@@ -4794,8 +5621,7 @@ window.LESSONS = {
     "why": "Shareholders need time to decide."
    }
   ],
-  "transcript": "Breaking news! Giant Foods wants to buy Tiny Tacos. It's offering shareholders $30 a share. Yesterday, the stock closed at 22. Wait. I own Tiny Tacos! What do I do? You get to choose. In a tender offer, you can sell for the cash, or keep your shares. In an exchange offer, they'd give you stock or bonds instead. Just watch the deadline. Most offers stay open at least 20 business days. How would you even hear about it? The company sends a notice. Your broker has to pass it on. And you answer in time. Voting forms, called proxies, reach you the same way. Some news asks you. Some news just happens. Tender offers and rights offerings are voluntary. Splits and spin-offs are mandatory. Everybody's shares change, and there's nothing to decide. And finally tonight. A company splits its stock two for one. What do shareholders have to do? Nothing. It's mandatory, so it's automatic.",
-  "new": 1
+  "transcript": "Breaking news! Giant Foods wants to buy Tiny Tacos. It's offering shareholders $30 a share. Yesterday, the stock closed at 22. Wait. I own Tiny Tacos! What do I do? You get to choose. In a tender offer, you can sell for the cash, or keep your shares. In an exchange offer, they'd give you stock or bonds instead. Just watch the deadline. Most offers stay open at least 20 business days. How would you even hear about it? The company sends a notice. Your broker has to pass it on. And you answer in time. Voting forms, called proxies, reach you the same way. Some news asks you. Some news just happens. Tender offers and rights offerings are voluntary. Splits and spin-offs are mandatory. Everybody's shares change, and there's nothing to decide. And finally tonight. A company splits its stock two for one. What do shareholders have to do? Nothing. It's mandatory, so it's automatic."
  },
  "margin": {
   "title": "Buying stock with borrowed money",
@@ -4979,7 +5805,99 @@ window.LESSONS = {
     "why": "Paper certificates are rare now."
    }
   ],
-  "transcript": "Jax wants to buy stock with borrowed money. Not so fast. There are three papers to sign. Paper one, the credit agreement. It spells out the interest he'll pay. He has to sign it. Paper two, the hypothecation agreement. It makes his stock the collateral for the loan. That's required, too. Paper three, loan consent. It lets the firm lend his shares to short sellers. This one's optional. He can say no. Now something odd. Jax looks up his stock, and his name isn't on it. The firm's name is. But he still gets the dividends, and he still votes. That's called street name. And there's probably no paper at all. Most shares today are just an entry on a computer. That's book entry. If you've got an old certificate, you sign it to sell it. Your turn. The firm hands you all three papers. Which one can you refuse? The loan consent.",
+  "transcript": "Jax wants to buy stock with borrowed money. Not so fast. There are three papers to sign. Paper one, the credit agreement. It spells out the interest he'll pay. He has to sign it. Paper two, the hypothecation agreement. It makes his stock the collateral for the loan. That's required, too. Paper three, loan consent. It lets the firm lend his shares to short sellers. This one's optional. He can say no. Now something odd. Jax looks up his stock, and his name isn't on it. The firm's name is. But he still gets the dividends, and he still votes. That's called street name. And there's probably no paper at all. Most shares today are just an entry on a computer. That's book entry. If you've got an old certificate, you sign it to sell it. Your turn. The firm hands you all three papers. Which one can you refuse? The loan consent."
+ },
+ "short-margin": {
+  "title": "Margin, level 2: the short seller",
+  "video": "media/short-margin.mp4",
+  "poster": "media/short-margin.jpg",
+  "idea": "A short seller deposits 50% and must keep equity of at least 30% of the stock's value. The equity shrinks when the stock rises.",
+  "summary": [
+   "Short account: credit balance - market value of the short stock = equity. Sell 100 shares short at $60 and deposit 50%: $9,000 - $6,000 = $3,000. The credit balance stays the same as the price moves.",
+   "FINRA's minimum maintenance on short stock is 30% (or $5 a share if that's more, for stocks at $5 and up). Here, $9,000 / 1.3 = $6,923, so a margin call comes at about $69.23 a share. The minimum to open a short position is $2,000.",
+   "The special memorandum account (SMA) records extra equity above the 50% Regulation T requirement as a line of credit. With $30,000 of stock and $20,000 of equity, the requirement is $15,000, so the SMA is $5,000. It doesn't shrink when the stock falls. It can't be used if that would push the account below the maintenance minimum.",
+   "Portfolio margin sets the requirement by the risk of all the positions together instead of a fixed percentage. It's for approved, larger accounts, and customers must get a special risk disclosure."
+  ],
+  "terms": [
+   [
+    "Credit balance",
+    "The sale proceeds plus the deposit in a short account. It doesn't change when the stock's price does."
+   ],
+   [
+    "SMA",
+    "Special memorandum account. A line of credit made from extra equity in a margin account."
+   ],
+   [
+    "Excess equity",
+    "Equity above the 50% that Regulation T requires."
+   ],
+   [
+    "Portfolio margin",
+    "Margin based on the risk of the whole portfolio. For approved, larger accounts."
+   ],
+   [
+    "Buying power",
+    "How much stock a customer can buy with the SMA. At 50%, it's twice the SMA."
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "A customer sells 100 shares short at $40 and deposits the Regulation T amount. What is the credit balance?",
+    "a": [
+     "$2,000",
+     "$4,000",
+     "$6,000",
+     "$8,000"
+    ],
+    "c": 2,
+    "why": "$4,000 from the sale plus a $2,000 deposit."
+   },
+   {
+    "q": "What is FINRA's minimum maintenance requirement on short stock priced above $20?",
+    "a": [
+     "25%",
+     "30%",
+     "50%",
+     "100%"
+    ],
+    "c": 1,
+    "why": "Long stock is 25%. Short stock is riskier, so it's 30%."
+   },
+   {
+    "q": "A short seller has a $9,000 credit balance, and the stock is now worth $5,000. What is the equity?",
+    "a": [
+     "$4,000",
+     "$5,000",
+     "$9,000",
+     "$14,000"
+    ],
+    "c": 0,
+    "why": "Credit balance minus the market value of the short stock."
+   },
+   {
+    "q": "A margin account holds $40,000 of stock with $25,000 of equity. How much excess equity is there?",
+    "a": [
+     "$5,000",
+     "$15,000",
+     "$20,000",
+     "$25,000"
+    ],
+    "c": 0,
+    "why": "Regulation T asks for 50% of $40,000, which is $20,000. $25,000 - $20,000 = $5,000."
+   },
+   {
+    "q": "How does portfolio margin set the requirement?",
+    "a": [
+     "By the risk of all positions together",
+     "A flat 50% of each stock",
+     "By the customer's age",
+     "By the number of trades"
+    ],
+    "c": 0,
+    "why": "Hedged positions can lower the total risk, and so the requirement."
+   }
+  ],
+  "transcript": "Level two! Kai thinks this stock will fall. So he borrows 100 shares, and sells them at 60 dollars. Here's his account. The sale brings in 6,000. The Fed makes him add half of that, so 3,000 more. That makes 9,000 in the account. But he still owes 100 shares, worth 6,000. The 3,000 left over is his equity. Now watch his health bar. Stock drops to 50? His equity grows to 4,000. Stock climbs to 65? It shrinks to 2,500. Near 69, he hits the danger line. For short stock, that's 30%, and he gets a margin call. There's a bonus round for people who buy on margin. Mia's stock goes up, so she has more equity than the Fed asks for. The extra goes into a credit line, called S M A. She can borrow against it, even if the stock drops later. And there's a boss level. Portfolio margin looks at the risk of everything you own together. You can often borrow more, but it's only for big accounts, with the firm's approval. Checkpoint! Kai is short, and the stock goes up. What happens to his equity? It shrinks. Short sellers win when prices fall.",
   "new": 1
  },
  "account-types": {
@@ -5164,8 +6082,7 @@ window.LESSONS = {
     "why": "Advisers file it with the SEC or their state."
    }
   ],
-  "transcript": "It's time for Who Said It! An adviser and a broker both want your money. Can you tell them apart? I charge 1% a year to manage your whole account. An adviser. You pay for ongoing advice. I earn a commission every time you buy or sell. A broker. You pay for each trade. I'm your fiduciary. Your interests come before mine, the whole time. An adviser. A broker follows Regulation Best Interest, which applies when he recommends something. Behind the scenes, advisers follow the Advisers Act of 1940. Once they manage about $100 million, they register with the SEC. Smaller ones sign up with their state. Brokers join FINRA. And hedge funds? They hire a prime broker. One firm that holds everything, lends them money and stock, and clears their trades. Final question! Who has to put you first for the whole relationship? The adviser! That's a fiduciary.",
-  "new": 1
+  "transcript": "It's time for Who Said It! An adviser and a broker both want your money. Can you tell them apart? I charge 1% a year to manage your whole account. An adviser. You pay for ongoing advice. I earn a commission every time you buy or sell. A broker. You pay for each trade. I'm your fiduciary. Your interests come before mine, the whole time. An adviser. A broker follows Regulation Best Interest, which applies when he recommends something. Behind the scenes, advisers follow the Advisers Act of 1940. Once they manage about $100 million, they register with the SEC. Smaller ones sign up with their state. Brokers join FINRA. And hedge funds? They hire a prime broker. One firm that holds everything, lends them money and stock, and clears their trades. Final question! Who has to put you first for the whole relationship? The adviser! That's a fiduciary."
  },
  "account-registrations": {
   "title": "When someone dies, who gets the account?",
@@ -5258,6 +6175,99 @@ window.LESSONS = {
    }
   ],
   "transcript": "Two brothers share one account. One of them dies. Does the other get everything? Read the paperwork. Joint tenants with rights of survivorship: the survivor gets it all. Tenants in common: his share goes to his estate. Say it's a $100,000 account, 70/30. With survivorship, he gets it all. As tenants in common, he keeps only his own 30. Now a kid's account, called UGMA or UTMA. One child, one custodian. The gift can't be taken back. The child's Social Security number goes on it. And no margin, ever. And when a customer dies, the broker does three things. Mark the account deceased. Cancel open orders. And wait for the legal papers before doing anything else. Quick check. A married couple wants the survivor to get everything. Which one? Joint tenants with rights of survivorship."
+ },
+ "business-accounts": {
+  "title": "The bouncer: who's allowed to trade?",
+  "video": "media/business-accounts.mp4",
+  "poster": "media/business-accounts.jpg",
+  "idea": "Someone acting for a company, partnership, trust or estate needs the right document. A power of attorney ends when the customer dies.",
+  "summary": [
+   "Corporate accounts need a corporate resolution naming who can trade. Margin trading also has to be allowed by the company's charter or bylaws. Partnership accounts need the partnership agreement, which shows who can act.",
+   "Trust accounts need the trust agreement, and the trustee trades for the beneficiaries. A revocable trust can be changed by the person who set it up. An irrevocable trust generally can't be changed.",
+   "Estate accounts need a death certificate and letters testamentary (or letters of administration), which name the person in charge.",
+   "A limited power of attorney allows trading only. A full power of attorney also allows withdrawals. A durable one keeps working if the customer becomes incapacitated. All of them end when the customer dies."
+  ],
+  "terms": [
+   [
+    "Corporate resolution",
+    "The board's written decision on who can trade for the company."
+   ],
+   [
+    "Revocable trust",
+    "A trust its creator can change or cancel."
+   ],
+   [
+    "Irrevocable trust",
+    "A trust that generally can't be changed once it's set up."
+   ],
+   [
+    "Limited power of attorney",
+    "Lets someone trade in your account but not take money out."
+   ],
+   [
+    "Durable power of attorney",
+    "Keeps working if the customer becomes incapacitated. It still ends at death."
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "Which document shows who can trade for a company's account?",
+    "a": [
+     "A corporate resolution",
+     "Articles of partnership",
+     "Letters testamentary",
+     "A hypothecation agreement"
+    ],
+    "c": 0,
+    "why": "The board of directors votes on it."
+   },
+   {
+    "q": "A daughter has limited power of attorney over her mother's account. What can she do?",
+    "a": [
+     "Place trades and withdraw cash",
+     "Close the account and keep the money",
+     "Place trades only",
+     "Change the beneficiary"
+    ],
+    "c": 2,
+    "why": "Withdrawals need a full power of attorney."
+   },
+   {
+    "q": "The person who set up a trust can still change it. What kind of trust is it?",
+    "a": [
+     "Revocable",
+     "Irrevocable",
+     "Testamentary",
+     "Custodial"
+    ],
+    "c": 0,
+    "why": "Revocable means it can be taken back."
+   },
+   {
+    "q": "A customer with a durable power of attorney on file dies. What happens to the power of attorney?",
+    "a": [
+     "It ends",
+     "It lasts one more year",
+     "It passes to the children",
+     "It becomes a full power of attorney"
+    ],
+    "c": 0,
+    "why": "Durable covers illness or incapacity, not death."
+   },
+   {
+    "q": "Who makes the investment decisions in a trust account?",
+    "a": [
+     "The beneficiary",
+     "The transfer agent",
+     "The trustee",
+     "The bond counsel"
+    ],
+    "c": 2,
+    "why": "The trustee acts for the beneficiaries, under the trust agreement."
+   }
+  ],
+  "transcript": "Club Brokerage. Principal Grim is on the door, and nobody trades without the right paper. I'm the boss of Taco Town, and I want to trade for the company! I'll need your corporate resolution. It's the board's vote that says who may trade. Next! A partnership shows its partnership agreement. A trust shows its trust agreement, and the trustee does the trading. An estate shows letters from the court, and the executor steps up. Two kinds of trust, by the way. Revocable. The person who made it can still change it. Irrevocable. It's done. They gave the money away for good. Then Zoe walks up. She wants to trade for her dad. Limited power of attorney? She can trade, but not take money out. Full? She can do both. Durable? It still works if Dad gets too sick to decide. Last in line. Dad passes away. Can Zoe keep trading with her power of attorney? No. Every power of attorney ends at death.",
+  "new": 1
  },
  "retirement-accounts": {
   "title": "Pay taxes now or later?",
@@ -5441,7 +6451,99 @@ window.LESSONS = {
     "why": "The promise is only as good as the company behind it."
    }
   ],
-  "transcript": "Jax! Skip $50,000 of your pay this year, and I'll give it to you when you retire. No tax today! It's called nonqualified deferred compensation. Put it next to a 401(k). The 401(k) has a yearly limit. The boss's deal doesn't. The 401(k) must be fair to all the workers. The boss's deal can be for just a few. And here's the big one. The 401(k) money sits in a separate trust. The boss's deal is only a promise. Breaking news! Jax's company is bankrupt. Workers' 401(k) accounts are safe. Executives with a promise have to get in line. Now Jax is an unsecured creditor. That's a fancy way to say, good luck. So why does anybody do it? You skip the tax until the money's paid. There's no IRS limit. Just remember, the promise is only as good as the company. Quick question. Which plan can a company offer to only its top executives? The nonqualified one.",
+  "transcript": "Jax! Skip $50,000 of your pay this year, and I'll give it to you when you retire. No tax today! It's called nonqualified deferred compensation. Put it next to a 401(k). The 401(k) has a yearly limit. The boss's deal doesn't. The 401(k) must be fair to all the workers. The boss's deal can be for just a few. And here's the big one. The 401(k) money sits in a separate trust. The boss's deal is only a promise. Breaking news! Jax's company is bankrupt. Workers' 401(k) accounts are safe. Executives with a promise have to get in line. Now Jax is an unsecured creditor. That's a fancy way to say, good luck. So why does anybody do it? You skip the tax until the money's paid. There's no IRS limit. Just remember, the promise is only as good as the company. Quick question. Which plan can a company offer to only its top executives? The nonqualified one."
+ },
+ "tax-perk-accounts": {
+  "title": "The tax break talent show",
+  "video": "media/tax-perk-accounts.mp4",
+  "poster": "media/tax-perk-accounts.jpg",
+  "idea": "SEP: only the employer pays in. SIMPLE: workers save and a small employer must add money. Keogh: self-employed people. Coverdell: a child's education.",
+  "summary": [
+   "A SEP IRA is funded only by the employer, who gives every eligible worker the same percentage of pay and can change or skip it each year. Workers own the money right away.",
+   "A SIMPLE IRA is for employers with 100 or fewer workers. Employees save from their pay, and the employer must either match or contribute for everyone.",
+   "Keogh (HR-10) plans are qualified plans for self-employed people and unincorporated businesses. 403(b) plans are for public schools and nonprofits, and 457 plans are for state and local governments.",
+   "A Coverdell education savings account takes up to $2,000 a year per child, with no deduction. Growth and withdrawals are tax free for school costs from kindergarten through college. High earners can't contribute, and the money generally has to be used by age 30. For comparison, the yearly IRA limit is $7,500 in 2026 and 2027, or $8,600 from age 50."
+  ],
+  "terms": [
+   [
+    "SEP IRA",
+    "A retirement plan funded only by the employer, with the same percentage for each eligible worker."
+   ],
+   [
+    "SIMPLE IRA",
+    "A plan for employers with 100 or fewer workers. Workers save, and the employer must add money."
+   ],
+   [
+    "Keogh plan",
+    "A qualified retirement plan for self-employed people and unincorporated businesses."
+   ],
+   [
+    "Coverdell ESA",
+    "An education account that takes up to $2,000 a year per child."
+   ],
+   [
+    "Catch-up contribution",
+    "Extra money that people age 50 or older can add to retirement plans each year."
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "Who contributes to a SEP IRA?",
+    "a": [
+     "Only the employer",
+     "Only the employee",
+     "Both must contribute",
+     "The state government"
+    ],
+    "c": 0,
+    "why": "Every eligible worker gets the same percentage of pay."
+   },
+   {
+    "q": "A company with 60 workers wants a low-cost plan that employees can save in. Which one fits?",
+    "a": [
+     "A Keogh plan",
+     "A Coverdell ESA",
+     "A SIMPLE IRA",
+     "A 457 plan"
+    ],
+    "c": 2,
+    "why": "SIMPLE plans are for employers with 100 or fewer workers."
+   },
+   {
+    "q": "What is the most that can go into Coverdell accounts for one child in a year?",
+    "a": [
+     "$500",
+     "$2,000",
+     "$7,500",
+     "$20,000"
+    ],
+    "c": 1,
+    "why": "The limit is per child, no matter how many people give."
+   },
+   {
+    "q": "Who can set up a Keogh plan?",
+    "a": [
+     "A public school teacher",
+     "A large corporation",
+     "A state employee",
+     "A self-employed dentist"
+    ],
+    "c": 3,
+    "why": "Keoghs are for self-employed people and unincorporated businesses."
+   },
+   {
+    "q": "What must an employer do in a SIMPLE IRA plan?",
+    "a": [
+     "Match or contribute for workers",
+     "Guarantee investment returns",
+     "Pay workers' income taxes",
+     "Offer company stock"
+    ],
+    "c": 0,
+    "why": "The employer's contribution isn't optional, as it is with a SEP."
+   }
+  ],
+  "transcript": "Welcome to the Tax Break Talent Show! Four plans, one stage. Milo's mom owns a bakery, and she needs a winner. Hi, I'm SEP. I'm easygoing. The boss pays in, the workers don't. Everybody gets the same percent, and I don't mind skipping a bad year. I'm SIMPLE. I'm for companies with 100 workers or fewer. The workers save, and the boss has to chip in too. I'm Keogh. I'm an older plan, for people who are self-employed. If you're a corporation, dear, I can't help you. And I'm Coverdell! I'm for kids. You can put in 2,000 dollars a year, for school, from kindergarten to college. But spend it by age 30! Time to vote! She has eight workers, and wants them to save from their own pay, while she chips in. Who wins? SIMPLE! Somebody get that plan a trophy.",
   "new": 1
  },
  "know-your-customer": {
@@ -5535,6 +6637,99 @@ window.LESSONS = {
    }
   ],
   "transcript": "A broker wants to sell Grandma a risky oil partnership. She's 78 and needs the cash next year. First, know who she is. To open an account, you need her name, date of birth, address, and an ID number, like a Social Security number. Then know what she needs. Goals, time frame, risk she can handle, and how fast she needs the cash. Now test the pitch. Her timeline: one year. The deal: ten years. Her risk level: low. The deal: high. Her need for cash: high. The deal: you can't sell it. That fails Regulation Best Interest. Brokers must disclose the facts, take care that it fits, manage their conflicts, and have rules to back it up. Quick check. The firm is worried someone's stealing from Grandma. Who can it call? Her trusted contact. That's why firms ask for one."
+ },
+ "suitability": {
+  "title": "Take two bonds and call me",
+  "video": "media/suitability.mp4",
+  "poster": "media/suitability.jpg",
+  "idea": "A recommendation has to make sense for someone, fit this customer, and not be too much when all the trades are added up.",
+  "summary": [
+   "Reasonable-basis: the representative understands the product and believes it could suit at least some investors. Customer-specific: it fits this customer's profile. Quantitative: a series of trades isn't excessive when taken together.",
+   "Recommendations include telling a customer to buy, sell, exchange or hold, and suggesting a strategy such as trading on margin.",
+   "Regulation Best Interest applies to recommendations to retail customers (people investing for personal or household reasons). FINRA Rule 2111, the suitability rule, covers recommendations to everyone else, such as institutions.",
+   "For an institutional account, the firm can meet the customer-specific part if it reasonably believes the institution can judge risks on its own, and the institution says it's using its own judgment. An order that was the customer's own idea is marked unsolicited."
+  ],
+  "terms": [
+   [
+    "Reasonable-basis suitability",
+    "The product makes sense for at least some investors, and the rep understands it."
+   ],
+   [
+    "Customer-specific suitability",
+    "The recommendation fits this customer's age, goals, finances and risk tolerance."
+   ],
+   [
+    "Quantitative suitability",
+    "A series of trades isn't excessive when taken together."
+   ],
+   [
+    "Recommendation",
+    "A suggestion to buy, sell, hold or use a strategy that a customer could reasonably act on."
+   ],
+   [
+    "Care obligation",
+    "The part of Reg BI that requires skill, care and a reasonable basis for each recommendation."
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "Each trade a representative suggested was reasonable, but 90 trades in a year ate up the account. Which obligation was broken?",
+    "a": [
+     "Quantitative",
+     "Reasonable-basis",
+     "Disclosure of capacity",
+     "Best execution"
+    ],
+    "c": 0,
+    "why": "Quantitative suitability looks at the whole series of trades."
+   },
+   {
+    "q": "Which of these counts as a recommendation?",
+    "a": [
+     "Mailing a customer their statement",
+     "Reading a stock quote aloud",
+     "Explaining what a bond is",
+     "Telling a customer to hold a stock"
+    ],
+    "c": 3,
+    "why": "Hold recommendations count. General education and facts don't."
+   },
+   {
+    "q": "Which standard applies when a rep recommends a fund to a couple saving for retirement?",
+    "a": [
+     "FINRA Rule 2111 only",
+     "Regulation T",
+     "Regulation Best Interest",
+     "Regulation M"
+    ],
+    "c": 2,
+    "why": "They're retail customers, so Reg BI applies."
+   },
+   {
+    "q": "A representative doesn't understand a complex new product but recommends it anyway. Which obligation does this break first?",
+    "a": [
+     "Quantitative",
+     "Customer mail",
+     "Reasonable-basis",
+     "Time and price"
+    ],
+    "c": 2,
+    "why": "You can't have a reasonable basis for something you don't understand."
+   },
+   {
+    "q": "A customer calls and asks to buy a stock the representative never mentioned. How is the order marked?",
+    "a": [
+     "Unsolicited",
+     "Solicited",
+     "Discretionary",
+     "Not held"
+    ],
+    "c": 0,
+    "why": "It was the customer's idea."
+   }
+  ],
+  "transcript": "Imagine a doctor who gives everyone the same pill. You wouldn't go back. A broker shouldn't do that, either. So before a recommendation, ask three questions. One. Is this medicine any good, for anyone? Two. Is it right for this patient? Three. Is it too many pills? Every trade might look fine alone, and still be way too much together. What counts as a recommendation? Buy this, sure. Sell that, yes. But hold on to it counts too, and so does a strategy, like, use margin. Which rulebook applies? A regular person gets Regulation Best Interest. A business or a big institution gets FINRA's suitability rule. Same idea, but the first one is stricter. And what if the customer has the idea? You mark the order unsolicited. If it's a terrible idea, tell them so. But it's their money. Last patient. Remy is 70, needs his savings next year, and a rep suggests an oil well. What's wrong? It fails question two. Fine for someone, not for Remy.",
+  "new": 1
  },
  "money-laundering": {
   "title": "The $9,900 mistake",
@@ -5720,6 +6915,99 @@ window.LESSONS = {
   ],
   "transcript": "Jax says he made 12%. Zoe says he really made 8. They're both right. Start with total return. He bought at $50. It's now $54, and it paid $2 in dividends. So $6 on $50 is 12%. But prices went up too. Take 12%, subtract 4% inflation, and his real return is about 8. Then taxes show up. Sell within a year, and the gain is short-term, taxed like your paycheck. Hold for more than a year, and it's long-term, at a lower rate. Watch for the wash sale. You sell at a loss, then buy the same stock back within 30 days. You can't claim that loss now. Last thing: 12% compared to what? If the market made 15%, he actually fell behind. That's what a benchmark is for. Quick check. You bought at $20. It paid $1 and it's now $23. What's your total return? 20%. $4 on $20."
  },
+ "investment-taxes": {
+  "title": "Rich on paper: Jax meets the tax office",
+  "video": "media/investment-taxes.mp4",
+  "poster": "media/investment-taxes.jpg",
+  "idea": "A gain isn't taxed until you sell. Hold for more than a year and the rate is usually lower. A return of capital lowers your cost basis.",
+  "summary": [
+   "Unrealized gains and losses are on paper: you still own the investment. They become realized, and count for taxes, when you sell.",
+   "Short-term gains (held one year or less) are taxed as ordinary income, up to 37%. Long-term gains (more than one year) are taxed at 0%, 15% or 20%, depending on income. Qualified dividends get those lower rates too. Other dividends and bond interest are taxed as ordinary income.",
+   "Cost basis is what you paid, including commissions. Reinvested dividends add to it. A return of capital lowers it and isn't taxed until the basis reaches zero. Unless you name specific shares, stock sales use first in, first out (FIFO).",
+   "Inherited securities usually get a new basis: the market value on the date of death. The gain counts as long-term. Someone who gets securities as a gift generally keeps the giver's basis."
+  ],
+  "terms": [
+   [
+    "Unrealized gain",
+    "A profit on paper. You still own the investment, so there's no tax yet."
+   ],
+   [
+    "Realized gain",
+    "A profit you locked in by selling. It counts for taxes."
+   ],
+   [
+    "Return of capital",
+    "Getting some of your own investment back. It isn't income, and it lowers your cost basis."
+   ],
+   [
+    "FIFO",
+    "First in, first out. The oldest shares are treated as sold first."
+   ],
+   [
+    "Qualified dividend",
+    "A dividend taxed at the lower long-term capital gains rates."
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "A customer bought stock at $40, and it now trades at $65. They haven't sold. What do they have?",
+    "a": [
+     "A realized gain",
+     "A short-term capital gain to report",
+     "Ordinary income",
+     "An unrealized gain"
+    ],
+    "c": 3,
+    "why": "Nothing is realized until the stock is sold."
+   },
+   {
+    "q": "An investor sells stock at a profit after holding it 8 months. How is the gain taxed?",
+    "a": [
+     "At the long-term rate",
+     "It isn't taxed",
+     "At a flat 10%",
+     "As ordinary income"
+    ],
+    "c": 3,
+    "why": "One year or less is short-term, so regular income rates apply."
+   },
+   {
+    "q": "A fund sends an investor a return of capital. What happens to the cost basis?",
+    "a": [
+     "It goes up",
+     "It stays the same",
+     "It resets to market value",
+     "It goes down"
+    ],
+    "c": 3,
+    "why": "Part of the original investment came back."
+   },
+   {
+    "q": "An investor bought 100 shares at $10, then 100 at $15, and sells 100 at $20 without naming which. What is the gain per share under FIFO?",
+    "a": [
+     "$5",
+     "$7.50",
+     "$10",
+     "$20"
+    ],
+    "c": 2,
+    "why": "FIFO sells the oldest shares first, and those cost $10."
+   },
+   {
+    "q": "A daughter inherits stock her father bought at $5. It was worth $50 when he died. What is her basis?",
+    "a": [
+     "$0",
+     "$5",
+     "$27.50",
+     "$50"
+    ],
+    "c": 3,
+    "why": "Inherited stock usually steps up to its value on the date of death."
+   }
+  ],
+  "transcript": "I'm rich! My stock went from 20 to 30! Did you sell it? No. Do I owe you? Not yet. Until you sell, it's just a number on a screen. That's an unrealized gain. No tax. Sell, and it's realized. Now it counts. How much tax? Check the calendar. Hold it a year or less, and you pay your regular rate, up to 37%. Longer than a year, and it's usually 15%, 20 at the very top. Patience pays. Now, which shares did you sell? If you don't say, it's first in, first out. The oldest ones go first. And here's a sneaky one. If a fund hands back your own money, that's a return of capital. There's no tax today, but your cost drops, so you'll have a bigger gain later. One question. You bought at 20, and got one dollar back as a return of capital. What is your cost now? 19. And we'll see you when you sell.",
+  "new": 1
+ },
  "market-indexes": {
   "title": "The great index race",
   "video": "media/market-indexes.mp4",
@@ -5810,8 +7098,7 @@ window.LESSONS = {
     "why": "Index funds and ETFs copy an index."
    }
   ],
-  "transcript": "And they're off! Four stock indexes, one big race. Let's meet the runners! How many companies are on each team? The Dow has just 30 giants. The S&P 500 has about 500 big ones. The Russell 2000 has about 2,000 small ones. And the Nasdaq Composite has over 3,000, almost everything listed on Nasdaq. But they keep score differently. The Dow goes by share price. A $400 stock pushes it harder than a $40 stock, even if that company is smaller. The S&P goes by total value. The biggest companies push hardest. So which one should you race against? Own big companies? The S&P 500. Small ones? The Russell 2000. Own bonds? A bond index. Compare apples to apples. One more thing. You can't buy an index. It's just a score. But you can buy a fund that copies one. It's a photo finish! Stock A costs $300. Stock B costs 30. Both jump 10%. Which one moves the Dow more? Stock A! Higher price, bigger push.",
-  "new": 1
+  "transcript": "And they're off! Four stock indexes, one big race. Let's meet the runners! How many companies are on each team? The Dow has just 30 giants. The S&P 500 has about 500 big ones. The Russell 2000 has about 2,000 small ones. And the Nasdaq Composite has over 3,000, almost everything listed on Nasdaq. But they keep score differently. The Dow goes by share price. A $400 stock pushes it harder than a $40 stock, even if that company is smaller. The S&P goes by total value. The biggest companies push hardest. So which one should you race against? Own big companies? The S&P 500. Small ones? The Russell 2000. Own bonds? A bond index. Compare apples to apples. One more thing. You can't buy an index. It's just a score. But you can buy a fund that copies one. It's a photo finish! Stock A costs $300. Stock B costs 30. Both jump 10%. Which one moves the Dow more? Stock A! Higher price, bigger push."
  },
  "market-manipulation": {
   "title": "Anatomy of a pump and dump",
@@ -5904,6 +7191,99 @@ window.LESSONS = {
    }
   ],
   "transcript": "BRO, this stock is about to EXPLODE! Buy now! Except the guy yelling already owns a million shares. Watch the trick. Red buys at a dollar. He hypes it everywhere, and people pile in. He sells at the top. Then it crashes, and everybody else is stuck. There are sneakier versions. Wash trades: he sells to himself to fake activity. Marking the close: he buys right before the bell to push up the final price. Spoofing: he places orders he plans to cancel. And one that insiders at a firm love. A giant customer order comes in. The broker buys for himself first. Then he fills the customer's order, which pushes the price up. That's front running. Quick check. Two friends trade the same stock back and forth to make it look busy. What is it? A wash trade, or matched orders. Either way, it's illegal. If it sounds like a secret and it's posted everywhere, you're not early. You're the exit."
+ },
+ "research-rules": {
+  "title": "The secret report",
+  "video": "media/research-rules.mp4",
+  "poster": "media/research-rules.jpg",
+  "idea": "Firms can't trade ahead of their own research, bankers can't steer it, and underwriters can't push up a price just before a new issue is priced.",
+  "summary": [
+   "Trading ahead of research (FINRA Rule 5280): a firm can't change its position in a stock because it knows a research report is coming.",
+   "Research independence (Rule 2241): investment bankers can't direct, review for approval or approve research. An analyst's pay can't be tied to a particular banking deal. Reports must disclose conflicts of interest.",
+   "Quiet periods: a firm that took part in an IPO generally can't publish research on the company for 10 days afterward. After a later offering, the managers wait 3 days.",
+   "Regulation M stops underwriters and issuers from bidding for or buying a stock just before its offering is priced (one or five business days, depending on its size). Stabilizing bids are an exception with strict rules. Firms also can't pay for articles or posts meant to influence a stock's price, except for clearly labeled ads."
+  ],
+  "terms": [
+   [
+    "Trading ahead of research",
+    "Buying or selling because you know your firm's research report is about to come out. Not allowed."
+   ],
+   [
+    "Research report",
+    "A written analysis of a security with enough information to base a decision on."
+   ],
+   [
+    "Quiet period (research)",
+    "The days after an offering when participating firms can't publish research: 10 after an IPO."
+   ],
+   [
+    "Regulation M",
+    "SEC rules that stop underwriters and issuers from pushing up a price before an offering."
+   ],
+   [
+    "Restricted period",
+    "The days before pricing when Regulation M bans bids and purchases by those selling the issue."
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "A firm's trading desk learns that its analyst will upgrade a stock tomorrow. What may the desk do today?",
+    "a": [
+     "Buy for the firm's account",
+     "Nothing based on that information",
+     "Tell its best customers",
+     "Sell short"
+    ],
+    "c": 1,
+    "why": "The rule is called trading ahead of research reports."
+   },
+   {
+    "q": "A firm was an underwriter of an IPO. How long does it generally wait to publish research on that company?",
+    "a": [
+     "3 days",
+     "10 days",
+     "25 days",
+     "90 days"
+    ],
+    "c": 1,
+    "why": "It's 3 days for managers after a later offering."
+   },
+   {
+    "q": "Who may approve a research report before it's published?",
+    "a": [
+     "The investment banking department",
+     "A supervisory analyst",
+     "The company in the report",
+     "The firm's largest customer"
+    ],
+    "c": 1,
+    "why": "A supervisory analyst is a principal who's qualified to approve research. Bankers have to stay out of it."
+   },
+   {
+    "q": "What does Regulation M mainly try to prevent?",
+    "a": [
+     "Pushing up a price before an offering",
+     "Late payment for trades",
+     "Money laundering",
+     "Excessive margin loans"
+    ],
+    "c": 0,
+    "why": "People selling the new issue can't bid it up just before pricing."
+   },
+   {
+    "q": "A firm sends a blogger $500 for a glowing post about a stock it trades. What is this?",
+    "a": [
+     "A normal marketing cost",
+     "A violation",
+     "Allowed if under $1,000",
+     "Allowed if the post is true"
+    ],
+    "c": 1,
+    "why": "Firms can't pay to influence a stock's price through articles or posts."
+   }
+  ],
+  "transcript": "It's 9 at night. Nora just finished a report that says buy this stock. It comes out in the morning. By then, a lot could go wrong. Psst. Let me see that first. Here's what can't happen tonight. The firm can't buy the stock before customers see the report. That's trading ahead of research. The bankers can't change it, or even approve it. And her pay can't depend on a banking deal. Did her firm help sell the stock in an IPO? Then she stays quiet for a while. That's 10 days after an IPO, and 3 days after a later offering that her firm ran. Selling a new issue has its own hands off rule, Regulation M. Just before the price is set, the underwriters can't buy the stock to push it up. They wait until the sale is done. One more. Can the firm pay a website to say something nice about the stock? No. Nothing of value, to anyone, to move a price. Morning! The report's out in an hour, and a trader at her firm wants to buy now. Can he? No. Customers first. He has to wait.",
+  "new": 1
  },
  "insider-trading": {
   "title": "You overheard it in the elevator",
@@ -6089,6 +7469,99 @@ window.LESSONS = {
   ],
   "transcript": "It's 2 a.m. The office is flooded, a hacker's in the system, and FINRA wants a file from five years ago. Problem one: the hacker. Under Regulation S-P, firms must protect customer data, tell customers how it's shared, and let them opt out, and notify them within 30 days if it's stolen. Problem two: the flood. Every firm needs a business continuity plan. Backups. Another place to work. And a way for customers to get their money. Problem three: the file. Most emails, order tickets and ads: three years. Customer complaints: four. Account records and ledgers: six. And customers get mail. A confirmation for every trade, by settlement. A statement every quarter, or monthly if something happened. Quick check. Nothing happened in your account for months. How often do you still get a statement? At least every quarter."
  },
+ "customer-money": {
+  "title": "The great brokerage robbery",
+  "video": "media/customer-money.mp4",
+  "poster": "media/customer-money.jpg",
+  "idea": "Firms must keep customers' cash and fully paid securities apart from their own. If a firm fails, SIPC fills gaps up to $500,000.",
+  "summary": [
+   "The SEC's customer protection rule (15c3-3) makes firms keep possession or control of customers' fully paid and excess margin securities. Net customer cash goes into a special reserve bank account for the exclusive benefit of customers.",
+   "The net capital rule (15c3-1) makes a firm keep enough liquid money of its own to close down without hurting customers.",
+   "Good delivery: a paper certificate must be the right security, signed exactly as registered (on the back or on a stock power), with the signature guaranteed. Most securities are now book entry, so nothing on paper changes hands.",
+   "If a firm fails, securities registered in the customer's name go back to them, customers share the pool of customer property, and SIPC makes up shortfalls to $500,000, including up to $250,000 for cash. SIPC doesn't cover market losses, commodity futures or fixed annuities. Firms must tell customers about SIPC in writing when they open an account and once a year."
+  ],
+  "terms": [
+   [
+    "Customer protection rule",
+    "SEC Rule 15c3-3. Firms must keep customers' cash and fully paid securities apart from their own."
+   ],
+   [
+    "Special reserve account",
+    "A bank account holding customer cash for the exclusive benefit of customers."
+   ],
+   [
+    "Segregation",
+    "Keeping customers' securities separate, so the firm can't use them for its own loans."
+   ],
+   [
+    "Net capital rule",
+    "A firm must keep enough liquid money of its own to protect customers."
+   ],
+   [
+    "Good delivery",
+    "A certificate that is signed, guaranteed and otherwise ready to transfer."
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "What must a firm do with a customer's fully paid stock?",
+    "a": [
+     "Lend it to short sellers",
+     "Pledge it for a bank loan",
+     "Move it to the firm's own account",
+     "Keep it segregated"
+    ],
+    "c": 3,
+    "why": "Fully paid securities have to be in the firm's possession or control."
+   },
+   {
+    "q": "Which rule makes a firm keep enough liquid money of its own?",
+    "a": [
+     "The net capital rule",
+     "Regulation T",
+     "The customer mail rule",
+     "Regulation S-P"
+    ],
+    "c": 0,
+    "why": "It helps the firm pay customers back if it has to close."
+   },
+   {
+    "q": "A brokerage firm fails. A customer had $600,000 of stock and $100,000 of cash there, and all of it is missing. What will SIPC cover at most?",
+    "a": [
+     "$350,000",
+     "$500,000",
+     "$600,000",
+     "$700,000"
+    ],
+    "c": 1,
+    "why": "The total limit is $500,000 per customer."
+   },
+   {
+    "q": "Which problem would stop a stock certificate from being good delivery?",
+    "a": [
+     "It's more than a year old",
+     "The stock's price fell",
+     "The company changed its CEO",
+     "It isn't signed"
+    ],
+    "c": 3,
+    "why": "It has to be signed as registered, with a guaranteed signature."
+   },
+   {
+    "q": "When must firms tell customers about SIPC?",
+    "a": [
+     "Only if the firm is failing",
+     "At account opening and once a year",
+     "Every month",
+     "Only when the customer asks"
+    ],
+    "c": 1,
+    "why": "FINRA Rule 2266 requires it in writing."
+   }
+  ],
+  "transcript": "This brokerage is holding a billion dollars of other people's money. And tonight, I'm going in. He gets to vault number one. Customer cash. But most of it isn't here! It's locked in a special bank account that only customers can benefit from. Vault number two, customer stock. Fully paid shares are kept apart, so the firm can't pledge them for its own loans. It's the SEC's customer protection rule. Customers' things, and the firm's things, never get mixed. So he tries the paperwork. He finds an old paper stock certificate. But to deliver it, the owner has to sign it, and a bank or a broker has to guarantee the signature. If not, it's not good delivery. What if the whole firm goes bust? First, customers get back the securities that belong to them. Then they share the rest of the customer property. Then SIPC fills the gap, up to 500,000 dollars, with 250,000 of that for cash. One last idea. I'll say the market fell, so SIPC owes me money. Will it pay? Nope! SIPC covers a failed firm, not a falling market.",
+  "new": 1
+ },
  "prohibited-conduct": {
   "title": "Fired or fine?",
   "video": "media/prohibited-conduct.mp4",
@@ -6271,8 +7744,7 @@ window.LESSONS = {
     "why": "The extra middleman only raises the customer's cost."
    }
   ],
-  "transcript": "Seven more ways to lose your license. Number one surprises everybody. Seven. Buying a hot IPO for yourself. Those shares are for the public. Six. A customer's order is waiting, and you buy for the firm first. Nope. Customers go first. Five. Interpositioning. Adding a middleman who does nothing but raise the price. Four. Spreading a rumor to push a stock around. Three. Signing a customer's name. Not even if she said it's okay. Two. Splitting commissions with a friend who isn't registered. And number one. The secret account. If you want to trade at another firm, get your own firm's written okay first. One more. A client's on vacation and texts you, just sign my name. Fired or fine? Fired. Get her own signature. Always.",
-  "new": 1
+  "transcript": "Seven more ways to lose your license. Number one surprises everybody. Seven. Buying a hot IPO for yourself. Those shares are for the public. Six. A customer's order is waiting, and you buy for the firm first. Nope. Customers go first. Five. Interpositioning. Adding a middleman who does nothing but raise the price. Four. Spreading a rumor to push a stock around. Three. Signing a customer's name. Not even if she said it's okay. Two. Splitting commissions with a friend who isn't registered. And number one. The secret account. If you want to trade at another firm, get your own firm's written okay first. One more. A client's on vacation and texts you, just sign my name. Fired or fine? Fired. Get her own signature. Always."
  },
  "registration": {
   "title": "You passed. Can you sell stocks now?",
@@ -6365,6 +7837,99 @@ window.LESSONS = {
    }
   ],
   "transcript": "You passed the SIE! You run into the office and pick up the phone to sell a stock. Stop! The SIE alone doesn't let you sell anything. Pass the SIE. Anyone 18 or older can take it. Get hired by a firm. Pass a second exam, like the Series 7. Then you're registered. Watch the clocks. Your SIE result is good for four years. Leave the industry, and your other registrations normally last two. Two forms follow you around. The U4 signs you up: your jobs, addresses, and any trouble. The U5 signs you out. The firm files it within 30 days after you leave. What can lock you out? Any felony conviction in the last ten years. A misdemeanor involving money or lying. Or being barred by a regulator. That's called statutory disqualification. Quick check. A new hire was convicted of a felony DUI six years ago. Is that a problem? Yes. Any felony counts, for ten years."
+ },
+ "permanent-record": {
+  "title": "This goes on your permanent record",
+  "video": "media/permanent-record.mp4",
+  "poster": "media/permanent-record.jpg",
+  "idea": "The CRD is the industry's central file on every registered person. Forms U4 and U5 feed it, and the public sees part of it on BrokerCheck.",
+  "summary": [
+   "The Central Registration Depository (CRD) is the database of registration records, run by FINRA. It holds Forms U4 and U5, exams, work history and disclosures.",
+   "Form U4 registers a person with a firm and has to stay current, generally within 30 days of a change (10 days for an event that causes statutory disqualification). Form U5 is filed within 30 days of leaving, with the reason, and the person gets a copy.",
+   "BrokerCheck shows the public part of the record for free: registrations, 10 years of work history, exams and disclosures such as customer disputes, certain criminal matters and regulatory actions. People stay listed for 10 years after they leave, and longer if they were disciplined or barred.",
+   "Willfully hiding a reportable event on Form U4 can lead to statutory disqualification. Supervisors should follow up on red flags, such as many complaints, unexplained wealth, unapproved outside jobs, or a rep who avoids time off."
+  ],
+  "terms": [
+   [
+    "CRD",
+    "Central Registration Depository. The database of registration records, run by FINRA."
+   ],
+   [
+    "Disclosure event",
+    "Something that must go on a person's record, such as a criminal charge, bankruptcy or customer dispute."
+   ],
+   [
+    "Red flag",
+    "A warning sign that a supervisor should look into."
+   ],
+   [
+    "Fingerprinting",
+    "Required for most people in the business, so their criminal history can be checked."
+   ],
+   [
+    "Willful omission",
+    "Leaving out something on purpose. On Form U4 it can lead to disqualification."
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "Which database holds the registration records of securities professionals?",
+    "a": [
+     "The CRD",
+     "EMMA",
+     "EDGAR",
+     "The SDN list"
+    ],
+    "c": 0,
+    "why": "Forms U4 and U5 feed the Central Registration Depository."
+   },
+   {
+    "q": "A representative is fired. Which form explains why, and who files it?",
+    "a": [
+     "Form U4, filed by the representative",
+     "Form U5, filed by the SEC",
+     "Form U5, filed by the firm",
+     "Form ADV, filed by the state"
+    ],
+    "c": 2,
+    "why": "The firm files it within 30 days and gives the person a copy."
+   },
+   {
+    "q": "A representative leaves the business with a clean record. How long do they stay on BrokerCheck?",
+    "a": [
+     "10 years",
+     "30 days",
+     "2 years",
+     "Forever"
+    ],
+    "c": 0,
+    "why": "People with certain disciplinary events stay listed longer."
+   },
+   {
+    "q": "Which of these is a red flag for a supervisor?",
+    "a": [
+     "A rep who asks for more training",
+     "A rep with a new phone number",
+     "A rep who works near home",
+     "A rep who won't take any vacation"
+    ],
+    "c": 3,
+    "why": "Avoiding time off can mean someone is hiding activity from coworkers."
+   },
+   {
+    "q": "Why are new employees at a brokerage firm fingerprinted?",
+    "a": [
+     "To open the vault",
+     "To sign customer orders",
+     "To check for a criminal record",
+     "To get a tax number"
+    ],
+    "c": 2,
+    "why": "It's an SEC requirement for most people at broker-dealers."
+   }
+  ],
+  "transcript": "Remember when your principal said, this is going on your permanent record? In this business, it's real. It's called the CRD. It's FINRA's giant file on everybody in the business. You join a firm, and Form U4 goes in, with your fingerprints. You move, or get charged with a crime? You update it, usually within 30 days. You leave, and the firm files Form U5, saying why. Who gets to read it? Regulators see everything. The public sees a big part of it, for free, on BrokerCheck, even for years after you leave. So I just won't mention that little arrest. Wrong. Hiding it is its own violation, and it can end your career. They have your fingerprints! Firms look for warning signs, too. A desk full of customer complaints. A lifestyle that doesn't fit the paycheck. Or a rep who never takes a day off. Someone might be hiding something. Report card time. A customer wants to check a broker's history. Where should they look? BrokerCheck. It's free, and it's not on anybody's refrigerator.",
+  "new": 1
  },
  "continuing-education": {
   "title": "Homework never ends",
@@ -6824,8 +8389,7 @@ window.LESSONS = {
     "why": "Arbitration settles money disputes. The Code of Procedure is for discipline."
    }
   ],
-  "transcript": "All rise! FINRA versus Red, for selling fake investments. How do you plead? Totally innocent. Ask anybody. Real cases have fewer costumes. FINRA files a complaint. Red gets 25 days to answer in writing. A hearing panel listens to both sides. Then it decides. If Red hates the decision, he can appeal, but the order matters. First, FINRA's National Adjudicatory Council. Then the SEC. Then a federal court. Or he can skip the hearing and settle. He doesn't admit or deny anything. He takes the punishment. And the case is closed. But it follows him. His Form U4 has to list customer complaints, criminal charges, bankruptcies, and unpaid court judgments. And anyone can look up a broker's history on BrokerCheck. Final verdict. Red loses in front of the panel. Where does he appeal first? The National Adjudicatory Council. Case closed.",
-  "new": 1
+  "transcript": "All rise! FINRA versus Red, for selling fake investments. How do you plead? Totally innocent. Ask anybody. Real cases have fewer costumes. FINRA files a complaint. Red gets 25 days to answer in writing. A hearing panel listens to both sides. Then it decides. If Red hates the decision, he can appeal, but the order matters. First, FINRA's National Adjudicatory Council. Then the SEC. Then a federal court. Or he can skip the hearing and settle. He doesn't admit or deny anything. He takes the punishment. And the case is closed. But it follows him. His Form U4 has to list customer complaints, criminal charges, bankruptcies, and unpaid court judgments. And anyone can look up a broker's history on BrokerCheck. Final verdict. Red loses in front of the panel. Where does he appeal first? The National Adjudicatory Council. Case closed."
  },
  "exam-day": {
   "title": "How to beat the SIE",
@@ -6935,9 +8499,11 @@ window.SECTIONS = [
    "financial-statements",
    "market-players",
    "four-markets",
+   "trading-halts",
    "ipo",
    "underwriting",
    "going-public-paperwork",
+   "ipo-extras",
    "exempt-offerings",
    "strong-dollar"
   ]
@@ -6956,29 +8522,36 @@ window.SECTIONS = [
    "bond-prices",
    "bond-yields",
    "bond-fine-print",
+   "yield-to-worst",
    "ratings-and-calls",
    "treasuries",
    "treasury-auctions",
    "yield-curve",
    "municipal-bonds",
    "more-munis",
+   "taxable-munis",
    "money-market",
    "mortgage-securities",
    "mutual-funds",
    "fund-fees",
+   "fund-discounts",
    "etfs-and-friends",
    "reits-and-private-funds",
+   "reit-types",
    "limited-partnerships",
    "oil-and-gas",
    "annuities",
    "annuity-units",
+   "variable-life",
    "529-and-able",
    "options-basics",
    "call-options",
    "put-options",
    "covered-calls-protective-puts",
    "closing-options",
+   "straddles-and-spreads",
    "investment-risks",
+   "name-that-risk",
    "diversification"
   ]
  },
@@ -6995,18 +8568,25 @@ window.SECTIONS = [
    "corporate-actions",
    "margin",
    "margin-paperwork",
+   "short-margin",
    "account-types",
    "adviser-or-broker",
    "account-registrations",
+   "business-accounts",
    "retirement-accounts",
    "deferred-comp",
+   "tax-perk-accounts",
    "know-your-customer",
+   "suitability",
    "money-laundering",
    "measuring-returns",
+   "investment-taxes",
    "market-indexes",
    "market-manipulation",
+   "research-rules",
    "insider-trading",
    "records-and-privacy",
+   "customer-money",
    "prohibited-conduct",
    "more-violations"
   ]
@@ -7017,6 +8597,7 @@ window.SECTIONS = [
   "count": 7,
   "lessons": [
    "registration",
+   "permanent-record",
    "continuing-education",
    "communications",
    "gifts-and-side-jobs",

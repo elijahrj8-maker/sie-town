@@ -1421,5 +1421,260 @@ window.FLOOR = {
    "c": 0,
    "why": "The NAC comes first. After that, the SEC, and then a federal court."
   }
+ ],
+ "trading-halts": [
+  {
+   "who": "jax",
+   "says": "The S&P 500 just fell 7% and it's only 11 in the morning! Is the market closed for good?",
+   "q": "What do you tell Jax?",
+   "a": [
+    "Trading pauses for 15 minutes",
+    "The market is closed for the day",
+    "Only short sales are stopped",
+    "Nothing happens until 20%"
+   ],
+   "c": 0,
+   "why": "A 7% drop is Level 1. It pauses all trading for 15 minutes if it happens before 3:25 p.m."
+  }
+ ],
+ "ipo-extras": [
+  {
+   "who": "mayor",
+   "says": "Everyone wants our IPO of 2 million shares! Can the underwriters sell some extra?",
+   "q": "How many extra, at most?",
+   "a": [
+    "300,000 shares",
+    "100,000 shares",
+    "500,000 shares",
+    "2 million shares"
+   ],
+   "c": 0,
+   "why": "That's the greenshoe. It lets them sell up to 15% more: 15% of 2 million is 300,000."
+  }
+ ],
+ "yield-to-worst": [
+  {
+   "who": "grandma",
+   "says": "This callable bond costs $1,100. What's the least I'd earn if they pay every cent?",
+   "q": "Which number do you show her?",
+   "a": [
+    "Yield to worst",
+    "Coupon rate",
+    "Current yield",
+    "Credit spread"
+   ],
+   "c": 0,
+   "why": "It's the lowest of her possible yields. For a bond above par, that's usually the yield to call."
+  }
+ ],
+ "taxable-munis": [
+  {
+   "who": "dad",
+   "says": "Our town needs cash until property taxes come in this fall. What could it sell?",
+   "q": "What fits best?",
+   "a": [
+    "Tax anticipation notes",
+    "30-year revenue bonds",
+    "Treasury bills",
+    "Negotiable CDs"
+   ],
+   "c": 0,
+   "why": "TANs are short-term loans that get paid back when the taxes arrive."
+  }
+ ],
+ "reit-types": [
+  {
+   "who": "grandma",
+   "says": "I want real estate, but I might need my money back any day.",
+   "q": "Which REIT suits her?",
+   "a": [
+    "An exchange-listed REIT",
+    "A private REIT",
+    "A registered non-listed REIT",
+    "A brand-new private REIT"
+   ],
+   "c": 0,
+   "why": "Listed REITs trade all day like stocks. The others can be very hard to sell."
+  }
+ ],
+ "fund-discounts": [
+  {
+   "who": "remy",
+   "says": "I'm putting $48,000 into this fund. The sales charge drops at $50,000.",
+   "q": "What must you tell Remy?",
+   "a": [
+    "$2,000 more gets a lower charge",
+    "Nothing, it's Remy's choice",
+    "Split it between two funds",
+    "Wait until next year"
+   ],
+   "c": 0,
+   "why": "Keeping quiet to earn a bigger commission is a breakpoint sale, which is a violation."
+  }
+ ],
+ "variable-life": [
+  {
+   "who": "nora",
+   "says": "I want life insurance that lasts forever, and I'd like to pick the investments.",
+   "q": "Which policy fits?",
+   "a": [
+    "Variable life",
+    "Term life",
+    "Whole life",
+    "A life-only annuity"
+   ],
+   "c": 0,
+   "why": "The owner picks investments in a separate account. A minimum death benefit is guaranteed."
+  }
+ ],
+ "straddles-and-spreads": [
+  {
+   "who": "jax",
+   "says": "A court rules on this company tomorrow. The stock will jump or crash, but I can't tell which!",
+   "q": "What could Jax buy?",
+   "a": [
+    "A straddle",
+    "A covered call",
+    "A bull spread",
+    "A Treasury bill"
+   ],
+   "c": 0,
+   "why": "A call and a put together can pay off if the price moves far either way."
+  }
+ ],
+ "name-that-risk": [
+  {
+   "who": "kai",
+   "says": "My limited partnership is doing fine, but nobody will buy my share.",
+   "q": "Which risk is this?",
+   "a": [
+    "Liquidity risk",
+    "Inflation risk",
+    "Call risk",
+    "Currency risk"
+   ],
+   "c": 0,
+   "why": "It means you can't sell quickly at a fair price."
+  }
+ ],
+ "short-margin": [
+  {
+   "who": "jax",
+   "says": "I want to sell short $20,000 of stock. How much do I put up?",
+   "q": "What's the deposit under Reg T?",
+   "a": [
+    "$10,000",
+    "$2,000",
+    "$5,000",
+    "$6,000"
+   ],
+   "c": 0,
+   "why": "Regulation T asks for 50% on short sales too. The 30% level comes later."
+  }
+ ],
+ "business-accounts": [
+  {
+   "who": "mayor",
+   "says": "I work for a company and want to open its trading account today.",
+   "q": "What do you need first?",
+   "a": [
+    "A corporate resolution",
+    "The mayor's own tax return",
+    "A trust agreement",
+    "Letters testamentary"
+   ],
+   "c": 0,
+   "why": "It shows that the company allows the account and names who can trade in it."
+  }
+ ],
+ "tax-perk-accounts": [
+  {
+   "who": "teacher",
+   "says": "I teach at a public school and want to save for retirement through work.",
+   "q": "Which plan is it, most likely?",
+   "a": [
+    "A 403(b)",
+    "A SEP IRA",
+    "A SIMPLE IRA",
+    "A Keogh plan"
+   ],
+   "c": 0,
+   "why": "Public schools and many nonprofits offer 403(b) plans."
+  }
+ ],
+ "suitability": [
+  {
+   "who": "mayor",
+   "says": "Our town pension fund got 60 trades this year. Each one was fine, but the fees are huge!",
+   "q": "Which duty was broken?",
+   "a": [
+    "Quantitative suitability",
+    "Reasonable-basis suitability",
+    "Good delivery",
+    "The quiet period"
+   ],
+   "c": 0,
+   "why": "Each trade may look fine, but together they're too many for this customer. It's one of the three parts of suitability."
+  }
+ ],
+ "investment-taxes": [
+  {
+   "who": "dad",
+   "says": "I bought a stock ten months ago, and it doubled. Should I know anything before I sell?",
+   "q": "What do you point out?",
+   "a": [
+    "The gain would be short-term",
+    "The gain would be tax free",
+    "He'd owe a 10% penalty",
+    "He must wait 30 days"
+   ],
+   "c": 0,
+   "why": "Held a year or less, it's taxed as ordinary income. After more than a year, the rate is usually lower."
+  }
+ ],
+ "research-rules": [
+  {
+   "who": "remy",
+   "says": "Your firm just ran this company's IPO. Can I read your analyst's opinion on it today?",
+   "q": "What do you say?",
+   "a": [
+    "Not yet, it's the quiet period",
+    "Yes, but only by phone",
+    "Yes, for a fee",
+    "Never, it's banned forever"
+   ],
+   "c": 0,
+   "why": "Firms that worked on an IPO wait 10 days before publishing research on it."
+  }
+ ],
+ "customer-money": [
+  {
+   "who": "milo",
+   "says": "I paid in full for my shares. Can your firm use them to borrow money?",
+   "q": "What do you tell Milo?",
+   "a": [
+    "No, they must be kept apart",
+    "Yes, up to 140%",
+    "Yes, if we pay him interest",
+    "Yes, for up to 30 days"
+   ],
+   "c": 0,
+   "why": "Fully paid securities have to be set aside. Only margin customers' shares can be pledged."
+  }
+ ],
+ "permanent-record": [
+  {
+   "who": "tess",
+   "says": "Before I hire this broker, can I check for past complaints?",
+   "q": "Where do you send her?",
+   "a": [
+    "BrokerCheck",
+    "EMMA",
+    "EDGAR",
+    "The Fed's website"
+   ],
+   "c": 0,
+   "why": "It's free, and it shows a broker's jobs, exams, complaints and discipline."
+  }
  ]
 };

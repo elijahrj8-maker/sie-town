@@ -27,6 +27,7 @@ window.SIE = (function () {
   function state() {                                 // the newest learning data, with a finished practice exam counted in
     var st = LEARN.load(), x = exam();
     if (LEARN.count(st, x)) LEARN.change(function (s) { LEARN.count(s, x); });
+    if (LEARN.settle(st, bests(), Date.now())) LEARN.change(function (s) { LEARN.settle(s, bests(), Date.now()); });      // the study plan's part for today
     return st;
   }
 
@@ -57,7 +58,8 @@ window.SIE = (function () {
     loud: "M4 10v4h3.5L12 18V6L7.5 10zM15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10", quiet: "M4 10v4h3.5L12 18V6L7.5 10zM16 10l4 4M20 10l-4 4",
     search: "M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.8-4.8", clock: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4.5l3 2",
     star: "M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z", heart: "M12 20S4 15 4 9.3A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 8 1.9C20 15 12 20 12 20z",
-    play: "M8 5.5v13L18.5 12z", crown: "M4 18h16l1-10-5 4-4-7-4 7-5-4z"
+    sort: "M4 5h7v6H4zM13 5h7v6h-7zM8.5 14h7v6h-7z", mail: "M4 6h16v12H4zM4 7l8 6.5L20 7", desk: "M4 19h16M5 15l4.5-5 3.5 3L19 6M19 6h-4M19 6v4", math: "M5 7h6M8 4v6M14 7h5M5.5 14.5l5 5M10.5 14.5l-5 5M14 15.5h5M14 18.5h5", cards: "M4 8h11v12H4zM8 8V4h12v12h-5", chat: "M4 5h16v11H11l-4 4v-4H4z", book: "M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13",
+    play: "M8 5.5v13L18.5 12z", calendar: "M5 6.5h14V20H5zM5 11h14M9 4v4M15 4v4", numbers: "M9 4 7 20M17 4l-2 16M4.5 9h16M3.5 15h16", crown: "M4 18h16l1-10-5 4-4-7-4 7-5-4z"
   };
   function icon(name) {
     return svg("svg", { viewBox: "0 0 24 24", class: "icon" + (/star|heart|play|crown/.test(name) ? " solid" : ""), "aria-hidden": "true" }, svg("path", { d: ICONS[name] }));
@@ -87,12 +89,19 @@ window.SIE = (function () {
     top.replaceChildren(
       el("a", { class: "brand", href: "index.html" }, [el("img", { src: "art/icon.webp", alt: "", width: 34, height: 34 }), "SIE Town"]),
       el("nav", { "aria-label": "Main" }, links.map(function (x) {
-        return el("a", { href: x[1], class: "tab", "aria-current": x[0] === here || (x[0] === "town" && here === "lesson") ? "page" : null },
+        return el("a", { href: x[1], class: "tab", "aria-current": x[0] === here || (x[0] === "town" && /^(lesson|plan|how)$/.test(here)) || (x[0] === "review" && /^(numbers|cards)$/.test(here)) ? "page" : null },
           [icon(x[0]), el("span", {}, x[2]), x[0] === "review" && due ? el("b", { class: "badge", "aria-label": due + " due" }, due > 99 ? "99+" : String(due)) : null]);
       })),
       el("a", { class: "streak" + (st.days.indexOf(LEARN.day(now)) >= 0 ? " on" : ""), href: "progress.html", "aria-label": days ? many(days, "day") + " in a row" : "No study days yet" }, [icon("sun"), String(days)]));
     if (here !== "town" && !document.querySelector(".skyline")) document.body.append(el("div", { class: "skyline", "aria-hidden": "true" }));
     if (!LEARN.saved() && !document.querySelector(".blocked")) top.after(el("p", { class: "wrap note blocked" }, "Your browser is blocking saved data, so your progress will be lost when you leave."));
+  }
+
+  // A message from the red flag inbox. With tap(line), its lines are buttons.
+  var MAIL = { email: ["Email", "mail"], text: ["Text message", "chat"], post: ["Post online", "chat"], ad: ["Ad", "loud"] };
+  function letter(m, tap) {
+    return el("div", { class: "letter " + m.kind }, [el("div", { class: "from" }, [icon(MAIL[m.kind][1]), el("p", {}, [el("b", {}, m.frm), el("small", {}, MAIL[m.kind][0] + ". " + m.about)])]),
+      el("div", { class: "lines" }, m.lines.map(function (t, i) { return tap ? button(t, function () { tap(i); }, "line") : el("p", { class: "line" }, t); }))]);
   }
 
   // ---------------------------------------------------------------- one question with four choices
@@ -104,9 +113,9 @@ window.SIE = (function () {
       return el("button", { type: "button", class: "pick", on: { click: function () { pick(i); } } }, [el("span", { class: "key", "aria-hidden": "true" }, "ABCD"[i]), el("span", { class: "text" }, text)]);
     });
     var says = q.says && !opts.heard ? el("div", { class: "says" }, [el("img", { src: "art/face-" + q.who + ".webp", alt: "", width: 56, height: 56 }), el("p", {}, "\u201c" + q.says + "\u201d")]) : null;       // a customer from the trading floor
-    var box = el("div", { class: "ask" }, [opts.count ? el("p", { class: "count" }, opts.count) : null, says, title, el("div", { class: "picks" }, picks), say]);
+    var box = el("div", { class: "ask" }, [opts.count ? el("p", { class: "count" }, opts.count) : null, says, q.mail && !opts.heard ? letter(q.mail) : null, title, el("div", { class: "picks" }, picks), say]);
     function pick(i) {
-      if (over) return;
+      if (over || picks[i].disabled) return;
       over = true;
       removeEventListener("keydown", keys);
       var right = i === q.c;
@@ -138,6 +147,7 @@ window.SIE = (function () {
       if (i >= 0 && i < picks.length && e.key.length === 1) pick(i);
     }
     if (opts.keys !== false) addEventListener("keydown", keys);
+    box.drop = function (list) { list.forEach(function (i) { picks[i].disabled = true; picks[i].classList.add("out"); }); };      // fifty-fifty
     box.focusTitle = function () { title.focus({ preventScroll: true }); };
     return box;
   }
@@ -190,6 +200,8 @@ window.SIE = (function () {
     return box;
   }
   function me() { var w = kept("sie-me"); return ["mia", "jax", "kai"].indexOf(w) < 0 ? "mia" : w; }
+  function date(day, how) { return new Date(day * 86400000).toLocaleDateString(undefined, Object.assign({ timeZone: "UTC" }, how || { weekday: "long", month: "long", day: "numeric" })); }       // day = days since 1970, as saved in the plan
+  var OFFICIAL = "https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie-practice-test";
   function show404(root, title, text) {
     root.append(el("section", { class: "wrap page" }, [el("h1", {}, title), el("p", {}, text), el("a", { class: "btn", href: "index.html" }, "Back to town")]));
   }
@@ -289,5 +301,5 @@ window.SIE = (function () {
   ["pageswap", "pagereveal"].forEach(function (n) { addEventListener(n, function (e) { var t = e.viewTransition; if (t) [t.ready, t.finished].forEach(function (p) { p.catch(function () {}); }); }); });
   shell();
   return { PASS: PASS, LEVEL: LEVEL, calm: calm, keep: keep, kept: kept, bests: bests, saveBest: saveBest, exam: exam, state: state, el: el, svg: svg, button: button, many: many, link: link, param: param,
-    icon: icon, stars: starRow, chip: chip, meter: meter, focusList: focusList, shell: shell, ask: ask, run: run, rewatch: rewatch, result: result, toTop: toTop, me: me, lost: show404, dots: dots, actor: actor, sound: sound, soundButton: soundButton, confetti: confetti };
+    icon: icon, stars: starRow, chip: chip, meter: meter, focusList: focusList, shell: shell, letter: letter, ask: ask, run: run, rewatch: rewatch, result: result, date: date, OFFICIAL: OFFICIAL, toTop: toTop, me: me, lost: show404, dots: dots, actor: actor, sound: sound, soundButton: soundButton, confetti: confetti };
 })();
