@@ -23,7 +23,7 @@
       var q = Math.min(s.n, 12);
       return ["review.html#go", "review", q ? "Review " + many(q, "question") : "Daily review", s.n > q ? q + " of the " + s.n + " that are due" : q ? "About " + many(Math.max(1, Math.ceil(q / 2)), "minute") : "All caught up"];
     }
-    if (s.kind === "lesson") return [SIE.link(s.id), "play", LESSONS[s.id].title, s.of > 1 ? "Lesson " + (s.have + 1) + " of " + s.of + " for today" : "Stop " + (order.indexOf(s.id) + 1) + ": a one-minute video and 5 questions"];
+    if (s.kind === "lesson") return [SIE.link(s.id), "play", LESSONS[s.id].title, s.of > 1 ? "Lesson " + (s.have + 1) + " of " + s.of + " for today" : "Stop " + (order.indexOf(s.id) + 1) + ": a short video and 5 questions"];
     if (s.kind === "numbers") return ["numbers.html#go", "numbers", "Drill the numbers", "Ten limits, percentages and deadlines"];
     if (s.kind === "finra") return ["progress.html#ready", "exam", "Take FINRA's own practice test", "75 questions, free, on finra.org"];
     if (s.kind === "examday") return ["numbers.html", "star", "It's exam day. Good luck!", "Bring your ID, arrive early, and answer every question"];
@@ -56,7 +56,7 @@
   }
   function hero() {
     var days = LEARN.streak(st, now), passed = order.filter(function (id) { return bests[id] >= SIE.PASS; }).length;
-    var words = !started ? ["Learn the SIE one minute at a time", "Watch a one-minute video, answer five questions, and move to the next stop. Come back tomorrow, and you'll be quizzed on what you missed."]
+    var words = !started ? ["Learn the SIE one short video at a time", "Watch a short video, answer five questions, and move to the next stop. Come back tomorrow, and you'll be quizzed on what you missed."]
       : !next ? ["You made it across town", "Every lesson is passed. Now keep it fresh with reviews and practice exams."]
       : ["Welcome back to SIE Town", (days > 1 ? "That's " + days + " days in a row. " : "") + "You've passed " + passed + " of " + order.length + " stops."];
     var who = SIE.actor(me, me === "mia" ? "wave" : "joy", "greeter");
@@ -139,7 +139,7 @@
     return el("li", { class: "stop" + (pass ? " passed" : "") + (id === next ? " next" : "") }, el("a", { id: "stop-" + id, href: SIE.link(id), "aria-label": "Stop " + (i + 1) + ": " + L.title + ", " + state + (bad ? ", needs work" : "") + (fresh ? ", new" : "") }, [
       el("span", { class: "disc" }, [String(i + 1), bad ? el("i", { class: "flag bad" }, SIE.icon("alert")) : pass ? el("i", { class: "flag" }, SIE.icon("check")) : null]),
       el("span", { class: "label" }, [pass ? SIE.stars(stars) : null, el("span", { class: "name" }, [fresh ? el("span", { class: "new" }, "New") : null, L.title])]),
-      el("span", { class: "peek", "aria-hidden": "true" }, [el("img", { src: L.poster, alt: "", loading: "lazy", width: 90, height: 160 }), el("span", {}, [el("b", {}, bad ? SIE.LEVEL.weak : pass ? "Best score: " + bests[id] + " of 5" : fresh ? "New lesson" : "One-minute video"), L.idea])])]));
+      el("span", { class: "peek", "aria-hidden": "true" }, [el("img", { src: L.poster, alt: "", loading: "lazy", width: 90, height: 160 }), el("span", {}, [el("b", {}, bad ? SIE.LEVEL.weak : pass ? "Best score: " + bests[id] + " of 5" : fresh ? "New lesson" : "Short video"), L.idea])])]));
   }
   function part(s, n) {
     var done = s.lessons.filter(function (id) { return bests[id] >= SIE.PASS; }).length, B = GAMES.boss.BOSSES[n], beaten = GAMES.wins(st, "boss").indexOf(String(n)) >= 0;

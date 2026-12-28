@@ -1,6 +1,6 @@
 # SIE Town
 
-A free study site for the SIE exam: 92 one-minute video lessons with deeper reading and quick games, a day-by-day study plan, daily review, definition cards, a numbers drill, eight games and timed practice exams.
+A free study site for the SIE exam: 92 short video lessons with deeper reading and quick games, a day-by-day study plan, daily review, definition cards, a numbers drill, eight games and timed practice exams.
 New here? The "How to use SIE Town" page has a two-minute video that follows one student from picking an exam day to being ready for it.
 Your progress stays in your own browser. There are no accounts, and the site collects nothing about you.
 

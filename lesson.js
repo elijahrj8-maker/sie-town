@@ -28,7 +28,7 @@
   var after = el("div", { class: "after", hidden: "" }), screen = el("div", { class: "screen" }, [video, after, broken]), desk = el("div", { class: "desk card" });
   var points = (window.DEEPER || {})[id] || [], onward = game ? "Play: " + game.name : "Start the questions";
   var notes = el("section", { class: "card short", "aria-labelledby": "short" }, [el("h2", { id: "short", tabindex: "-1" }, "The short version"), el("p", { class: "idea" }, L.idea)].concat(L.summary.map(function (p) { return el("p", {}, p); }))
-    .concat(points.length ? [el("div", { class: "deeper" }, [el("h2", {}, "Go deeper"), el("p", { class: "muted" }, "What a one-minute video can't fit. The exam asks about this too.")].concat(points.map(function (p) { return el("div", { class: p[0] === "Common trap" ? "trap" : null }, [el("h3", {}, p[0]), el("p", {}, p[1])]); })))] : [],
+    .concat(points.length ? [el("div", { class: "deeper" }, [el("h2", {}, "Go deeper"), el("p", { class: "muted" }, "What a short video can't fit. The exam asks about this too.")].concat(points.map(function (p) { return el("div", { class: p[0] === "Common trap" ? "trap" : null }, [el("h3", {}, p[0]), el("p", {}, p[1])]); })))] : [],
       el("details", {}, [el("summary", {}, "Read the transcript"), el("p", {}, L.transcript)]),
       el("div", { class: "row" }, [button(onward, game ? play : questions), game ? button("Skip to the questions", questions, "quiet") : null])));
   var side = el("div", { class: "side" }, [desk, notes, el("p", { class: "muted away" }, "Your notes are hidden until you finish.")]), stage = el("div", { class: "stage" }, [screen, side]);

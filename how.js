@@ -5,7 +5,7 @@
   var video = el("video", { controls: "", playsinline: "", preload: "metadata", poster: "media/how-it-works.jpg", src: "media/how-it-works.mp4", "aria-label": "How to use SIE Town", width: 540, height: 960 });
   var STEPS = [
     ["calendar", "Set your exam day", "The study plan splits the lessons, reviews and practice exams over the days you have. No date yet? Pick a pace.", "plan.html", "Make a study plan"],
-    ["play", "Do your lessons in five steps", "Guess first, watch the video and see if you were right, read the key points, play the quick game if there is one, then answer five questions. The reading matters: the exam asks about things a one-minute video can't fit.", SIE.link(first), "Open a lesson"],
+    ["play", "Do your lessons in five steps", "Guess first, watch the video and see if you were right, read the key points, play the quick game if there is one, then answer five questions. The reading matters: the exam asks about things a short video can't fit.", SIE.link(first), "Open a lesson"],
     ["review", "Clear your review every day", "The site brings back what you missed the same day, the next day, then further apart. Ten minutes is plenty.", "review.html", "See today's review"],
     ["cards", "Learn the words and the numbers", "Flip through the definition cards, and drill the numbers the exam likes to ask about.", "cards.html", "Flip some cards"],
     ["games", "Play when you're tired of reading", "Every game trains something the exam asks for. The Games page suggests one for your weakest topic.", "games.html", "See the games"],
