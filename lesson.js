@@ -50,7 +50,7 @@
       cover.textContent = covered ? "Show all the answers" : "Cover the answers and test yourself";
     }
     draw();
-    return el("div", { class: "fact-table" }, [el("table", { "aria-label": name }, [t.head.length ? el("thead", {}, el("tr", {}, t.head.map(function (h) { return h ? el("th", { scope: "col" }, h) : el("td"); }))) : null, body]), t.note ? el("p", {}, rich(t.note)) : null, cover]);
+    return el("div", { class: "fact-table" }, [cover, el("table", { "aria-label": name }, [t.head.length ? el("thead", {}, el("tr", {}, t.head.map(function (h) { return h ? el("th", { scope: "col" }, h) : el("td"); }))) : null, body]), t.note ? el("p", {}, rich(t.note)) : null]);
   }
   function hook() { return more.hook ? el("div", { class: "hook" }, [el("h3", {}, "Remember this"), el("p", {}, more.hook)]) : null; }
   var back = el("section", { class: "extra", hidden: "" });
@@ -62,12 +62,43 @@
       SIE.ask(q, { keys: false, lesson: false, done: function (right) { LEARN.change(function (st) { LEARN.answer(st, key, right, Date.now()); }); SIE.shell(); } }));
     back.hidden = false;
   }
-  var notes = el("section", { class: "card short", "aria-labelledby": "short" }, [el("h2", { id: "short", tabindex: "-1" }, "The short version"), el("p", { class: "idea" }, L.idea)].concat(L.summary.map(function (p) { return el("p", {}, rich(p)); }), [hook()])
-    .concat(more.points.length ? [el("div", { class: "deeper" }, [el("h2", {}, "Go deeper"), el("p", { class: "muted" }, "Details and examples. The exam asks about this too.")].concat(more.points.map(function (p) { return el("div", { class: p[0] === "Common trap" ? "trap" : null }, [el("h3", {}, p[0]), p[1] ? el("p", {}, rich(p[1])) : null, p[2] ? table(p[2], p[0]) : null]); })))] : [],
-      more.tries.length ? [el("section", { class: "extra" }, [el("h2", {}, "Your turn"), el("p", { class: "muted" }, "Say your answer first, then tap to check."), el("p", { class: "asked" }, more.ask),
-        el("ol", { class: "tries" }, more.tries.map(function (t) { return el("li", {}, [el("span", {}, t[0]), peek(t[1], "Show the answer", t[0])]); }))])] : [], [back],
-      el("details", {}, [el("summary", {}, "Read the transcript"), el("p", {}, L.transcript)]),
-      el("div", { class: "row" }, [button(onward, game ? play : questions), game ? button("Skip to the questions", questions, "quiet") : null])));
+  function point(p) {
+    return el("div", { class: p[0] === "Common trap" ? "trap" : null }, [
+      el("h3", {}, p[0]), p[1] ? el("p", {}, rich(p[1])) : null, p[2] ? table(p[2], p[0]) : null
+    ]);
+  }
+  // Reuse the worked example verbatim for review. If a definition is missing or the
+  // heading changes, render the original reading without removing any of its points.
+  var example = (window.EXAMPLES || {})[id];
+  var original = example && more.points.find(function (p) { return p[0] === example.point; });
+  var hasExample = !!(window.lessonExample && original);
+  function deeper() {
+    if (!more.points.length) return null;
+    var blocks = [el("h2", {}, "Go deeper")];
+    if (hasExample) blocks.push(window.lessonExample.render(example, point(original)));
+    else blocks.push(el("p", { class: "muted" }, "Details and examples. The exam asks about this too."));
+    more.points.forEach(function (p) { if (!hasExample || p !== original) blocks.push(point(p)); });
+    return el("div", { class: "deeper" }, blocks);
+  }
+  function yourTurn() {
+    if (!more.tries.length) return null;
+    return el("section", { class: "extra" }, [
+      el("h2", {}, "Your turn"), el("p", { class: "muted" }, "Say your answer first, then tap to check."),
+      more.ask && more.ask !== "Your turn" ? el("p", { class: "asked" }, more.ask) : null,
+      el("ol", { class: "tries" }, more.tries.map(function (t) {
+        return el("li", {}, [el("span", {}, t[0]), peek(t[1], "Show the answer", t[0])]);
+      }))
+    ]);
+  }
+  var shortTitle = el("h2", { id: "short", tabindex: "-1" }, "The short version");
+  var notes = el("section", { class: "card short", "aria-labelledby": "short" }, [
+    hasExample ? el("div", { class: "ex-intro" }, [shortTitle, el("a", { href: "#example" }, [SIE.icon("desk"), "Try it"])]) : shortTitle,
+    el("p", { class: "idea" }, L.idea)
+  ].concat(L.summary.map(function (p) { return el("p", {}, rich(p)); }), [
+    hook(), deeper(), yourTurn(), back,
+    el("details", {}, [el("summary", {}, "Read the transcript"), el("p", {}, L.transcript)]),
+    el("div", { class: "row" }, [button(onward, game ? play : questions), game ? button("Skip to the questions", questions, "quiet") : null])
+  ]));
   var side = el("div", { class: "side" }, [desk, notes, el("p", { class: "muted away" }, "Your notes are hidden until you finish.")]), stage = el("div", { class: "stage" }, [screen, side]);
   function mode(name) {                              // "early": guessing, "reading": the notes take over, "play": the game, "quiz": answering. The notes would give answers away, so they wait. On phones the guess comes before the video.
     root.className = name;
@@ -208,8 +239,13 @@
     cards(),
     el("nav", { class: "wrap ends", "aria-label": "Lessons" }, [prev ? el("a", { href: SIE.link(prev) }, [el("small", {}, "Previous stop"), LESSONS[prev].title]) : el("span"),
       next ? el("a", { href: SIE.link(next) }, [el("small", {}, "Next stop"), LESSONS[next].title]) : el("a", { href: "exam.html" }, [el("small", {}, "You've reached the end"), "Take a practice exam"])]));
-  if (typeof SIE.bests()[id] === "number" || L.quiz.some(function (_, i) { return SIE.state().a[id + ":" + i]; })) {      // been here before. A game question on the topic doesn't count
-    if (SIE.bests()[id] >= SIE.PASS) allDone();
+  if (SIE.bests()[id] >= SIE.PASS) allDone();
+  if (hasExample && location.hash === "#example") {
+    step("read");
+    mode("reading");
+    lookBack();
+    notes.querySelector("#example").scrollIntoView();
+  } else if (typeof SIE.bests()[id] === "number" || L.quiz.some(function (_, i) { return SIE.state().a[id + ":" + i]; })) {      // been here before. A game question on the topic doesn't count
     ready();
     step(null);
   } else guessing();

@@ -698,7 +698,7 @@ window.DEEPER = {
   ]
  },
  "trading-halts": {
-  "hook": "7, 13, 20. The first two pause for 15 minutes. The last one sends everybody home.",
+  "hook": "On a regular trading day, 7% and 13% drops pause trading for 15 minutes only before 3:25 p.m. ET. A 20% drop ends the day.",
   "bold": [
    "S&P 500",
    "before 3:25 p.m. ET stops trading for 15 minutes",
@@ -2083,7 +2083,7 @@ window.DEEPER = {
   ]
  },
  "ratings-and-calls": {
-  "hook": "BBB is the Bottom of the good ones. BB is junk.",
+  "hook": "Investment grade starts at BBB- for S&P and Fitch, Baa3 for Moody's. One step lower is junk.",
   "bold": [
    "AAA down to BBB-",
    "Aaa to Baa3",
@@ -2240,7 +2240,7 @@ window.DEEPER = {
   ]
  },
  "treasury-auctions": {
-  "hook": "Lowest yield wins first. Everybody gets the last one's rate.",
+  "hook": "Fill noncompetitive bids first. Then take competitive bids from lowest yield up. All winners get the highest accepted yield.",
   "bold": [
    "fills noncompetitive bids first and in full",
    "every winning bidder gets the same yield",
@@ -2766,7 +2766,7 @@ window.DEEPER = {
   ]
  },
  "mutual-funds": {
-  "hook": "Order today, get tonight's price. It's always the next NAV.",
+  "hook": "Your order gets the next NAV calculated after it's received. Miss today's cutoff? Next business day.",
   "bold": [
    "NAV per share = (assets - liabilities) / shares outstanding",
    "Forward pricing",
@@ -3064,8 +3064,8 @@ window.DEEPER = {
     "UIT"
    ],
    [
-    "Trades at $18 while its NAV is $20",
-    "A closed-end fund at a discount"
+    "A closed-end fund trades at $18 with a $20 NAV. Premium or discount?",
+    "A 10% discount. The $2 gap is 10% of $20."
    ],
    [
     "A bank's promise to pay an index's return",
@@ -3150,7 +3150,7 @@ window.DEEPER = {
   ]
  },
  "reit-types": {
-  "hook": "Listed: easy to sell. Non-listed: files with the SEC, hard to sell. Private: neither.",
+  "hook": "Listed REITs trade on an exchange. Public non-traded and private REITs can both be hard to sell. Only the public ones file regular SEC reports.",
   "bold": [
    "trade on an exchange, so they're liquid",
    "hard to sell, hard to value",
@@ -3811,7 +3811,7 @@ window.DEEPER = {
    ],
    [
     "What makes options cost more",
-    "More time, a jumpier stock, and a strike that's already in the money. Every day that passes takes away some time value."
+    "The deeper in the money, the more intrinsic value. The rest of the premium is time value, measured in dollars. Implied volatility (IV) is the market's estimate of price swings, expressed as a percentage. All else equal, higher IV generally raises time value, and passing time generally lowers it. At expiration, time value is zero."
    ],
    [
     "Common trap",
@@ -4189,7 +4189,7 @@ window.DEEPER = {
   ]
  },
  "straddles-and-spreads": {
-  "hook": "Buy a straddle for drama. Sell one for a nap.",
+  "hook": "Buy a straddle for a big move. Sell one hoping for calm, with unlimited risk if the stock soars.",
   "bold": [
    "Most you can lose = both premiums",
    "the loss is unlimited",
@@ -4630,7 +4630,7 @@ window.DEEPER = {
   ]
  },
  "order-instructions": {
-  "hook": "Kill means all, now. Cancel means some, now. All-or-none means all, but it can wait.",
+  "hook": "Fill-or-kill needs it all now. Immediate-or-cancel takes what's available now and cancels the rest. All-or-none can wait for the full amount.",
   "bold": [
    "All-or-none (AON)",
    "Fill-or-kill (FOK)",
@@ -5027,7 +5027,7 @@ window.DEEPER = {
   ]
  },
  "margin": {
-  "hook": "Half to start, a quarter to stay, and never less than $2,000 to open.",
+  "hook": "First stock purchase on margin? Under $2,000, pay in full. Otherwise, put up the greater of $2,000 or half the price.",
   "bold": [
    "50% for most stocks",
    "$2,000 (or the full price if that's less)",
@@ -6161,7 +6161,7 @@ window.DEEPER = {
   ]
  },
  "investment-taxes": {
-  "hook": "No sale, no tax. Hold it more than a year for the lower rate.",
+  "hook": "A gain on paper can wait. Reinvesting a dividend doesn't erase the tax you owe on it.",
   "bold": [
    "Unrealized gains",
    "taxed as ordinary income, up to 37%",
@@ -6238,8 +6238,8 @@ window.DEEPER = {
     "$70"
    ],
    [
-    "You sell after exactly one year. Short or long?",
-    "Short"
+    "You paid $20 for a share now worth $30. You still own it. What kind of gain?",
+    "An unrealized gain of $10"
    ]
   ]
  },
@@ -6848,8 +6848,8 @@ window.DEEPER = {
   "ask": "Fine or a violation?",
   "tries": [
    [
-    "A rep's spouse, living with them, buys a hot IPO",
-    "Violation"
+    "An unregistered assistant schedules a meeting for a rep",
+    "Fine. Scheduling is administrative. Taking an order would cross the line."
    ],
    [
     "A rep fills in a form after the customer signed it blank",
@@ -7102,7 +7102,7 @@ window.DEEPER = {
   ]
  },
  "communications": {
-  "hook": "25 or fewer is a letter. 26 or more is an ad.",
+  "hook": "Count retail investors over 30 calendar days. Up to 25 means correspondence. At 26, it becomes retail communication.",
   "bold": [
    "25 or fewer retail investors within 30 calendar days",
    "principal's approval before use",
