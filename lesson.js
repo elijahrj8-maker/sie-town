@@ -26,9 +26,46 @@
   var video = el("video", { controls: "", playsinline: "", preload: "metadata", poster: L.poster, src: L.video, "aria-label": L.title, width: 540, height: 960 });
   var broken = el("p", { class: "note", hidden: "" }, "The video didn't load. You can read it instead, under \u201cRead the transcript\u201d.");
   var after = el("div", { class: "after", hidden: "" }), screen = el("div", { class: "screen" }, [video, after, broken]), desk = el("div", { class: "desk card" });
-  var points = (window.DEEPER || {})[id] || [], onward = game ? "Play: " + game.name : "Start the questions";
-  var notes = el("section", { class: "card short", "aria-labelledby": "short" }, [el("h2", { id: "short", tabindex: "-1" }, "The short version"), el("p", { class: "idea" }, L.idea)].concat(L.summary.map(function (p) { return el("p", {}, p); }))
-    .concat(points.length ? [el("div", { class: "deeper" }, [el("h2", {}, "Go deeper"), el("p", { class: "muted" }, "What a short video can't fit. The exam asks about this too.")].concat(points.map(function (p) { return el("div", { class: p[0] === "Common trap" ? "trap" : null }, [el("h3", {}, p[0]), el("p", {}, p[1])]); })))] : [],
+  var more = (window.DEEPER || {})[id] || { hook: "", bold: [], points: [], ask: "", tries: [] }, bold = more.bold.slice(), onward = game ? "Play: " + game.name : "Start the questions";
+  function rich(text) {                              // the key facts in bold, each one the first time it comes up
+    var out = [], from = null;
+    bold.forEach(function (b) { var i = text.indexOf(b); if (i >= 0 && (!from || i < from.i)) from = { i: i, b: b }; });
+    if (!from) return [text];
+    bold.splice(bold.indexOf(from.b), 1);
+    out.push(text.slice(0, from.i), el("b", {}, from.b));
+    return out.concat(rich(text.slice(from.i + from.b.length)));
+  }
+  function peek(answer, label, hint) {               // say it first, then tap to check
+    var b = button("", function () { set(b.getAttribute("aria-expanded") !== "true"); }, "tap-check");
+    function set(on) { b.setAttribute("aria-expanded", String(on)); b.replaceChildren(on ? answer : label); if (on) b.removeAttribute("aria-label"); else b.setAttribute("aria-label", label + ": " + hint); }
+    set(false);
+    return b;
+  }
+  function table(t, name) {                          // the answers can be covered, to practise from memory
+    var body = el("tbody"), covered = false, cover = button("", function () { covered = !covered; draw(); }, "quiet cover-up");
+    function draw() {
+      body.replaceChildren.apply(body, t.rows.map(function (r) {
+        return el("tr", {}, r.map(function (c, i) { return i ? el("td", {}, covered && c ? peek(c, "Show", r[0] + (t.head[i] ? ", " + t.head[i] : "")) : c) : el("th", { scope: "row" }, c); }));
+      }));
+      cover.textContent = covered ? "Show all the answers" : "Cover the answers and test yourself";
+    }
+    draw();
+    return el("div", { class: "fact-table" }, [el("table", { "aria-label": name }, [t.head.length ? el("thead", {}, el("tr", {}, t.head.map(function (h) { return h ? el("th", { scope: "col" }, h) : el("td"); }))) : null, body]), t.note ? el("p", {}, rich(t.note)) : null, cover]);
+  }
+  function hook() { return more.hook ? el("div", { class: "hook" }, [el("h3", {}, "Remember this"), el("p", {}, more.hook)]) : null; }
+  var back = el("section", { class: "extra", hidden: "" });
+  function lookBack() {                              // one question from an earlier lesson, so it doesn't fade
+    if (back.firstChild) return;
+    var key = LEARN.lookback(SIE.state(), SIE.bests(), id, Date.now(), Math.random), q = key && LEARN.question(key, Math.random);
+    if (!q) return;
+    back.append(el("h2", {}, "A quick look back"), el("p", { class: "muted" }, ["One question from ", el("a", { href: SIE.link(q.lesson) }, LESSONS[q.lesson].title), ", so it stays with you."]),
+      SIE.ask(q, { keys: false, lesson: false, done: function (right) { LEARN.change(function (st) { LEARN.answer(st, key, right, Date.now()); }); SIE.shell(); } }));
+    back.hidden = false;
+  }
+  var notes = el("section", { class: "card short", "aria-labelledby": "short" }, [el("h2", { id: "short", tabindex: "-1" }, "The short version"), el("p", { class: "idea" }, L.idea)].concat(L.summary.map(function (p) { return el("p", {}, rich(p)); }), [hook()])
+    .concat(more.points.length ? [el("div", { class: "deeper" }, [el("h2", {}, "Go deeper"), el("p", { class: "muted" }, "Details and examples. The exam asks about this too.")].concat(more.points.map(function (p) { return el("div", { class: p[0] === "Common trap" ? "trap" : null }, [el("h3", {}, p[0]), p[1] ? el("p", {}, rich(p[1])) : null, p[2] ? table(p[2], p[0]) : null]); })))] : [],
+      more.tries.length ? [el("section", { class: "extra" }, [el("h2", {}, "Your turn"), el("p", { class: "muted" }, "Say your answer first, then tap to check."), el("p", { class: "asked" }, more.ask),
+        el("ol", { class: "tries" }, more.tries.map(function (t) { return el("li", {}, [el("span", {}, t[0]), peek(t[1], "Show the answer", t[0])]); }))])] : [], [back],
       el("details", {}, [el("summary", {}, "Read the transcript"), el("p", {}, L.transcript)]),
       el("div", { class: "row" }, [button(onward, game ? play : questions), game ? button("Skip to the questions", questions, "quiet") : null])));
   var side = el("div", { class: "side" }, [desk, notes, el("p", { class: "muted away" }, "Your notes are hidden until you finish.")]), stage = el("div", { class: "stage" }, [screen, side]);
@@ -72,7 +109,7 @@
     step("watch");
     mode("");
     desk.replaceChildren.apply(desk, guess && !guess.told ? [el("h2", {}, "Listen for the answer"), el("p", { class: "asked" }, first0.q), el("p", {}, ["You guessed \u201c" + guess.said + "\u201d. When the video ends, you'll see if you were right. ", button("Show me now", function () { reveal(true); }, "quiet")])]
-      : [el("h2", {}, "Watch the lesson"), el("p", {}, "It takes about a minute. Then read the key points below for what the video leaves out.")]);
+      : [el("h2", {}, "Watch the lesson"), el("p", {}, "Then read the key points. They have details and examples the video leaves out.")]);
   }
   function verdict(brief) {                          // were you right, what's the answer, and why
     return el("div", { class: "verdict " + (guess.right ? "good" : "bad") }, [el("p", { class: "big" }, [SIE.icon(guess.right ? "check" : "cross"), guess.right ? "You guessed right!" : "Not quite"]), brief && guess.right ? null : el("p", { class: "asked" }, first0.q),
@@ -89,6 +126,7 @@
     step("read");
     if (guess && !guess.told) reveal(); else if (!guess || desk.querySelector(".ask, .tight, .result")) ready();
     mode("reading");
+    lookBack();
     notes.querySelector("h2").focus({ preventScroll: true });
     scrollTo({ top: notes.getBoundingClientRect().top + scrollY - 20, behavior: SIE.calm.matches ? "auto" : "smooth" });
   }
@@ -135,6 +173,7 @@
       stars ? el("p", { class: "big" }, SIE.stars(stars)) : null,
       el("p", {}, !pass ? "You need " + SIE.PASS + " to pass. Read the key points once more, then try again." + (r.missed.length > 1 ? " The ones you missed will also come up in your daily review." : "")
         : stars < 2 ? "That's one star. Answer these right again tomorrow for a second one, and in a week for the third." : stars < 3 ? "Still know it a week after you started, and the third star is yours." : "All three stars. You really know this one."),
+      hook(),
       saved ? null : el("p", { class: "note" }, "Your browser is blocking saved data, so this score won't be kept."),
       el("div", { class: "row" }, pass ? [next ? el("a", { class: "btn", href: SIE.link(next) }, "Next: " + LESSONS[next].title) : el("a", { class: "btn", href: "exam.html" }, "Take a practice exam"), r.missed.length ? button("Try for a perfect score", questions, "btn plain") : el("a", { class: "btn plain", href: "index.html#stop-" + id }, "Back to the map")]
         : [button("Read the key points", read), button("Try the questions again", questions, "btn plain")])

@@ -197,6 +197,15 @@ window.LEARN = (function () {
     return list.length > 1 ? mix([].concat.apply([], sets), rnd) : sets[0];
   }
 
+  // One question for the end of a lesson page, from another lesson that was started: what's due first (misses lead), then anything else. Null when there's none.
+  function lookback(st, bests, id, now, rnd) {
+    var g = byLesson(st);
+    function fits(k) { var p = split(k); return p.id !== id && /^[tn]?$/.test(p.kind) && !!raw(k); }
+    var late = due(st, now).filter(fits);
+    if (late.length) return late[0];
+    var rest = order().filter(function (x) { return x !== id && (g[x] || typeof bests[x] === "number"); }).reduce(function (all, x) { return all.concat(items(x).filter(fits)); }, []);
+    return rest.length ? shuffle(rest, rnd)[0] : null;
+  }
   function term(key) { return raw(key); }
   // Definition cards: missed ones, then ones that are due, then new ones, then the rest. want: { id: one lesson, part: one part of the exam, missed: only the missed ones }
   function deck(st, bests, want, now, rnd) {
@@ -353,5 +362,5 @@ window.LEARN = (function () {
   function saved() { return kept; }
 
   return { KEY: KEY, PASS: PASS, GOAL: GOAL, REPEATS: REPEATS, PART: PART, OFFICIAL: OFFICIAL, GAMES: GAMES, day: day, order: order, shuffle: shuffle, items: items, question: question, shuffled: shuffled, tidy: tidy, answer: answer, wrong: wrong, count: count, level: level, know: know, weak: weak,
-    sections: sections, due: due, review: review, practice: practice, drill: drill, deck: deck, term: term, aim: aim, schedule: schedule, settle: settle, agenda: agenda, official: official, did: did, streak: streak, stars: stars, next: next, today: today, tally: tally, ready: ready, exams: exams, pack: pack, unpack: unpack, load: load, change: change, saved: saved };
+    sections: sections, due: due, review: review, lookback: lookback, practice: practice, drill: drill, deck: deck, term: term, aim: aim, schedule: schedule, settle: settle, agenda: agenda, official: official, did: did, streak: streak, stars: stars, next: next, today: today, tally: tally, ready: ready, exams: exams, pack: pack, unpack: unpack, load: load, change: change, saved: saved };
 })();
