@@ -3142,7 +3142,8 @@ window.LESSONS = {
    "NAV per share = (assets - liabilities) / shares outstanding. It's calculated at least once every business day, usually at 4:00 p.m. ET.",
    "Forward pricing means every order gets the next NAV after it's received. There's no trading during the day.",
    "Mutual funds are open-end companies: they keep issuing new shares and redeem old ones on demand. They must be sold with a prospectus.",
-   "Mutual fund shares can't be sold short or bought on margin when new."
+   "Mutual fund shares can't be sold short or bought on margin when new.",
+   "Index funds track a market index. They usually have lower expenses than actively managed funds because they need less research and trading."
   ],
   "terms": [
    [
@@ -4339,7 +4340,7 @@ window.LESSONS = {
   "idea": "A call buyer can lose only the premium and has unlimited upside. A naked call seller has the opposite: small gain, unlimited risk.",
   "summary": [
    "Long call: max loss = premium. Max gain = unlimited. Break-even = strike + premium.",
-   "Short (naked) call: max gain = premium. Max loss = unlimited. The break-even is the same, $53 in the example.",
+   "Short (naked) call: max gain = premium. Max loss = unlimited. In the video, Kai pays $3 per share for a $50 call. Both buyer and seller break even at $50 + $3 = $53.",
    "If the stock is at or below the strike at expiration, the call expires worthless.",
    "Buying a call takes less money than buying 100 shares, but time is working against you."
   ],
@@ -5261,6 +5262,7 @@ window.LESSONS = {
   "idea": "You buy at the ask and sell at the bid. The difference is the spread, and it goes to the dealer.",
   "summary": [
    "The bid is the highest price a buyer is offering. The ask (offer) is the lowest price a seller will take.",
+   "In this lesson, quote sizes are in lots of 100 shares. A size of 5 x 8 means buyers bid for 500 shares and sellers offer 800 shares.",
    "Narrow spreads mean an active, liquid stock. Wide spreads mean it's harder and more expensive to trade.",
    "A broker acts as agent and charges a commission. A dealer acts as principal and earns a markup (when selling to you) or markdown (when buying from you). A firm can't charge both on the same trade.",
    "Firms must seek best execution, and charges must be fair and reasonable. FINRA's 5% policy is a guideline, not a hard cap."

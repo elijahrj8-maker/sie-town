@@ -123,7 +123,7 @@
       note.textContent = i === 1 ? "On day one, the index rose 10% to 110 and the ETF rose 20% to 120. Each starts day two from its own balance." :
         "ETF ends at " + values[1] + " (" + values[2] + "). " + (i ? "20% of 120 adds 24." : "20% of 120 takes away 24.") +
         (!seen[2 - i] ? " Try " + fund.choices[moves[2 - i]] + " next." : "");
-      if (seen[0] && seen[2]) done("Day two starts at 120, so a 20% move is 24 points. Up 10% then down 10% leaves the index at 99 and the ETF at 96. Daily doubling can give a different two-day result.");
+      if (seen[0] && seen[2]) done("From 120, a 20% move takes the ETF to 96 or 144. The 2× target applies to one day. Over several days, compounding changes the result. These funds generally suit short holding periods.");
     }
     var buttons = moves.map(function (move, i) {
       return action(fund.choices[move], function () { draw(i); }, "shift");
@@ -191,13 +191,13 @@
       total.textContent = result.rows[2][1];
       bar.replaceChildren(pair("Jax’s money", "$3,000"), pair("Employer’s vested part", result.rows[1][1]));
       note.textContent = year ? year * 20 + "% vested. Jax keeps " + result.rows[2][1] + " if he leaves now." : "Jax keeps all $3,000 of his own contributions from day one.";
-      done(year === 3 ? "After 3 years, 60% of the $5,000 match belongs to Jax. That $3,000 plus his own $3,000 brings him to $6,000." : null);
+      done(year === 3 ? "Jax keeps his $3,000 plus 60% of $5,000, or $6,000 total. His 401(k) assets are held in a separate trust. Nonqualified deferred pay is an unsecured promise from the employer." : null);
     }
     var keys = [1, 2, 3, 4, 5].map(function (n) {
       return action("", function () { show(n); }, "lock");
     });
     show(0);
-    return scene("vault", "Unlock Jax’s match", "Jax always keeps his own $3,000. Each year he earns the right to keep 20% of the original $5,000 employer match. Tap the first year he can leave with $6,000. Ignore market moves.", [
+    return scene("vault", "Jax’s 401(k) match", "Jax keeps his own $3,000. Each year he earns the right to keep 20% of the original $5,000 employer match. Tap the first year he can leave with $6,000. Ignore market moves.", [
       block("safe", [block("owned", ["Jax keeps", total]), block("locks", keys)]), bar, note
     ]);
   }
@@ -223,6 +223,8 @@
 
   Object.assign(window.EXAMPLES, {
     "mutual-funds": {
+      topic: "Fund share price", review: [0],
+      bridge: "Before the fund can price your order, it needs to know how much of its assets belongs to each share.",
       sceneView: navDesk,
       point: "Worked example",
       title: "What’s one fund share worth?",
@@ -249,6 +251,8 @@
     },
 
     "fund-fees": {
+      topic: "Sales charges", review: [0],
+      bridge: "The sales charge comes out of the buyer’s payment. Work backward from the amount that actually gets invested.",
       sceneView: checkout,
       point: "Finding the public offering price",
       title: "What does the buyer pay?",
@@ -277,6 +281,8 @@
     },
 
     "etfs-and-friends": {
+      topic: "Daily ETF resets", review: [4],
+      bridge: "With a leveraged ETF, yesterday’s closing value becomes the starting point for today’s percentage move.",
       sceneView: resetChart,
       build: etfExplore,
       point: "Why daily resets hurt",
@@ -309,6 +315,8 @@
     },
 
     "diversification": {
+      topic: "Rebalancing", review: [1],
+      bridge: "Choosing a mix is only the first step. A rally can leave Nora with more stock risk than she planned.",
       actor: "nora",
       point: "Rebalancing example",
       title: "Get Nora back to 60/40",
@@ -337,6 +345,8 @@
     },
 
     "bid-ask": {
+      topic: "The bid–ask spread", review: [0, 2],
+      bridge: "Mia buys and sells at the same quote. See how she can lose money even when neither price moves.",
       sceneView: quoteDesk,
       actor: "mia",
       point: "Reading a quote",
@@ -359,12 +369,14 @@
         var spread = cents - 2010;
         return {
           rows: [["Cost to buy", dollars(cents)], ["Sale proceeds", "$2,010"], ["Loss on 100 shares", dollars(spread)]],
-          note: price(spread / 100) + " spread × 100 shares = " + dollars(spread) + ". Each extra cent of spread costs Mia another dollar."
+          note: price(spread / 100) + " spread × 100 shares = " + dollars(spread) + ". Each extra cent of spread costs Mia another dollar." + (spread > 5 ? " A wider spread often signals less liquidity." : "")
         };
       }
     },
 
     margin: {
+      topic: "Maintenance margin", review: [1, 2],
+      bridge: "The opening deposit gets Kai into the trade. Now check whether he has enough equity to stay in it.",
       actor: "kai",
       point: "Watching it fall",
       title: "How much cash is missing?",
@@ -392,6 +404,8 @@
     },
 
     "deferred-comp": {
+      topic: "401(k) vesting", review: [3],
+      bridge: "A trust protects plan assets from the employer’s creditors. Vesting tells Jax how much of the employer’s match he owns.",
       sceneView: vault,
       point: "Vesting example",
       title: "How much can Jax keep?",
@@ -418,6 +432,8 @@
     },
 
     "investment-taxes": {
+      topic: "Holding periods", review: [0, 1],
+      bridge: "Selling turns a paper gain into a realized gain. Move only the sale date to see how its tax treatment changes.",
       sceneView: taxCalendar,
       point: "Holding period",
       title: "Short-term or long-term?",

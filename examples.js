@@ -155,10 +155,11 @@ window.lessonExample = (function () {
   // order. Keep each pane alive so a detour to the reference never resets a trade.
   function render(ex, reference) {
     var area = el("section", { class: "example " + (ex.theme || ""), "data-actor": ex.actor || "jax", id: "example", tabindex: "-1", "aria-label": ex.title });
-    var panes = ["Try it", "Check", "Explore"].map(function (label, i) {
+    var steps = ["Try it", "Apply", "Explore"];
+    var panes = steps.map(function (label, i) {
       return el("div", { class: "ex-panel", id: "example-" + i, role: "group", "aria-label": label, tabindex: -1 });
     });
-    var tabs = ["Try it", "Check", "Explore"].map(function (label, i) {
+    var tabs = steps.map(function (label, i) {
       var tab = button([el("span", { "aria-hidden": "true" }, String(i + 1)), label], function () { open(i, true); }, "ex-tab");
       tab.setAttribute("aria-controls", panes[i].id);
       return tab;
@@ -170,7 +171,7 @@ window.lessonExample = (function () {
       });
       if (move) {
         if (!tabs.includes(document.activeElement)) panes[i].focus({ preventScroll: true });
-        bringIntoView(area);
+        bringIntoView(bar);
       }
     }
     function mark(i) {
@@ -226,7 +227,8 @@ window.lessonExample = (function () {
     }, "ex-restart");
     restart.title = "Start over";
     restart.setAttribute("aria-label", restart.title);
-    area.append(box("bar", tabs.concat(restart)), ...panes);
+    var bar = box("bar", tabs.concat(restart));
+    area.append(bar, ...panes);
     if (reference) area.append(el("details", { class: "ex-reference" }, [
       el("summary", {}, "Quick reference"), reference
     ]));

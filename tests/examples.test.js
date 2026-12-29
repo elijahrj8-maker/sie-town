@@ -44,7 +44,12 @@ for (const [id, ex] of Object.entries(site.EXAMPLES)) {
   test(id + " has a matching reading and valid practice states", () => {
     const reading = site.DEEPER[id];
     assert.ok(reading);
-    if (ex.point != null) assert.ok(reading.points.some(([name]) => name === ex.point), ex.point);
+    assert.equal(reading.points.filter(([name]) => name === ex.point).length, 1, ex.point);
+    text(ex.topic);
+    text(ex.bridge);
+    assert.ok(ex.review.length > 0);
+    assert.equal(new Set(ex.review).size, ex.review.length);
+    for (const i of ex.review) assert.ok(Number.isInteger(i) && site.LESSONS[id].quiz[i]);
     text(ex.title);
     text(ex.scene);
     prediction(ex);
@@ -87,6 +92,21 @@ for (const [id, ex] of Object.entries(site.EXAMPLES)) {
     }
   });
 }
+
+test("Zoe’s YTM distinguishes the shortcut from the payment schedule in the lesson", () => {
+  const bond = site.EXAMPLES["bond-yields"];
+  const yields = price => Object.fromEntries(bond.show(price).rows);
+  assert.equal(yields(900)["YTM shortcut"], "6.3%");
+  assert.equal(yields(900)["Calculator YTM"], "6.4%");
+  assert.equal(yields(1100)["Calculator YTM"], "3.8%");
+  assert.ok(Object.values(yields(1000)).every(value => parseFloat(value) === 5));
+  let last = Infinity;
+  for (let price = 800; price <= 1200; price += 50) {
+    const ytm = parseFloat(yields(price)["Calculator YTM"]);
+    assert.ok(ytm < last);
+    last = ytm;
+  }
+});
 
 test("a split preserves Kai's market value and total cost basis", () => {
   const ex = site.EXAMPLES["splits-buybacks"];

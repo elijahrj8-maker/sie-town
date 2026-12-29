@@ -710,7 +710,7 @@ window.DEEPER = {
   "points": [
    [
     "Find the three levels",
-    "Always start from yesterday's close. Say it was 5,000.",
+    "Suppose the S&P 500 closed at 5,000 yesterday. The table shows what happens when each level is first reached before 3:25 p.m. ET on a regular trading day.",
     {
      "head": [
       "Level",
@@ -742,7 +742,7 @@ window.DEEPER = {
     }
    ],
    [
-    "After 3:25 p.m.",
+    "At or after 3:25 p.m. ET",
     "Level 1 and Level 2 no longer stop trading, because the day is almost over. Level 3 closes the market at any time. Each level can happen only once a day."
    ],
    [
@@ -1896,7 +1896,7 @@ window.DEEPER = {
     "Price and yield move in opposite directions. If a question says yields rose, bond prices fell."
    ]
   ],
-  "ask": "A 6% bond costs $1,200",
+  "ask": "A bond with $1,000 par value and a 6% coupon costs $1,200",
   "tries": [
    [
     "Yearly interest",
@@ -2062,7 +2062,7 @@ window.DEEPER = {
     "When a municipal bond is sold to a customer, the confirmation has to show the lower number if a call would cut the yield. That way nobody is fooled by a high coupon."
    ]
   ],
-  "ask": "A 7% bond costs $1,050. Its yield to maturity is 6.4%, and its yield to call is 5.5%",
+  "ask": "A bond with $1,000 par value and a 7% coupon costs $1,050. It has one call date. Its yield to maturity is 6.4%, and its yield to call is 5.5%",
   "tries": [
    [
     "Premium or discount?",
@@ -2154,7 +2154,7 @@ window.DEEPER = {
     "Ratings measure the chance of default. They say nothing about interest rate risk. A AAA bond that matures in 30 years can still drop sharply when rates rise."
    ]
   ],
-  "ask": "A bond is convertible at $25 and trades at $1,120",
+  "ask": "A bond with $1,000 par value trades at $1,120. Its conversion price is $25 per share",
   "tries": [
    [
     "How many shares?",
@@ -2284,7 +2284,7 @@ window.DEEPER = {
     "Lower yield means a higher price. The bid with the lowest yield is the best one for the government, so it wins first."
    ]
   ],
-  "ask": "The Treasury sells $30 billion. Noncompetitive bids are $4 billion. Competitive bids: $15 billion at 4.10%, $11 billion at 4.12%, $9 billion at 4.15%",
+  "ask": "The Treasury sells $30 billion. Noncompetitive bids total $4 billion. Across all firms, competitive bids total $15 billion at 4.10%, $11 billion at 4.12% and $9 billion at 4.15%",
   "tries": [
    [
     "How much is left for competitive bidders?",

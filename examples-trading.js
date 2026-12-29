@@ -86,6 +86,8 @@
 
   Object.assign(window.EXAMPLES, {
     "trading-halts": {
+      topic: "Trading halts", review: [0, 1],
+      bridge: "The size of the drop sets the level. The clock tells you whether trading pauses.",
       point: "Find the three levels", title: "Does the market halt?", icon: "clock",
       scene: "The S&P 500 closed at 5,000 yesterday. On a regular trading day it hits 4,650 for the first time.",
       hint: "Divide the drop by yesterday’s close. A first 7% or 13% drop triggers a halt only before 3:25 p.m. ET on a regular day.",
@@ -103,6 +105,8 @@
       }
     },
     "options-basics": {
+      topic: "Option premiums", review: [2, 3],
+      bridge: "Jax pays for the right to buy at a fixed price. If the stock stays put, which part of the premium disappears at expiration?",
       point: "Split the premium", title: "Split the call premium", badge: "Split the premium",
       scene: "Jax pays $6 for a $50 call when the stock is at $54. Compare the premium at purchase with a later $8 quote. All figures are per share.",
       hint: "A call lets its owner buy at the strike. Find what exercising would save at today’s stock price, then subtract that saving from today’s premium.",
@@ -127,6 +131,8 @@
       }
     },
     "call-options": {
+      topic: "Call break-even", review: [0, 1, 3],
+      bridge: "Kai broke even at $53 in the video. Try a new contract with a different strike and premium.",
       actor: "kai", point: "Worked example", title: "In the money, but ahead?",
       scene: "Kai buys a $40 call for $2 per share. One contract covers 100 shares. Ignore fees.",
       hint: "At expiration, the call is worth the amount the stock exceeds the strike, with a floor of zero. Subtract the premium per share, then multiply by 100.",
@@ -142,6 +148,8 @@
       }
     },
     "put-options": {
+      topic: "Selling a put", review: [0, 2, 4],
+      bridge: "Mia bought the right to sell. Take the seller’s side. Why would you want the stock to stay flat or rise?",
       point: "Worked example", title: "Take the put seller’s side",
       scene: "You sell a $30 put for $2 per share. One contract covers 100 shares. Ignore fees.",
       hint: "The seller keeps the premium but must buy at the strike if assigned. Compare that cost with the stock’s value, include the premium, then multiply by 100.",
@@ -157,6 +165,8 @@
       }
     },
     "covered-calls-protective-puts": {
+      topic: "Covered calls", review: [0, 2],
+      bridge: "Selling a call on shares you own brings in a premium. How much upside do you give up if the stock keeps rising?",
       point: "Covered call, worked", title: "Covered call profit",
       scene: "You buy 100 shares at $30 and sell a $35 call for $1 a share. Ignore fees and dividends.",
       hint: "Below the strike, the call expires worthless. Add the premium received to the stock gain per share and multiply by 100.",
@@ -171,6 +181,8 @@
       }
     },
     "straddles-and-spreads": {
+      topic: "Bull call spreads", review: [3],
+      bridge: "A long straddle can profit from a large move either way. A bull call spread bets on a rise and caps the payoff.",
       point: "Spread, worked", title: "Profit on a call spread",
       scene: "Buy a $40 call for $5 and sell a $50 call for $2 on the same stock with the same expiration. Ignore fees.",
       hint: "At expiration each call is worth the stock price above its strike, or zero if below. Subtract the sold call’s value from the bought call’s value, then subtract your net cost.",
@@ -186,6 +198,8 @@
       }
     },
     "order-instructions": {
+      topic: "Order instructions", review: [0, 1],
+      bridge: "Take the counter at Stock Burger. Every order starts with the same supply. Only the instructions change.",
       point: "Same order, three endings", title: "Same order, three endings", badge: "Stock Burger", theme: "ex-burger", icon: "clock",
       scene: "Jax places an order to buy 1,000 shares with a $20 limit.",
       hint: "Two instructions require all 1,000 shares together. Look for the one that permits a partial purchase and ends immediately.",
@@ -200,6 +214,8 @@
       }
     },
     "long-and-short": {
+      topic: "Short sales", review: [0, 1],
+      bridge: "A short seller receives cash up front but still owes the shares. Find out how the buyback price determines profit.",
       actor: "mia", point: "Worked example", title: "Long vs. short",
       scene: "Mia buys 100 shares at $40. Jax sells short 100 shares at $40. Ignore fees, interest and dividends.",
       hint: "A long investor buys first. A short seller sells borrowed shares first, then buys them back. Who received the higher price and paid the lower one?",

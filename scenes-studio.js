@@ -16,6 +16,7 @@
   // The ticket uses the concert analogy from the video. Coins are interchangeable.
   window.lessonExample.registerScene("options-basics", function (done) {
     var count = 0, hint = status(), intrinsic = bold("—"), time = bold("—");
+    var date = label("AT PURCHASE");
     var task = prompt(["How much does Jax save by buying at $50 instead of $54? ", bold("Tap one coin per dollar saved."), " The savings are intrinsic value. The rest of the premium is time value."]);
     var tiles = repeat(6, function (i) {
       var coin = button("$1", function () {
@@ -44,6 +45,7 @@
     });
     var expire = action([icon("clock"), "Go to expiration"], function () {
       var end = root.classList.toggle("st-expired");
+      date.textContent = end ? "AT EXPIRATION" : "AT PURCHASE";
       expire.replaceChildren(icon("clock"), end ? "Back to purchase" : "Go to expiration");
       time.textContent = end ? "$0" : "$2";
       task.textContent = end ? "At expiration the stock is still $54. Exercising still saves $4, but there’s no time left. The call is worth $4." :
@@ -51,9 +53,9 @@
       done("Premium minus intrinsic value gives time value. It falls to zero at expiration. Jax paid $6 for a call that ended worth $4, a $2 loss per share.");
     });
     var ticket = div("ticket", [
-      div("admit", [label("SIE TOWN  /  ADMIT ONE"), label("No. 047")]),
+      div("admit", [date, label("No. 047")]),
       div("ticket-face", [div("pass", [title("Jax’s $50 call"), label("Right to buy at $50")]), div("jax")]),
-      div("stub", [pair("Stock now", "$54"), pair("Premium", "$6"), div("barcode")])
+      div("stub", [pair("Stock price", "$54"), pair("Jax paid", "$6"), div("barcode")])
     ]);
     var root = div("night", [
       ticket, task,
@@ -141,7 +143,7 @@
       if (step === rows.length) {
         request.textContent = "You paid $3,000 and got $2,600 back for the shares. The $200 premium covered half the $400 stock loss.";
         actions.replaceChildren(div("closed", "SETTLED"));
-        done("The $30 strike minus the $2 premium puts break-even at $28. Selling at $26 leaves a $2 loss per share, or $200 on 100 shares.");
+        done("The $30 strike minus the $2 premium puts break-even at $28. Selling at $26 loses $200 on 100 shares. At $30 or above, the seller keeps the full premium as profit.");
       } else request.textContent = questions[step];
     }
     request.textContent = questions[0];

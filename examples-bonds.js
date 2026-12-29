@@ -201,7 +201,7 @@
     function rate(bp) { return (bp / 100).toFixed(2) + "%"; }
     function draw(sent) {
       var left = 18, stop = 0;
-      var lots = [["Group A", 390, 12], ["Group B", 400, 6], ["You", bids[active], 6]];
+      var lots = [["Firm A", 390, 6], ["Firm B", 390, 6], ["Firm C", 400, 6], ["You", bids[active], 6]];
       book.replaceChildren(part("lot bond-head", ["Bidder", "Size", "Yield", "Result"].map(function (s) { return SIE.el("span", {}, s); })));
       lots.sort(function (a, b) { return a[1] - b[1]; }).forEach(function (lot) {
         var win = left >= lot[2];
@@ -213,10 +213,10 @@
       bid.textContent = rate(bids[active]);
       less.disabled = active === 0;
       more.disabled = active === bids.length - 1;
-      t.tell(!sent ? "Each row shows how much a bidder wants and the yield they bid. The last winning bid sets the yield for everyone who wins." :
-        active === 2 ? "Groups A and B filled the auction. Lower your yield. Bids through " + rate(stop) + " took all $18 billion." :
+      t.tell(!sent ? "Only three $6 billion bids can win. The last winning bid sets the yield for all three." :
+        active === 2 ? "The other three firms took all $18 billion. Each earns " + rate(stop) + ". Try a lower bid." :
         active === 0 ? "You won at " + rate(stop) + ". Try raising your bid one step to improve the yield." :
-        "Group A takes $12B. Your $6B fills the remaining space, so both winners earn " + rate(stop) + ".", sent && active === 1);
+        "Firms A and B take $6 billion each. Your bid wins the last $6 billion, so all three winners earn " + rate(stop) + ".", sent && active === 1);
     }
     var less = press("−", function () { active--; draw(false); }, "knob", "Lower your bid");
     var more = press("+", function () { active++; draw(false); }, "knob", "Raise your bid");
@@ -291,8 +291,22 @@
     return t.root;
   }
 
+  // Annualized YTM for Zoe’s ten-year bond. Compare the discounted payments
+  // with the selected price. All slider prices have a yield between 0 and 10%.
+  function zoeYield(price) {
+    var low = 0, high = 0.1;
+    for (var i = 0; i < 32; i++) {
+      var rate = (low + high) / 2, value = 1000;
+      for (var half = 0; half < 20; half++) value = (value + 25) / (1 + rate / 2);
+      if (value > price) low = rate; else high = rate;
+    }
+    return (100 * rate).toFixed(1) + "%";
+  }
+
   Object.assign(window.EXAMPLES, {
     "splits-buybacks": {
+      topic: "Stock splits", review: [0, 1, 3],
+      bridge: "Try a 4-for-1 split. What happens to the price of each share if the total stays the same?",
       sceneView: pizza,
       actor: "kai",
       point: "Worked example",
@@ -319,6 +333,8 @@
       }
     },
     "bond-prices": {
+      topic: "Bond prices", review: [0, 1, 3],
+      bridge: "Longer maturities and lower coupons generally make prices more sensitive to yield changes. Duration measures that sensitivity.",
       sceneView: seesaw,
       point: "Duration",
       title: "Move rates, watch the price",
@@ -344,11 +360,13 @@
       }
     },
     "bond-yields": {
+      topic: "Current yield", review: [0, 2, 3],
+      bridge: "Zoe paid $900 in the video. Now suppose she buys the same bond for $800. Which part of her return changes?",
       sceneView: receipt,
       actor: "zoe",
       point: "Yield to maturity, the quick way",
       title: "Which yield counts the gain?",
-      scene: "Zoe’s 10-year bond pays 5% on $1,000 par. That’s $50 every year.",
+      scene: "Zoe’s 10-year bond pays 5% on $1,000 par. That’s $25 every six months, or $50 a year.",
       hint: "A coupon rate uses par. Current yield uses the price paid. Both look only at annual interest. Which measure also counts what happens when the issuer repays the bond?",
       question: "If Zoe pays $900, which yield includes the $100 gain when the bond matures at par?",
       answers: ["Coupon", "Current yield", "Yield to maturity"],
@@ -364,12 +382,16 @@
       show: function (price) {
         var annual = (1000 - price) / 10, average = (price + 1000) / 2;
         return {
-          rows: [["Coupon", "5%"], ["Current yield", (5000 / price).toFixed(1) + "%"], ["Estimated YTM", (100 * (50 + annual) / average).toFixed(1) + "%"]],
-          note: annual ? "Spread the " + money(Math.abs(1000 - price)) + (annual > 0 ? " gain" : " loss") + " over 10 years. Divide ($50 " + (annual > 0 ? "+" : "−") + " " + money(Math.abs(annual)) + ") by the average of price and par, " + money(average) + "." : "At par there’s no gain or loss at maturity. All three yields are 5%."
+          rows: [["Coupon", "5%"], ["Current yield", (5000 / price).toFixed(1) + "%"],
+            ["YTM shortcut", (100 * (50 + annual) / average).toFixed(1) + "%"], ["Calculator YTM", zoeYield(price)]],
+          note: annual ? "The shortcut spreads the " + money(Math.abs(1000 - price)) + (annual > 0 ? " gain" : " loss") + " over 10 years. Divide ($50 " + (annual > 0 ? "+" : "−") + " " + money(Math.abs(annual)) + ") by the average of price and par, " + money(average) + ". A calculator uses the timing of every payment." :
+            "At par there’s no gain or loss at maturity. All three yields are 5%."
         };
       }
     },
     "yield-to-worst": {
+      topic: "Yield to worst", review: [0, 1, 4],
+      bridge: "The issuer decides whether to call the bond on the allowed date. Yield to worst assumes no default.",
       sceneView: timeline,
       point: "Do the comparison",
       title: "Find the yield to worst",
@@ -400,6 +422,8 @@
       }
     },
     "ratings-and-calls": {
+      topic: "Convertible bonds", review: [3],
+      bridge: "Mia can keep her bond or exchange it for stock. At what share price would the two choices be worth the same?",
       sceneView: exchange,
       actor: "mia",
       point: "Conversion math",
@@ -426,10 +450,12 @@
       }
     },
     "treasury-auctions": {
+      topic: "Treasury auctions", review: [1, 2],
+      bridge: "After filling noncompetitive bids, the Treasury ranks competitive bids from lowest yield to highest. Can you win an allocation?",
       sceneView: auction,
       point: "Worked example",
       title: "Bid for Treasury notes",
-      scene: "Of $40 billion in notes, $5 billion goes to noncompetitive bids. Other firms bid for $25 billion at 4.10% and $10 billion at 4.20%.",
+      scene: "Of $40 billion in notes, $5 billion goes to noncompetitive bids. Two firms bid $12.5 billion each at 4.10%. A third bids $10 billion at 4.20%.",
       hint: "Subtract the noncompetitive awards first. Fill the rest from lowest yield to highest. The last accepted yield applies to every winner.",
       question: "Your firm bids for $10 billion at 4.05%. What yield does your firm get?",
       answers: ["4.05%", "4.10%", "4.20%"],
@@ -454,6 +480,8 @@
       }
     },
     "yield-curve": {
+      topic: "Credit spreads", review: [2],
+      bridge: "A yield curve compares maturities. To measure a credit spread, hold the maturity fixed and compare issuers.",
       sceneView: spread,
       point: "Spread example",
       title: "Measure the credit spread",
@@ -480,6 +508,8 @@
       }
     },
     "municipal-bonds": {
+      topic: "After-tax yield", review: [0, 2],
+      bridge: "Nora’s tax-free bond won in the video. Now try a 3.5% municipal bond against a 5% corporate bond in the 24% tax bracket.",
       sceneView: taxWallet,
       point: "Which pays more?",
       title: "Compare after-tax yields",

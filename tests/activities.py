@@ -8,7 +8,7 @@ from threading import Thread
 
 from playwright.sync_api import sync_playwright
 
-# Lesson ID, Try it taps (numbers set a slider), expected Check answer.
+# Lesson ID, Try it taps (numbers set a slider), expected Apply answer.
 CASES = [
     ("trading-halts", ["+1 min"] * 3, "Trading continues"),
     ("splits-buybacks", ["Cut in half"] * 2, "$40"),
@@ -54,6 +54,12 @@ def exercise(page, lesson, taps, answer):
     activity.wait_for()
     scores = "JSON.stringify([SIE.bests(), LEARN.load().a])"
     before = page.evaluate(scores)
+    # Each original heading stays in reading order, including the one in Quick reference.
+    assert page.locator(".deeper").evaluate("""section => {
+        const expected = DEEPER[SIE.param("id")].points.map(p => p[0]);
+        const headings = [...section.querySelectorAll("h3")].filter(h => !h.closest(".ex-panel"));
+        return JSON.stringify(headings.map(h => h.textContent)) === JSON.stringify(expected);
+    }""")
     initial = activity.inner_text()
     if lesson == "order-instructions":
         assert activity.locator(".st-ready svg").count() == 3
@@ -101,11 +107,53 @@ def exercise(page, lesson, taps, answer):
         assert "$2 time" in page.locator(".ex-legend").inner_text()
     if lesson == "order-instructions":
         assert "800 bought · 200 canceled" in page.locator(".ex-orders").inner_text()
+    # Reading in order continues forward. A shortcut returns to the skipped notes.
+    page.locator(".ex-resume").tap()
+    assert page.evaluate("""() => {
+        const card = document.getElementById("example");
+        const next = card.nextElementSibling || card.parentElement.nextElementSibling;
+        return next.contains(document.activeElement);
+    }""")
+    page.locator(".ex-intro a").tap()
+    assert page.locator("#example:focus").count() and page.locator("#example-2").is_visible()
+    page.locator(".ex-read-on").tap()
+    assert page.locator(".ex-intro + :focus").count()
     page.locator(".ex-restart").tap()
     assert activity.is_visible() and activity.inner_text() == initial
     assert page.locator(".ex-tab.ex-done").count() == 0
     assert page.evaluate(scores) == before
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
+
+
+def quiz_review(page, missed_index):
+    """The shuffled quiz should offer practice only for an actual topic match."""
+    page.locator(".trail button").last.tap()
+    for _ in range(5):
+        pick = page.locator(".desk .ask").evaluate("""(ask, miss) => {
+            const quiz = LESSONS[SIE.param("id")].quiz;
+            const i = quiz.findIndex(q => q.q === ask.querySelector("h2").textContent);
+            const correct = quiz[i].a[quiz[i].c];
+            return [...ask.querySelectorAll(".pick .text")].findIndex(t =>
+                (t.textContent === correct) === (i !== miss));
+        }""", missed_index)
+        assert pick >= 0
+        page.locator(".desk .pick").nth(pick).tap()
+        page.locator(".desk .ask .row button").tap()
+
+    result = page.locator(".result h2").inner_text()
+    assert ("5 of 5" if missed_index is None else "4 of 5") in result
+    review = page.locator(".ex-review")
+    if missed_index != 3:
+        assert not review.count()
+        return
+    scores = "JSON.stringify([SIE.bests(), LEARN.load().a])"
+    before = page.evaluate(scores)
+    review.tap()
+    assert page.locator("#example:focus").count()
+    page.locator(".ex-tab").last.tap()
+    page.get_by_role("button", name="Back to results").last.tap()
+    assert page.locator(".result h2:focus").inner_text() == result
+    assert page.evaluate(scores) == before
 
 
 def main():
@@ -126,7 +174,12 @@ def main():
                 exercise(page, lesson, taps, answer)
                 assert not errors, errors
             assert sorted(page.evaluate("Object.keys(EXAMPLES)")) == sorted(row[0] for row in CASES)
-            print(f"Passed all {len(CASES)} activities.")
+            for missed_index in (3, 1, None):
+                page.goto(f"http://127.0.0.1:{server.server_port}/lesson.html?id=options-basics#example",
+                          wait_until="domcontentloaded")
+                quiz_review(page, missed_index)
+                assert not errors, errors
+            print(f"Passed all {len(CASES)} activities and quiz review checks.")
         finally:
             browser.close()
             server.shutdown()

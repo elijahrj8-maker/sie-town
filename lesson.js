@@ -12,6 +12,7 @@
   var trail = el("ol", { class: "trail" }), STEPS = [["guess", "Guess", guessing], ["watch", "Watch", watch], ["read", "Read", read]].concat(game ? [["play", "Play", play]] : [], [["check", "Check", questions]]), been = {}, here = null;
   function allDone() { STEPS.forEach(function (x) { been[x[0]] = 1; }); }
   function step(name) {
+    if (returnTo) setReturn(null);
     if (here && here !== name) been[here] = 1;
     here = name;
     trail.replaceChildren.apply(trail, STEPS.map(function (s) {
@@ -67,18 +68,75 @@
       el("h3", {}, p[0]), p[1] ? el("p", {}, rich(p[1])) : null, p[2] ? table(p[2], p[0]) : null
     ]);
   }
-  // Reuse the worked example verbatim for review. If a definition is missing or the
-  // heading changes, render the original reading without removing any of its points.
+  // Keep each activity in the exact position of its worked example. A missing
+  // script or renamed heading leaves the complete original reading in place.
   var example = (window.EXAMPLES || {})[id];
   var original = example && more.points.find(function (p) { return p[0] === example.point; });
-  var hasExample = !!(window.lessonExample && original && example.sceneView);
+  var hasExample = !!(window.lessonExample && original && example.sceneView && example.bridge && example.topic && Array.isArray(example.review));
+  var practice, skip, resume, returnTo = null;
+  function visit(node) {
+    node.focus({ preventScroll: true });
+    scrollTo({ top: node.getBoundingClientRect().top + scrollY - 16, behavior: SIE.calm.matches ? "auto" : "smooth" });
+  }
+  // Jumping ahead from the summary mustn't skip the rest of the reading.
+  // Students who arrived in order continue at the next topic instead.
+  function setReturn(target, label) {
+    returnTo = target;
+    skip.textContent = label || "Read on ↓";
+    resume.textContent = label || "Continue reading ↓";
+    practice.classList.toggle("has-return", !!target);
+  }
+  function continueReading() {
+    var target = returnTo;
+    if (target) setReturn(null);
+    else {
+      var nextBlock = practice.nextElementSibling || practice.parentElement.nextElementSibling;
+      target = nextBlock.querySelector("h2, h3, summary") || nextBlock;
+    }
+    target.tabIndex = -1;
+    visit(target);
+  }
+  function activity(reference) {
+    var card = window.lessonExample.render(example, reference);
+    skip = button("Read on ↓", continueReading, "ex-read-on");
+    resume = button("Continue reading ↓", continueReading, "ex-resume");
+    card.prepend(el("div", { class: "ex-lead" }, [
+      el("div", { class: "ex-lead-line" }, [SIE.icon("desk"), "Unscored practice", skip]),
+      el("p", {}, example.bridge)
+    ]));
+    card.append(resume);
+    return card;
+  }
   function deeper() {
     if (!more.points.length) return null;
     var blocks = [el("h2", {}, "Go deeper")];
-    if (hasExample) blocks.push(window.lessonExample.render(example, point(original)));
-    else blocks.push(el("p", { class: "muted" }, "Details and examples. The exam asks about this too."));
-    more.points.forEach(function (p) { if (!hasExample || p !== original) blocks.push(point(p)); });
+    if (!hasExample) blocks.push(el("p", { class: "muted" }, "Details and examples. The exam asks about this too."));
+    more.points.forEach(function (p) {
+      var block = point(p);
+      if (hasExample && p === original) {
+        practice = activity(block);
+        blocks.push(practice);
+      } else blocks.push(block);
+    });
     return el("div", { class: "deeper" }, blocks);
+  }
+
+  function jumpToPractice() {
+    return el("div", { class: "ex-intro" }, el("a", { href: "#example", on: { click: function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      setReturn(this.parentElement.nextElementSibling, "Back to notes ↑");
+      visit(practice);
+    } } }, [SIE.icon("desk"), el("b", {}, example.topic), el("span", {}, "Try it ↓")]));
+  }
+  // A wrong answer about another topic in this lesson shouldn't send the
+  // student to an unrelated example. Keys are stable even in shuffled quizzes.
+  function reviewPractice(missed) {
+    if (!hasExample || !example.review.some(function (i) { return missed.includes(id + ":" + i); })) return null;
+    return button([SIE.icon("desk"), "Practice · " + example.topic], function () {
+      setReturn(desk.querySelector(".result h2"), "Back to results ↑");
+      visit(practice);
+    }, "ex-review");
   }
   function yourTurn() {
     if (!more.tries.length) return null;
@@ -92,8 +150,7 @@
   }
   var shortTitle = el("h2", { id: "short", tabindex: "-1" }, "The short version");
   var notes = el("section", { class: "card short", "aria-labelledby": "short" }, [
-    hasExample ? el("div", { class: "ex-intro" }, [shortTitle, el("a", { href: "#example" }, [SIE.icon("desk"), "Try it"])]) : shortTitle,
-    el("p", { class: "idea" }, L.idea)
+    shortTitle, el("p", { class: "idea" }, L.idea), hasExample ? jumpToPractice() : null
   ].concat(L.summary.map(function (p) { return el("p", {}, rich(p)); }), [
     hook(), deeper(), yourTurn(), back,
     el("details", {}, [el("summary", {}, "Read the transcript"), el("p", {}, L.transcript)]),
@@ -109,7 +166,7 @@
   video.addEventListener("ended", function () {
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
     if (/play|quiz/.test(root.className)) return;
-    after.replaceChildren(guess ? verdict(true) : el("p", {}, "That's the video"), button("Next: read the key points", read), button("Watch again", watch, "btn plain"));
+    after.replaceChildren(guess ? verdict(true) : el("p", {}, "That's the video"), button(hasExample ? "Read and practice" : "Next: read the key points", read), button("Watch again", watch, "btn plain"));
     after.hidden = false;
     if (guess && !guess.told) reveal();
     after.querySelector("button").focus({ preventScroll: true });
@@ -204,7 +261,7 @@
       stars ? el("p", { class: "big" }, SIE.stars(stars)) : null,
       el("p", {}, !pass ? "You need " + SIE.PASS + " to pass. Read the key points once more, then try again." + (r.missed.length > 1 ? " The ones you missed will also come up in your daily review." : "")
         : stars < 2 ? "That's one star. Answer these right again tomorrow for a second one, and in a week for the third." : stars < 3 ? "Still know it a week after you started, and the third star is yours." : "All three stars. You really know this one."),
-      hook(),
+      hook(), reviewPractice(r.missed),
       saved ? null : el("p", { class: "note" }, "Your browser is blocking saved data, so this score won't be kept."),
       el("div", { class: "row" }, pass ? [next ? el("a", { class: "btn", href: SIE.link(next) }, "Next: " + LESSONS[next].title) : el("a", { class: "btn", href: "exam.html" }, "Take a practice exam"), r.missed.length ? button("Try for a perfect score", questions, "btn plain") : el("a", { class: "btn plain", href: "index.html#stop-" + id }, "Back to the map")]
         : [button("Read the key points", read), button("Try the questions again", questions, "btn plain")])
@@ -244,7 +301,7 @@
     step("read");
     mode("reading");
     lookBack();
-    notes.querySelector("#example").scrollIntoView();
+    visit(practice);
   } else if (typeof SIE.bests()[id] === "number" || L.quiz.some(function (_, i) { return SIE.state().a[id + ":" + i]; })) {      // been here before. A game question on the topic doesn't count
     ready();
     step(null);
