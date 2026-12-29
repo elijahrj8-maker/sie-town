@@ -15,14 +15,14 @@ CASES = [
     ("bond-prices", [350], "$930"),
     ("bond-yields", ["$50", "$800"], "Yield to maturity"),
     ("yield-to-worst", ["Call", "Maturity", "Maturity"], "3.2%"),
-    ("ratings-and-calls", ["Add 10", "Add 10", "Add 5"], "$55"),
+    ("ratings-and-calls", ["Add 10", "Add 10", "Add 5", "$44"], "$55"),
     ("treasury-auctions", ["Lower your bid", "Submit bid"], "4.10%"),
     ("yield-curve", [500], "150"),
-    ("municipal-bonds", ["Send $20"] * 6, "Muni"),
+    ("municipal-bonds", ["Send $20"] * 6 + ["Corporate"], "Muni"),
     ("mutual-funds", ["Subtract debt", "Divide by shares"], "$24.00"),
     ("fund-fees", ["+$10"] * 2, "$19.58"),
     ("etfs-and-friends", ["−10%", "+10%"], "108"),
-    ("options-basics", [f"Count dollar {i}" for i in range(1, 5)] + ["Check my split"], "$3"),
+    ("options-basics", [f"Count dollar {i}" for i in range(1, 5)] + ["Check my split", "Go to expiration"], "$3"),
     ("call-options", [42, "Pin my break-even"], "$100 loss"),
     ("put-options", ["Cash in", "Cash out", "Cash in"], "$300 loss"),
     ("covered-calls-protective-puts", ["+ $5"] * 2, "$400"),
@@ -58,18 +58,49 @@ def exercise(page, lesson, taps, answer):
     if lesson == "order-instructions":
         assert activity.locator(".st-ready svg").count() == 3
     for tap in taps:
+        if lesson == "ratings-and-calls" and tap == "$44":
+            assert "$1,100" in activity.inner_text() and "25 shares" in activity.inner_text()
+            activity.get_by_role("button", name="$40", exact=True).tap()
+            assert "$100 below" in activity.inner_text() and not activity.locator(".ex-advance").count()
+        if lesson == "municipal-bonds" and tap == "Corporate":
+            assert "$350" in initial and "$380" in activity.inner_text()
+            activity.get_by_role("button", name="Municipal").tap()
+            assert not activity.locator(".ex-advance").count()
+        if lesson == "order-instructions" and tap == "Cancel 1,000":
+            assert "Full order only" in activity.inner_text() and "Now only" in activity.inner_text()
+            activity.get_by_role("button", name="Wait 1 min").tap()
+            assert "No part can wait" in activity.inner_text()
         if isinstance(tap, int):
             activity.get_by_role("slider").fill(str(tap))
         else:
             activity.get_by_role("button", name=tap).tap()
     if lesson == "order-instructions":
         assert activity.locator(".st-bought svg").count() == 5
+    if lesson == "options-basics":
+        assert activity.locator(".st-tv b").inner_text() == "$0"
+    if lesson == "diversification":
+        assert activity.locator(".ex-advance").is_visible()
+        activity.get_by_role("button", name="To stocks").tap()
+        assert not activity.locator(".ex-advance").count()
+        assert not page.locator(".ex-tab.ex-done").count()
+        activity.get_by_role("button", name="To bonds").tap()
 
     activity.get_by_role("button", name="Test yourself").tap()
-    page.locator("#example-1").get_by_role("button", name=answer, exact=True).tap()
+    check = page.locator("#example-1")
+    check.get_by_role("button", name="Get a hint").tap()
+    assert check.locator(".ex-help").is_visible() and check.locator(".ex-help").inner_text()
+    assert not check.locator(".ex-answer-result").count()
+    check.get_by_role("button", name="Hide hint").tap()
+    check.get_by_role("button", name=answer, exact=True).tap()
     assert page.locator(".ex-tab.ex-done").count() == 2
     page.get_by_role("button", name="Explore the numbers").tap()
     assert page.locator("#example-2 .ex-experiment").is_visible()
+    if lesson == "options-basics":
+        assert "$3 time" in page.locator(".ex-legend").inner_text()
+        page.get_by_role("button", name="Purchase", exact=True).tap()
+        assert "$2 time" in page.locator(".ex-legend").inner_text()
+    if lesson == "order-instructions":
+        assert "800 bought · 200 canceled" in page.locator(".ex-orders").inner_text()
     page.locator(".ex-restart").tap()
     assert activity.is_visible() and activity.inner_text() == initial
     assert page.locator(".ex-tab.ex-done").count() == 0

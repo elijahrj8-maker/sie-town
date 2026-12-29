@@ -18,9 +18,9 @@
     return node;
   }
   function task(theme, title, prompt, done) {
-    var tray = part("tray"), hint = SIE.el("div", { class: "bond-hint", role: "status" }), solved = false;
+    var tray = part("tray"), hint = SIE.el("div", { class: "bond-hint", role: "status" });
     var root = part("scene", [
-      SIE.el("h4", {}, title), part("prompt", prompt), tray, hint
+      SIE.el("h3", {}, title), part("prompt", prompt), tray, hint
     ]);
     root.classList.add("bond-" + theme);
     return {
@@ -28,13 +28,13 @@
       tell: function (text, success) {
         hint.textContent = text;
         hint.classList.toggle("bond-right", !!success);
-        if (success && !solved) { solved = true; done(text); }
+        done(success ? text : null);
       }
     };
   }
 
   function pizza(done) {
-    var t = task("pizza", "Slice Kai’s pizza", "Each slice stands for one share. Turn 2 shares at $60 into a 4-for-1 split.", done);
+    var t = task("pizza", "Slice Kai’s pizza", "Kai owns 2 shares at $60 each. In a 4-for-1 split, each old share becomes four. Cut every slice in half until the pizza shows his new share count.", done);
     var count = 2, plate = part("plate"), figures = part("figures");
     function draw() {
       var topping = "", cuts = "";
@@ -47,9 +47,9 @@
       figures.replaceChildren(part("big", count + " shares"), part("each", money(120 / count) + " each"), part("total", "$120 total"));
       cut.disabled = count === 16;
       undo.disabled = count === 2;
-      t.tell(count === 8 ? "2 × 4 = 8 shares. Each is worth $15, so Kai still owns $120." :
+      t.tell(count === 8 ? "2 × 4 = 8 shares. The same $120 divided by 8 makes each share worth $15. The split alone adds no wealth." :
         count > 8 ? "That’s an 8-for-1 split. Join each pair of slices." :
-        "Each cut doubles the shares and halves the price. Aim for eight slices.", count === 8);
+        "The pizza still represents $120. Watch what happens to the price per share as you add slices.", count === 8);
     }
     var cut = press("Cut in half", function () { count *= 2; draw(); }, "primary");
     var undo = press("Join pairs", function () { count /= 2; draw(); });
@@ -59,7 +59,7 @@
   }
 
   function seesaw(done) {
-    var t = task("park", "Tilt the bond seesaw", "Move the market yield until the $1,000 bond is worth about $1,035. Its modified duration is 7.", done);
+    var t = task("park", "Why bond prices move", "This $1,000 bond pays a fixed $40 a year. Lower market yields make its fixed payments more valuable. Slide the yield until the estimated price is $1,035.", done);
     var picture = art(300, 163,
       '<path fill="#fff" d="M4 32q0-14 16-12 8-23 27-9 8 4 7 12 16-2 17 9ZM219 18q1-10 14-9 14-18 28 1 10-2 15 8Z"/>' +
       '<path d="M0 132Q61 88 154 131Q234 87 300 126V163H0Z" fill="#88caa3"/><path d="M0 147Q131 117 300 140V163H0Z" fill="#52ae89"/>' +
@@ -78,8 +78,11 @@
       picture.querySelector(".bond-beam").setAttribute("transform", "rotate(" + change * 0.17 + " 150 97)");
       left.style.bottom = (44 + change * 0.17) + "%";
       right.style.bottom = (44 - change * 0.17) + "%";
-      t.tell(change === -50 ? "A half-point fall in yield raises the estimated price by 3.5%, or $35." :
-        change < -50 ? "A little too high. Nudge the yield up." : "Lower the yield to lift the price. The coupon stays fixed at $40 a year.", change === -50);
+      var points = Math.abs(change) / 100;
+      t.tell(!change ? "Duration measures price sensitivity. With a modified duration of 7, a one-point rise in yield cuts the price by about 7%." :
+        "Yield " + (change < 0 ? "fell " : "rose ") + points + " point" + (points === 1 ? "" : "s") +
+        ". With duration 7, price " + (change < 0 ? "rises" : "falls") + " about 7 × " + points + "% = " + (7 * points) + "%." +
+        (change === -50 ? " That adds $35 to $1,000." : change < -50 ? " Raise the yield a little." : " Try a lower yield."), change === -50);
     }
     slider.addEventListener("input", draw);
     t.tray.append(stage, part("slider", ["3%", slider, "5%"]));
@@ -88,7 +91,7 @@
   }
 
   function receipt(done) {
-    var t = task("counter", "Build the current yield", "Zoe paid $800 for a $1,000 bond paying $50 a year. Tap the two numbers in division order.", done);
+    var t = task("counter", "Build the current yield", "Zoe pays $800 for a bond with $1,000 face value. It pays $50 a year. Current yield measures annual interest per dollar invested. Tap the interest first, then the price paid.", done);
     var picks = [], top = part("slot"), bottom = part("slot"), answer = part("quotient");
     var keys = [800, 1000, 50].map(function (value) {
       return press(money(value), function () {
@@ -102,9 +105,10 @@
       bottom.textContent = picks.length > 1 ? money(picks[1]) : "Tap next";
       answer.textContent = picks.length === 2 ? (100 * picks[0] / picks[1]).toFixed(2) + "%" : "?%";
       keys.forEach(function (b, i) { b.disabled = picks.length === 1 && [800, 1000, 50][i] === picks[0]; });
-      t.tell(!picks.length ? "Start with the dollars of interest Zoe earns each year." :
-        picks.length === 1 ? "Now pick the amount to divide by." : right ? "$50 ÷ $800 = 6.25%. Buying below par lifts the current yield above the coupon." :
-        picks[0] === 50 ? "That’s the 5% coupon. Try again using what Zoe paid." : "Start again with annual interest on top.", right);
+      t.tell(!picks.length ? "Coupon rate uses face value. Current yield uses the purchase price." :
+        picks.length === 1 ? (picks[0] === 50 ? "Now use the price Zoe paid. Face value is what she receives at maturity." : "Annual interest goes on top. Tap Clear to start again.") :
+        right ? "$50 ÷ $800 = 6.25% current yield. Only yield to maturity also counts the $200 gain when she gets $1,000 back." :
+        picks[0] === 50 ? "Using $1,000 gives the 5% coupon rate. Try again with the $800 purchase price." : "Start again with annual interest on top.", right);
     }
     var reset = press("Clear", function () { picks = []; draw(); });
     t.tray.append(part("paper", [part("receipt-label", "CURRENT YIELD"), part("equation", [part("fraction", [top, bottom]), "=", answer])]),
@@ -114,7 +118,7 @@
   }
 
   function timeline(done) {
-    var t = task("rail", "Trace both exits", "A bond bought for $920 pays back $1,000. Open each ticket, then stamp the lower yield.", done);
+    var t = task("rail", "Find the yield to worst", "You pay $920 for a 6% bond. The issuer can repay $1,000 early (a call) or at maturity. Which date gives you the lower annual yield?", done);
     var visited = [false, false], yields = this.show(0).rows;
     var rail = art(300, 59, '<path d="M17 32H274" stroke="#155570" stroke-width="13" stroke-linecap="round"/><path d="M17 32H274" stroke="#dbecff" stroke-width="8" stroke-dasharray="3 7"/>' +
       '<g fill="#ffcf43" stroke="#123753" stroke-width="3"><circle cx="17" cy="32" r="7"/><circle cx="94" cy="32" r="9"/><circle cx="274" cy="32" r="9"/></g>' +
@@ -125,7 +129,7 @@
         if (visited[0] && visited[1]) {
           cards.forEach(function (c) { c.classList.remove("bond-mark"); });
           b.classList.add("bond-mark");
-          t.tell(i ? "7.1% is the yield to worst. At a discount, repaying the $80 gain sooner helps the investor." :
+          t.tell(i ? "Maturity gives the lower yield, 7.1%. Either way you gain $80 on repayment. Getting it in year 3 instead of year 10 raises your annual return." :
             "That pays more. Stamp the ticket with the lower yield.", !!i);
           return;
         }
@@ -139,18 +143,31 @@
       return b;
     });
     t.tray.append(rail, part("actions", cards));
-    t.tell("The issuer can call in year 3 or repay at maturity in year 10.");
+    t.tell("Open both tickets to see the quoted yields, then tap the lower one. That’s the yield to worst.");
     return t.root;
   }
 
   function exchange(done) {
-    var t = task("mint", "Exchange Mia’s bond", "Build the stack of shares Mia gets for a $1,000 par bond at a $40 conversion price.", done);
+    var t = task("mint", "Convert a bond to stock", "Mia can exchange her bond for shares. Each share uses $40 of the $1,000 face value. Add shares until you use all $1,000.", done);
     var count = 0, stack = part("stack"), total = part("stack-sum");
     var cert = part("certificate", [part("seal", "★"), part("cert-label", "PAR VALUE"), part("big", "$1,000")]);
     var keys = [10, 5, -5].map(function (step) {
       return press((step > 0 ? "+" : "−") + Math.abs(step), function () { count += step; draw(); },
         step > 0 ? "primary" : "action", (step > 0 ? "Add " : "Remove ") + Math.abs(step) + " shares");
     });
+    // Face value determines the share count. Market value determines parity.
+    var match = part("match", "The bond trades for $1,100. At what price per share would 25 shares be worth just as much?");
+    var prices = part("actions", [40, 44, 50].map(function (price) {
+      return press(money(price), function () {
+        var value = price * count;
+        var gap = value - 1100;
+        total.textContent = count + " × " + money(price) + " = " + money(value);
+        t.tell(!gap ? "That’s parity. $1,000 ÷ $40 gives 25 shares. The $1,100 market price divided by 25 gives $44 per share." :
+          "That puts the shares " + money(Math.abs(gap)) + (gap < 0 ? " below" : " above") + " the bond’s market value. Divide $1,100 by 25.", !gap);
+      }, "primary");
+    }));
+    match.append(prices);
+    var adjust = part("actions", keys);
     function draw() {
       stack.replaceChildren();
       for (var i = 5; i <= count; i += 5) {
@@ -162,24 +179,30 @@
       keys[0].disabled = count > 30;
       keys[1].disabled = count >= 40;
       keys[2].disabled = count === 0;
-      t.tell(count === 25 ? "25 shares! Divide the $1,000 par value by $40 to find the conversion ratio." :
-        count > 25 ? "Too many shares. Remove a bundle to get closer to $1,000." :
-        count ? "You still have " + money(1000 - count * 40) + " of par value to convert." : "Add shares until the stack uses all $1,000 of par value.", count === 25);
+      adjust.hidden = count === 25;
+      match.hidden = !adjust.hidden;
+      if (adjust.hidden) {
+        total.textContent = "$1,000 ÷ $40 = 25 shares";
+        prices.firstChild.focus({ preventScroll: true });
+      }
+      t.tell(count === 25 ? "This is called parity. Match the stock value to the bond’s market price." :
+        count > 25 ? "Too many shares. Remove five to get closer to $1,000." :
+        count ? "You still have " + money(1000 - count * 40) + " of face value to convert." : "Conversion ratio = face value ÷ conversion price.");
     }
-    t.tray.append(part("exchange", [cert, part("trade", "→"), stack]), total, part("actions", keys));
+    t.tray.append(part("exchange", [cert, part("trade", "→"), stack]), total, adjust, match);
     draw();
     return t.root;
   }
 
   function auction(done) {
-    var t = task("auction", "Win the auction", "After noncompetitive bids, $18 billion remains. Win $6 billion at the highest possible yield.", done);
+    var t = task("auction", "Bid for Treasury notes", "After noncompetitive orders, $18 billion remains. The Treasury takes the lowest yields first. Use + or − to find the highest yield that wins your $6 billion.", done);
     var bids = [385, 395, 405], active = 2;
     var book = part("book"), bid = part("bid");
     function rate(bp) { return (bp / 100).toFixed(2) + "%"; }
     function draw(sent) {
       var left = 18, stop = 0;
       var lots = [["Group A", 390, 12], ["Group B", 400, 6], ["You", bids[active], 6]];
-      book.replaceChildren();
+      book.replaceChildren(part("lot bond-head", ["Bidder", "Size", "Yield", "Result"].map(function (s) { return SIE.el("span", {}, s); })));
       lots.sort(function (a, b) { return a[1] - b[1]; }).forEach(function (lot) {
         var win = left >= lot[2];
         if (win) { left -= lot[2]; stop = lot[1]; }
@@ -190,10 +213,10 @@
       bid.textContent = rate(bids[active]);
       less.disabled = active === 0;
       more.disabled = active === bids.length - 1;
-      t.tell(!sent ? "Move your bid in line, then submit. Lower yields fill first." :
-        active === 2 ? "Your bid was too high. Bids through " + rate(stop) + " took all $18 billion." :
+      t.tell(!sent ? "Each row shows how much a bidder wants and the yield they bid. The last winning bid sets the yield for everyone who wins." :
+        active === 2 ? "Groups A and B filled the auction. Lower your yield. Bids through " + rate(stop) + " took all $18 billion." :
         active === 0 ? "You won at " + rate(stop) + ". Try raising your bid one step to improve the yield." :
-        "Your $6 billion fills the auction. Everyone who wins gets " + rate(stop) + ".", sent && active === 1);
+        "Group A takes $12B. Your $6B fills the remaining space, so both winners earn " + rate(stop) + ".", sent && active === 1);
     }
     var less = press("−", function () { active--; draw(false); }, "knob", "Lower your bid");
     var more = press("+", function () { active++; draw(false); }, "knob", "Raise your bid");
@@ -203,7 +226,7 @@
   }
 
   function spread(done) {
-    var t = task("chart", "Narrow the spread", "Both bonds mature in 10 years. Move the corporate yield down to shrink the gap from 175 to 100 basis points.", done);
+    var t = task("chart", "Measure the credit spread", "The spread is the extra yield on a corporate bond over a Treasury of the same maturity. Slide the corporate yield until the spread is 100 basis points.", done);
     var display = part("plot");
     var total = part("spread");
     var levels = SIE.el("input", { type: "range", min: 450, max: 700, step: 25, value: 575, "aria-label": "Corporate yield" });
@@ -221,7 +244,7 @@
         '<g font-weight="600" font-size="14"><text x="12" y="53" fill="#86ffed">Corporate</text><text x="284" y="' + (end - 6) + '" text-anchor="end" fill="#86ffed">' + rate + '</text><text x="12" y="154" fill="#ffe082">Treasury</text><text x="284" y="154" text-anchor="end" fill="#ffe082">4.00%</text></g>'));
       total.textContent = "Spread   " + gap + " bp";
       t.tell(gap === 100 ? "5% − 4% = 1 percentage point, or 100 basis points. Investors now demand less extra yield." :
-        gap < 100 ? "Too narrow. Move the corporate yield up slightly." : "Each step is 25 basis points. Lower the corporate yield to close the gap.", gap === 100);
+        gap < 100 ? "Too narrow. Move the corporate yield up slightly." : rate + " − 4.00% gives a gap of " + gap / 100 + " percentage points. Each point is 100 basis points.", gap === 100);
     }
     levels.addEventListener("input", draw);
     t.tray.append(display, total, part("slider", ["4.5%", levels, "7%"]));
@@ -230,7 +253,7 @@
   }
 
   function taxWallet(done) {
-    var t = task("tax", "Set aside the tax", "A corporate bond pays $500 in interest. Move 24% into the federal tax envelope. Ignore other taxes.", done);
+    var t = task("tax", "Which bond leaves more?", "On $10,000, a corporate bond pays $500 taxable interest. A municipal bond pays $350 free of federal tax. Set aside 24% of the $500. Ignore other taxes.", done);
     var tax = 0, kept = part("big"), sent = part("big");
     var wallet = part("wallet", [part("cash"), part("pocket", ["You keep", kept])]);
     var envelope = part("envelope", ["Federal tax", sent]);
@@ -239,6 +262,15 @@
       return press(sign > 0 ? "Send $20 →" : "← Take $20", function () { tax += amount; draw(); }, sign > 0 ? "primary" : "action");
     }
     var pay = transfer(1), undo = transfer(-1);
+    var transfers = part("actions", [undo, pay]);
+    var choices = part("match", ["Which pays more after tax?", part("actions", [
+      press("Municipal", function () {
+        t.tell("The $350 is tax free, but compare it with what’s left in the green wallet.");
+      }),
+      press("Corporate", function () {
+        t.tell("$500 × 24% = $120 in tax. The corporate bond leaves $380, or $30 more than the municipal bond. A higher tax rate can change the winner.", true);
+      })
+    ])]);
     function draw() {
       kept.textContent = money(500 - tax);
       sent.textContent = money(tax);
@@ -247,11 +279,14 @@
       var pct = tax / 5;
       meter.style.width = pct + "%";
       caption.textContent = pct + "% set aside";
-      t.tell(tax === 120 ? "You keep $380. That beats $350 in federally tax-free municipal interest on the same investment." :
-        tax > 120 ? "Too much in the envelope. Take some back." : "Each $20 bill is 4% of the interest. Keep going until you reach 24%.", tax === 120);
+      choices.hidden = tax !== 120;
+      transfers.hidden = !choices.hidden;
+      if (!choices.hidden) choices.querySelector("button").focus({ preventScroll: true });
+      t.tell(tax === 120 ? "Compare the wallet balance with the full $350 from the municipal bond." :
+        "Each $20 is 4% of $500. Tap Send $20 to move money from interest to tax.");
     }
     var meter = part("meter-fill"), caption = part("tax-rate");
-    t.tray.append(part("accounts", [wallet, envelope]), part("meter", meter), caption, part("actions", [undo, pay]));
+    t.tray.append(part("accounts", [wallet, envelope]), part("meter", meter), caption, transfers, choices);
     draw();
     return t.root;
   }
@@ -262,8 +297,9 @@
       actor: "kai",
       point: "Worked example",
       title: "Split Kai’s shares",
-      scene: "Kai owns 200 shares worth $60 each. He paid $45 per share.",
-      question: "A 3-for-2 split gives Kai 300 shares. What’s the new price per share?",
+      scene: "Kai owns 200 shares worth $60 each. He paid $45 per share. Assume the market is unchanged apart from the split.",
+      hint: "A split keeps the total market value the same at the instant of the split. Find the value of 200 shares at $60, then divide by the new share count.",
+      question: "A 3-for-2 split gives him 300 shares. What is the new market price per share?",
       answers: ["$30", "$40", "$90"],
       correct: 1,
       feedback: [
@@ -287,6 +323,7 @@
       point: "Duration",
       title: "Move rates, watch the price",
       scene: "A fixed-rate bond trading at $1,000 pays $40 a year. Its modified duration is 7.",
+      hint: "For each percentage point that yield rises, the price falls by about the modified duration in percent. Apply that percentage to $1,000.",
       question: "If market yields rise by one percentage point, about how much will the bond be worth?",
       answers: ["$930", "$990", "$1,070"],
       correct: 0,
@@ -310,8 +347,9 @@
       sceneView: receipt,
       actor: "zoe",
       point: "Yield to maturity, the quick way",
-      title: "What does Zoe earn?",
+      title: "Which yield counts the gain?",
       scene: "Zoe’s 10-year bond pays 5% on $1,000 par. That’s $50 every year.",
+      hint: "A coupon rate uses par. Current yield uses the price paid. Both look only at annual interest. Which measure also counts what happens when the issuer repays the bond?",
       question: "If Zoe pays $900, which yield includes the $100 gain when the bond matures at par?",
       answers: ["Coupon", "Current yield", "Yield to maturity"],
       correct: 2,
@@ -334,13 +372,14 @@
     "yield-to-worst": {
       sceneView: timeline,
       point: "Do the comparison",
-      title: "Which ending pays less?",
+      title: "Find the yield to worst",
       scene: "A 6% bond pays interest twice a year. The issuer can repay $1,000 in year 3 or at maturity in year 10.",
+      hint: "Use the lower of the two quoted yields. The issuer chooses when to repay. The 6% coupon describes only the interest payments.",
       question: "At $1,080, the yield to call is 3.2% and the yield to maturity is 5.0%. What’s the yield to worst?",
       answers: ["3.2%", "5.0%", "6.0%"],
       correct: 0,
       feedback: [
-        "The call gives the buyer only three years to earn back the $80 premium.",
+        "3.2% is lower than 5.0%. The early call leaves just three years of interest to offset the $80 loss on repayment.",
         "Holding to maturity earns more, but the issuer can repay early.",
         "6% is the coupon. Compare the two possible repayment dates."
       ],
@@ -364,8 +403,9 @@
       sceneView: exchange,
       actor: "mia",
       point: "Conversion math",
-      title: "Trade the bond for stock?",
+      title: "Find the parity price",
       scene: "Mia’s $1,000 par bond trades at $1,100. She can convert at $50 per share.",
+      hint: "Find the number of shares first. Divide par by the conversion price. Then ask what each of those shares must be worth to total $1,100.",
       question: "At what stock price would the shares equal the bond’s market value?",
       answers: ["$20", "$50", "$55"],
       correct: 2,
@@ -390,6 +430,7 @@
       point: "Worked example",
       title: "Bid for Treasury notes",
       scene: "Of $40 billion in notes, $5 billion goes to noncompetitive bids. Other firms bid for $25 billion at 4.10% and $10 billion at 4.20%.",
+      hint: "Subtract the noncompetitive awards first. Fill the rest from lowest yield to highest. The last accepted yield applies to every winner.",
       question: "Your firm bids for $10 billion at 4.05%. What yield does your firm get?",
       answers: ["4.05%", "4.10%", "4.20%"],
       correct: 1,
@@ -415,8 +456,9 @@
     "yield-curve": {
       sceneView: spread,
       point: "Spread example",
-      title: "How wide is the gap?",
+      title: "Measure the credit spread",
       scene: "A 10-year Treasury yields 4%. Compare it with a BBB corporate bond that also matures in 10 years.",
+      hint: "Subtract the Treasury yield from the corporate yield. Each percentage point of difference equals 100 basis points.",
       question: "If the corporate bond yields 5.5%, what is the credit spread in basis points?",
       answers: ["15", "150", "550"],
       correct: 1,
@@ -440,8 +482,9 @@
     "municipal-bonds": {
       sceneView: taxWallet,
       point: "Which pays more?",
-      title: "Which interest payment wins?",
-      scene: "A muni yields 3.5% free of federal income tax. A corporate bond pays 5%. Ignore state and local taxes.",
+      title: "Compare after-tax yields",
+      scene: "For the same investment, a municipal bond (muni) yields 3.5% free of federal income tax. A taxable corporate bond yields 5%. Ignore other taxes.",
+      hint: "For every $1 of corporate interest you keep 68 cents. Multiply the corporate rate by 0.68, then compare it with the full municipal rate.",
       question: "In a 32% federal tax bracket, which pays more after tax?",
       answers: ["Muni", "Corporate", "They tie"],
       correct: 0,

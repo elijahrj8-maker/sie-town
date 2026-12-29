@@ -73,8 +73,11 @@
 .ex-compact .ex-answer span { display: none; }
 .ex-answer.ex-wrong { --ex-line: #e88a71; color: #923322; background: #fff1ed; }
 .ex-wrong span { background: #b23e2e; color: white; }
-.example .ex-skip { display: flex; align-items: center; gap: .5rem; margin: .6rem auto 0; color: var(--ex-blue); font-size: .98rem; }
-.example .ex-skip:hover { color: var(--ink); }
+.ex-help-actions { display: flex; gap: .5rem; justify-content: space-between; margin-top: .7rem; }
+.example .ex-help-actions button { padding: .4rem .3rem; min-height: 44px; font-size: .97rem; color: var(--ex-blue); }
+.example .ex-help-actions .ex-hint { padding-inline: .7rem; border-radius: .75rem; background: var(--ex-light); font-weight: 600; text-decoration: none; }
+.example .ex-help-actions button:hover { color: var(--ink); }
+.example .ex-help { margin-top: .6rem; padding: .7rem .85rem; border-left: 4px solid #eab326; border-radius: .5rem; color: #524116; background: #fff6d5; font-size: .98rem; scroll-margin-bottom: 6rem; }
 .example .ex-success, .example .ex-retry, .example .ex-note {
   font-size: .96rem; margin-top: .8rem; padding: .7rem .85rem; border-radius: .8rem; line-height: 1.42;
 }

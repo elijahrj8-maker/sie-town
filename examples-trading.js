@@ -22,19 +22,26 @@
         };
       }
     });
-    var blocks = ui.box("blocks", Array.from({ length: 6 }, function (_, i) {
-      return el("span", { class: i < 4 ? "ex-cash" : "ex-time" }, "$1");
-    }));
-    blocks.setAttribute("aria-hidden", "true");
-    var purchase = ui.box("purchase", [blocks, ui.box("legend", ["$4 intrinsic", "$2 time"].map(function (s) { return el("b", {}, s); })),
-      ui.say("$6 premium − $4 intrinsic value = $2 time value. The expiration date is fixed. Implied volatility can change how much that time is worth.")]);
-    function switchTime(i) {
-      panel.replaceChildren();
-      if (i) panel.append(ui.say("At expiration, time value is $0. Find the price where Jax breaks even.", "prompt"), expiry);
-      else panel.append(purchase);
+    function showQuote(stock, price) {
+      var intrinsic = call(stock, 50), time = price - intrinsic;
+      var blocks = ui.box("blocks", Array.from({ length: price }, function (_, i) {
+        return el("span", { class: i < intrinsic ? "ex-cash" : "ex-time" }, "$1");
+      }));
+      blocks.setAttribute("aria-hidden", "true");
+      var legend = ui.box("legend", [el("b", {}, dollars(intrinsic) + " intrinsic"), el("b", {}, dollars(time) + " time")]);
+      legend.style.gridTemplateColumns = intrinsic + "fr " + time + "fr";
+      return ui.box("purchase", [
+        ui.say("Stock " + dollars(stock) + " · Call premium " + dollars(price), "prompt"), blocks, legend,
+        ui.say("Exercising saves " + dollars(stock) + " − $50 = " + dollars(intrinsic) + ". The rest of the current premium is time value, " +
+          dollars(price) + " − " + dollars(intrinsic) + " = " + dollars(time) + ".")
+      ]);
     }
-    switchTime(0);
-    var dates = ui.choices("Date", ["At purchase", "At expiration"], 0, function (i) {
+    function switchTime(i) {
+      if (i === 2) panel.replaceChildren(ui.say("Time value is now $0. Jax paid $6 originally. Find where he breaks even.", "prompt"), expiry);
+      else panel.replaceChildren(i ? showQuote(55, 8) : showQuote(54, 6));
+    }
+    switchTime(1);
+    var dates = ui.choices("Date", ["Purchase", "Later quote", "Expiration"], 1, function (i) {
       switchTime(i);
       ui.bringIntoView(dates);
     });
@@ -42,7 +49,7 @@
   }
 
   function orderDesk() {
-    var qty = 600, later = false;
+    var qty = 800, later = false;
     var board = el("div", { class: "ex-orders", "aria-live": "polite" });
     function count(n) { return n.toLocaleString("en-US"); }
     function row(name, bought, waiting) {
@@ -70,8 +77,8 @@
       jump.textContent = later ? "Back to 10:00" : "Jump ahead one minute";
     }
     var jump = SIE.button("", function () { later = !later; draw(); ui.bringIntoView(supply); }, "btn small ex-next ex-jump");
-    var supply = ui.choices("Shares initially available", ["0", "600", "1,000"], 1, function (i) {
-      qty = [0, 600, 1000][i]; draw();
+    var supply = ui.choices("Shares initially available", ["0", "600", "800", "1,000"], 2, function (i) {
+      qty = [0, 600, 800, 1000][i]; later = false; draw();
     });
     draw();
     return ui.box("experiment", [el("b", {}, "Shares available at 10:00"), supply, board, jump]);
@@ -79,13 +86,14 @@
 
   Object.assign(window.EXAMPLES, {
     "trading-halts": {
-      point: "Find the three levels", title: "Beat the closing bell", icon: "clock",
+      point: "Find the three levels", title: "Does the market halt?", icon: "clock",
       scene: "The S&P 500 closed at 5,000 yesterday. On a regular trading day it hits 4,650 for the first time.",
+      hint: "Divide the drop by yesterday’s close. A first 7% or 13% drop triggers a halt only before 3:25 p.m. ET on a regular day.",
       question: "It’s 3:26 p.m. ET. What happens?",
       answers: ["A 15-minute halt", "Trading continues", "The market closes"],
       correct: 1, feedback: [
         "The drop is 7%, but check the clock. Level 1 has a cutoff.",
-        "A 7% drop only pauses trading before 3:25 p.m. ET.",
+        "The 350-point drop is 350 ÷ 5,000 = 7%. It’s past the 3:25 p.m. cutoff, so trading continues.",
         "It takes a 20% drop to end trading for the day."
       ],
       control: "First 7% drop, Eastern time", choices: ["3:24 PM", "3:25 PM", "3:26 PM"], start: 2,
@@ -95,19 +103,21 @@
       }
     },
     "options-basics": {
-      point: "Split the premium", title: "What did Jax pay for?", badge: "Split the premium",
-      scene: "Jax buys a $50 call for $6 per share. The stock is at $54.",
-      question: "Before expiration, the stock rises to $55 and the call trades at $8. How much of the new premium is time value per share?",
+      point: "Split the premium", title: "Split the call premium", badge: "Split the premium",
+      scene: "Jax pays $6 for a $50 call when the stock is at $54. Compare the premium at purchase with a later $8 quote. All figures are per share.",
+      hint: "A call lets its owner buy at the strike. Find what exercising would save at today’s stock price, then subtract that saving from today’s premium.",
+      checkScene: "Before expiration, Jax’s call with a $50 strike trades at $8 per share. The stock is at $55.",
+      question: "How much of the $8 premium is time value per share?",
       answers: ["$0", "$2", "$3", "$5"], correct: 2,
       feedback: [
         "The option still trades for more than its exercise value.",
-        "That was the time value at purchase. Use the new stock price and premium.",
-        "The right to buy at $50 saves $5. Subtract that intrinsic value from the new $8 premium to get $3.",
+        "Compare the $55 stock price with the $50 strike. Then subtract the difference from $8.",
+        "The right to buy at $50 saves $5. Subtract that intrinsic value from the $8 premium to get $3.",
         "That’s the intrinsic value. Which part of the $8 premium is left over?"
       ],
       build: premium,
       follow: {
-        label: "Try a put", question: "A $45 put costs $5 when the stock is $43. How much is time value per share?",
+        label: "Try a put", hint: "A put lets the owner sell at the strike. Subtract the benefit of selling above market from the premium.", question: "A $45 put costs $5 when the stock is $43. How much is time value per share?",
         answers: ["$2", "$3", "$0", "$5"], correct: 1, feedback: [
           "That’s the intrinsic value. Subtract it from the $5 premium.",
           "Selling at $45 instead of $43 gives $2 of intrinsic value. That leaves $3 of time value.",
@@ -119,9 +129,10 @@
     "call-options": {
       actor: "kai", point: "Worked example", title: "In the money, but ahead?",
       scene: "Kai buys a $40 call for $2 per share. One contract covers 100 shares. Ignore fees.",
+      hint: "At expiration, the call is worth the amount the stock exceeds the strike, with a floor of zero. Subtract the premium per share, then multiply by 100.",
       question: "If the stock ends at $41, what’s his net result?",
       answers: ["$100 loss", "$100 profit", "$200 loss"], correct: 0,
-      feedback: ["The call brings back $100 of the $200 cost. Kai is still down $100.", "The call is worth $100. Remember what Kai paid.", "At $41 the right to buy at $40 still has value."],
+      feedback: ["At $41, buying for $40 saves $1 a share. Subtract the $2 paid. A $1 loss on each of 100 shares totals $100.", "The call is worth $100. Remember what Kai paid.", "At $41 the right to buy at $40 still has value."],
       caption: "Buyer’s net per share", control: "Stock at expiration", range: prices(34, 50), start: 41,
       profit: function (p) { return call(p, 40) - 2; },
       show: function (p) {
@@ -133,9 +144,10 @@
     "put-options": {
       point: "Worked example", title: "Take the put seller’s side",
       scene: "You sell a $30 put for $2 per share. One contract covers 100 shares. Ignore fees.",
-      question: "At expiration the stock is $25. What’s your net result?",
+      hint: "The seller keeps the premium but must buy at the strike if assigned. Compare that cost with the stock’s value, include the premium, then multiply by 100.",
+      question: "At expiration the stock is $25. You’re assigned and immediately sell the shares. What is your net result?",
       answers: ["$500 loss", "$300 profit", "$300 loss"], correct: 2,
-      feedback: ["Include the $200 premium you received.", "The buyer can sell to you above the market price. Who takes that loss?", "Buying at $30 costs you $5 extra per share. The $2 premium offsets part of the loss."],
+      feedback: ["Include the $200 premium you received.", "The buyer can sell to you above the market price. Who takes that loss?", "Buying at $30 and selling at $25 loses $5 per share. The $2 premium cuts that to a $3 loss. On 100 shares you lose $300."],
       caption: "Seller’s net per share", control: "Stock at expiration", range: prices(0, 40), start: 25,
       profit: function (p) { return 2 - put(p, 30); },
       show: function (p) {
@@ -145,8 +157,9 @@
       }
     },
     "covered-calls-protective-puts": {
-      point: "Covered call, worked", title: "What did you give up?",
+      point: "Covered call, worked", title: "Covered call profit",
       scene: "You buy 100 shares at $30 and sell a $35 call for $1 a share. Ignore fees and dividends.",
+      hint: "Below the strike, the call expires worthless. Add the premium received to the stock gain per share and multiply by 100.",
       question: "If the stock closes at $33 at expiration, what is your total profit?",
       answers: ["$300", "$400", "$600"], correct: 1,
       feedback: ["Include the premium you collected.", "The call expires worthless. You keep the $100 premium and have a $300 gain on the stock.", "That’s the maximum profit. Did the stock reach the $35 strike?"],
@@ -158,11 +171,12 @@
       }
     },
     "straddles-and-spreads": {
-      point: "Spread, worked", title: "Find the spread’s ceiling",
+      point: "Spread, worked", title: "Profit on a call spread",
       scene: "Buy a $40 call for $5 and sell a $50 call for $2 on the same stock with the same expiration. Ignore fees.",
+      hint: "At expiration each call is worth the stock price above its strike, or zero if below. Subtract the sold call’s value from the bought call’s value, then subtract your net cost.",
       question: "The stock closes at $47 at expiration. What’s your profit per share?",
       answers: ["$4", "$7", "$10"], correct: 0,
-      feedback: ["The $40 call is worth $7 and the $50 call expires worthless. Subtract the $3 net cost to get $4.", "That’s the spread’s value before subtracting your $3 net cost.", "That’s the strike difference. The stock finished below the upper strike."],
+      feedback: ["The $40 call is worth $7 and the $50 call expires worthless. You paid $5 − $2 = $3 net, leaving $7 − $3 = $4 per share.", "That’s the spread’s value before subtracting your $3 net cost.", "That’s the strike difference. The stock finished below the upper strike."],
       control: "Stock at expiration", range: prices(34, 60), start: 47,
       profit: function (p) { return call(p, 40) - call(p, 50) - 3; },
       show: function (p) {
@@ -173,23 +187,25 @@
     },
     "order-instructions": {
       point: "Same order, three endings", title: "Same order, three endings", badge: "Stock Burger", theme: "ex-burger", icon: "clock",
-      scene: "Jax wants 1,000 shares at his $20 limit.",
-      question: "He immediately buys 800 at $20. The remaining 200 are canceled. Which instruction did he use?",
+      scene: "Jax places an order to buy 1,000 shares with a $20 limit.",
+      hint: "Two instructions require all 1,000 shares together. Look for the one that permits a partial purchase and ends immediately.",
+      question: "Only 800 shares are available at $20. He buys those immediately and the remaining 200 are automatically canceled. Which instruction did he use?",
       answers: ["Fill-or-kill (FOK)", "Immediate-or-cancel (IOC)", "All-or-none (AON)"], correct: 1,
       feedback: ["FOK would cancel all 1,000 if they could not fill immediately.", "IOC allows an immediate partial fill and cancels the unfilled balance.", "AON requires a complete fill. Could it buy only 800?"],
       build: orderDesk,
       follow: {
-        label: "Try a new order", question: "All 300 shares are available immediately at Jax’s price. How many does a 300-share IOC order buy?",
+        label: "Try a new order", hint: "An IOC order buys as many shares as it can immediately, up to the quantity requested.", question: "All 300 shares are available immediately at Jax’s price. How many does a 300-share IOC order buy?",
         answers: ["0", "150", "300"], correct: 2,
         feedback: ["Only shares that cannot be bought immediately are canceled.", "A partial fill is allowed. Is it required?", "IOC takes all 300 when they’re available immediately. Nothing gets canceled."]
       }
     },
     "long-and-short": {
-      actor: "mia", point: "Worked example", title: "Take both sides of a trade",
+      actor: "mia", point: "Worked example", title: "Long vs. short",
       scene: "Mia buys 100 shares at $40. Jax sells short 100 shares at $40. Ignore fees, interest and dividends.",
-      question: "Both close their positions at $30. Who makes $1,000?",
+      hint: "A long investor buys first. A short seller sells borrowed shares first, then buys them back. Who received the higher price and paid the lower one?",
+      question: "Both close their positions when the stock reaches $30. Who makes $1,000?",
       answers: ["Mia", "Jax", "Both"], correct: 1,
-      feedback: ["Mia paid $40 and received only $30.", "Jax sold first at $40 and bought back at $30, keeping $10 per share.", "Their trades move in opposite directions."],
+      feedback: ["Mia paid $40 and received only $30.", "Jax sold at $40 and bought back at $30, keeping $10 × 100 = $1,000. Mia bought first, so she lost that amount.", "Their trades move in opposite directions."],
       caption: "Jax’s net per share", control: "Closing price", range: prices(0, 90), start: 30,
       profit: function (p) { return 40 - p; },
       show: function (p) {

@@ -110,10 +110,19 @@ window.lessonExample = (function () {
         if (status.getBoundingClientRect().bottom > innerHeight - 92) status.scrollIntoView({ block: "nearest" });
       }, "ex-answer");
     });
+    var help = say(ex.hint, "help");
+    help.hidden = true;
+    var hint = button("Get a hint", function () {
+      help.hidden = !help.hidden;
+      hint.textContent = help.hidden ? "Get a hint" : "Hide hint";
+      hint.setAttribute("aria-expanded", String(!help.hidden));
+      if (!help.hidden) help.scrollIntoView({ block: "nearest" });
+    }, "quiet ex-hint");
+    hint.setAttribute("aria-expanded", "false");
     var compact = ex.answers.every(function (a) { return a.length <= 6; });
     return box("predict", [el("h4", {}, ex.question),
       el("div", { class: "ex-answers" + (compact ? " ex-compact" : ""), role: "group", "aria-label": ex.question }, answerButtons),
-      status, button("Show me how", function () { reveal(false); }, "quiet ex-skip")]);
+      status, box("help-actions", [hint, button("Show answer", function () { reveal(false); }, "quiet ex-skip")]), help]);
   }
 
   // A follow-up stays inside the example and doesn't gate the next lesson step.
@@ -169,18 +178,24 @@ window.lessonExample = (function () {
       tabs[i].firstChild.replaceChildren(icon("check"));
       tabs[i].setAttribute("aria-label", panes[i].getAttribute("aria-label") + ", completed");
     }
+    function unmark(i) {
+      tabs[i].classList.remove("ex-done");
+      tabs[i].removeAttribute("aria-label");
+      tabs[i].firstChild.textContent = String(i + 1);
+    }
     function advance(i, text) {
       return button([text, el("span", { "aria-hidden": "true" }, "→")], function () { open(i, true); }, "ex-advance");
     }
     function reset() {
-      tabs.forEach(function (tab, i) {
-        tab.classList.remove("ex-done");
-        tab.removeAttribute("aria-label");
-        tab.firstChild.textContent = String(i + 1);
-      });
+      tabs.forEach(function (_, i) { unmark(i); });
       var success = box("finish");
       success.setAttribute("role", "status");
       function completed(reason) {
+        // Keep feedback tied to the current numbers if the learner tries another value.
+        if (!reason) {
+          if (success.childElementCount) { success.replaceChildren(); unmark(0); }
+          return;
+        }
         if (success.childElementCount) return;
         mark(0);
         success.append(el("p", {}, [icon("check"), reason]), advance(1, "Test yourself"));
@@ -198,9 +213,9 @@ window.lessonExample = (function () {
         feedback.focus({ preventScroll: true });
       }
       var check = box("check", prediction(ex, reveal));
-      var head = box("banner", [box("eyebrow", [icon("book"), "Quick check"]), el("h3", {}, ex.title)]);
+      var head = box("banner", [box("eyebrow", [icon("book"), "New problem"]), el("h3", {}, ex.title)]);
       panes[0].replaceChildren(ex.sceneView(completed), success);
-      panes[1].replaceChildren(head, box("body", [say(ex.scene, "scene"), check]));
+      panes[1].replaceChildren(head, box("body", [say(ex.checkScene || ex.scene, "scene"), check]));
       panes[2].replaceChildren(box("body", [el("h3", {}, ex.title), say(ex.scene, "scene"), ex.build ? ex.build() : experiment(ex)]));
       open(0, false);
     }

@@ -168,3 +168,12 @@
   .st-needle {transition:left .22s}
   .st-bought,.st-entry,.st-closed {animation:peek .22s ease-out}
 }
+
+.st-rules {display: grid; grid-template-columns: 1.2fr 1fr; gap: .4rem; font: 550 .98rem/1.15 var(--ex-font);}
+.st-rules span {padding: .42rem .2rem; background: #d6f6e8; color: #09563e; border-radius: .55rem;}
+.st-rules span + span {background: #dfedff; color: #104b80;}
+.st-counter>span {display: block; margin-top: .55rem; font-size: .86rem; font-weight: 550;}
+.st-diner .st-counter {margin-bottom: 0;}
+.st-gauge>span {display: block; color: #c2ddf5; font-size: .89rem; margin-top: .3rem;}
+.st-minimum {font-weight: 550; color: #95f4ce; font-size: .9rem; margin-top: .65rem; border-top: 1px solid #ffffff36; padding-top: .5rem;}
+.st-math {font: 520 1rem/1.35 var(--ex-font); text-align: center; color: #dbeefe;}

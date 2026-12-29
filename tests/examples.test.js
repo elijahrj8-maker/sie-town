@@ -29,7 +29,8 @@ function text(value) {
   assert.doesNotMatch(value, /NaN|Infinity|undefined/);
 }
 
-function prediction({ question, answers, correct, feedback }) {
+function prediction({ question, hint, answers, correct, feedback }) {
+  text(hint);
   text(question);
   assert.ok(answers.length >= 2 && answers.length <= 4);
   assert.equal(new Set(answers).size, answers.length);

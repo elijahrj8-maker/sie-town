@@ -17,7 +17,7 @@
 
   // Three o'clock in New York. Compare independent first crossings, one minute apart.
   window.lessonExample.registerScene("trading-halts", function (done) {
-    var minute = 22, solved = false;
+    var minute = 22;
     var hand = svg("g", {}, [path("M67 77 L70 17 L73 77Z", "#d94f38")]);
     var ticks = Array.from({ length: 60 }, function (_, i) {
       return svg("path", { d: "M70 10v" + (i % 5 ? 4 : 9), transform: "rotate(" + i * 6 + " 70 70)",
@@ -36,7 +36,7 @@
     var back = action("switch", "−1 min", function () { set(minute - 1); });
     var ahead = action("switch", "+1 min", function () { set(minute + 1); });
     var signal = box("signal", [box("ticker", "S&P 500   ▼ 7%"), lamp, sign]);
-    var floor = scene("bell", "Find the cutoff", "On a regular trading day, find the first minute when a 7% S&P 500 drop no longer pauses trading.", [
+    var floor = scene("bell", "When does trading continue?", "A 7% S&P 500 drop from yesterday’s close can halt trading for 15 minutes. Change the time of the first drop to find the cutoff on a regular trading day.", [
       box("console", [dial, signal]), box("knobs", [back, time, ahead]), note
     ]);
     function set(n) {
@@ -47,12 +47,9 @@
       ahead.disabled = n === 35;
       signal.classList.toggle("mkt-open", n >= 25);
       sign.textContent = n < 25 ? "15 min halt" : "Trading";
-      note.textContent = "At 3:" + n + ", " + (n < 25 ? "a first 7% drop still triggers a halt. Move forward." :
+      note.textContent = "At 3:" + n + ", " + (n < 25 ? "the first 7% drop still halts trading. Find the first minute when trading continues." :
         n > 25 ? "trading continues. Try an earlier minute." : "the cutoff has arrived. Move back a minute to see the difference.");
-      if (!solved && n === 25) {
-        solved = true;
-        done("At 3:25 p.m. ET, 7% and 13% drops no longer trigger a halt. A 20% drop still closes the market.");
-      }
+      done(n === 25 ? "Before 3:25 p.m. ET, the first 7% drop triggers a 15-minute halt. At 3:25 or later, trading continues. A 20% drop still ends the day." : null);
     }
     set(minute);
     return floor;
@@ -71,7 +68,7 @@
   }
 
   window.lessonExample.registerScene("covered-calls-protective-puts", function (done) {
-    var ex = this, price = 30, solved = false;
+    var ex = this, price = 30;
     var stock = box("balloon", balloon("#ff896e", "#d94f38"));
     var covered = box("balloon", balloon("#24b89a", "#067b67"));
     var plainNet = label(""), coveredNet = label(""), ticker = label(""), note = message();
@@ -80,7 +77,7 @@
     var sky = box("sky", [
       box("flight", [stock]), box("flight", [box("roof", "$35 strike"), covered])
     ]);
-    var root = scene("cap", "Fly past the strike", "You bought 100 shares at $30 and sold a $35 call for $1 per share. Raise the final price until one balloon stops.", [
+    var root = scene("cap", "What caps a covered call?", "You own 100 shares bought at $30. Selling a $35 call earns $1 per share but obligates you to sell at $35 if assigned. Raise the expiration price past $35.", [
       sky, box("profits", [box("score", ["Stock only", plainNet]), box("score", ["Covered call", coveredNet])]),
       box("knobs", [down, ticker, up]), note
     ]);
@@ -99,21 +96,19 @@
         (price > 35 ? "The stock keeps rising, but you agreed to sell at $35." :
           price === 35 ? "You’re at the strike. Raise the price again." :
           "The $100 premium cushions the first $1 per share of loss.");
-      if (!solved && price > 35) {
-        solved = true;
-        done("At expiration, the $500 stock gain plus $100 premium caps your profit at $600 before fees and dividends.");
-      }
+      done(price > 35 ? "Above the strike, the shares sell for $35. The $5 gain plus $1 premium caps profit at $6 per share, or $600 on 100 shares. Stock alone keeps gaining." : null);
     }
     move(0);
     return root;
   });
 
   window.lessonExample.registerScene("straddles-and-spreads", function (done) {
-    var legs = [], solved = false, note = message();
+    var legs = [], note = message();
     var calls = [[40, 5], [45, 3], [50, 2], [55, 1]];
     var tickets = calls.map(function (c, i) {
       var ticket = action("ticket", [label("$" + c[0] + " call"), el("span", {}, "$" + c[1] + " premium"), el("em")], function () {
-        if (legs.includes(i)) legs.splice(legs.indexOf(i), 1);
+        if (legs[0] === i) legs = [];
+        else if (legs[1] === i) legs.pop();
         else if (legs.length === 2) legs = [i];
         else legs.push(i);
         stamp();
@@ -121,7 +116,7 @@
       return ticket;
     });
     var cost = label(""), ceiling = label("");
-    var root = scene("spread", "Stamp a bull call spread", "Tap a call to buy, then a higher strike to sell. Spend exactly $3 per share. Same stock and expiration.", [
+    var root = scene("spread", "Build a bull call spread", "Buy a lower strike call and sell a higher strike call on the same stock with the same expiration. Pay one premium and collect the other. Aim for a net cost of $3 per share.", [
       box("tickets", tickets),
       box("receipt", [box("entry", ["Net premium", cost]), box("entry", ["Max gain per share", ceiling])]), note
     ]);
@@ -136,21 +131,20 @@
       var debit = b ? a[1] - b[1] : 0;
       cost.textContent = b ? dollars(Math.abs(debit)) + (debit < 0 ? " credit" : " debit") : a ? dollars(a[1]) + " paid" : "—";
       ceiling.textContent = b ? dollars(Math.max(0, b[0] - a[0]) - debit) : "—";
-      note.textContent = !a ? "Start with the call you want to own." : !b ? "You bought the $" + a[0] + " call. Sell another call to offset part of the cost." :
-        debit < 0 ? "That’s a bear spread. Tap a lower strike to start over." :
-        debit !== 3 ? "You paid $" + a[1] + " and collected $" + b[1] + ". Tap a stamped ticket to change the pair." :
-        "A $10 strike gap minus the $3 debit leaves $7 maximum gain. Tap a ticket to change the pair.";
-      if (debit === 3 && !solved) {
-        solved = true;
-        done("You bought the $40 call and sold the $50 call. Your $3 debit is also the most you can lose per share.");
-      }
+      note.textContent = !a ? "Tap the call to buy first. Its premium must be more than $3 because the sale will reduce your cost." :
+        !b && (a[0] === 55 || a[1] <= 3) ? "Paying $" + a[1] + " leaves no room to collect a premium and still spend $3. Tap BUY to clear it and choose a more expensive call." :
+        !b ? "You paid $" + a[1] + ". Tap a higher strike to sell. The premium you receive reduces your cost." :
+        debit < 0 ? "You sold the lower strike. That creates a bear spread. Tap the buy ticket to clear both." :
+        debit !== 3 ? "You paid $" + a[1] + " and collected $" + b[1] + ". Tap SELL to undo the sale or BUY to clear both." :
+        "$5 paid − $2 received = $3 net cost. The $10 gap between strikes limits the spread’s value.";
+      done(debit === 3 ? "At $50 or above, the spread is worth $10. Subtract $3 for a $7 maximum gain. Between the strikes only the $40 call has value, so deduct the same $3 from its value." : null);
     }
     stamp();
     return root;
   });
 
   window.lessonExample.registerScene("long-and-short", function (done) {
-    var ex = this, stage = 0, price = 0, solved = false;
+    var ex = this, stage = 0, price = 0;
     var note = message(), cash = label(""), owed = label("");
     var cert = box("cert", [label("100"), "shares"]);
     var route = box("road", [
@@ -163,7 +157,7 @@
       return action("quote", "$" + p, function () { price = p; stage = 3; update(); });
     }));
     var step = action("send", "", function () { stage = (stage + 1) % 5; update(); });
-    var desk = scene("delivery", "Bring the shares back", "Earn at least $500 on a short sale. Borrow 100 shares, sell at $40, then buy them back and return them. Ignore fees.", [
+    var desk = scene("delivery", "Close Jax’s short sale", "Jax sells borrowed shares first and buys them back later. Help him make at least $500 on 100 shares sold at $40. Ignore fees, interest and dividends.", [
       route, box("ledger", [box("due", ["Shares owed", owed]), box("due", ["Net cash flow", cash])]), note, quotes, step
     ]);
     function update() {
@@ -174,7 +168,7 @@
       var messages = [
         "Jax needs the broker’s shares before he can sell them.",
         "Jax has the shares and owes 100 back to the broker.",
-        "You sold for $4,000. Choose a price to buy back all 100 shares.",
+        "To keep $500 of the $4,000, Jax needs to save at least $5 per share. Pick a buyback price.",
         "You spent " + dollars(price * 100) + " on the shares. Return them to close the loan.",
         "Net result " + dollars(net) + ". " + (net < 0 ? "Buying back higher cost you money. A short sale can lose without limit." :
           net < 500 ? "Try a buyback price at least $5 below $40." : "You sold high and bought back lower.")
@@ -185,10 +179,7 @@
       step.textContent = ["Borrow 100 shares", "Sell at $40 a share", "", "Return the shares", "Trade again"][stage];
       if (stage === 2) quotes.firstChild.focus({ preventScroll: true });
       if (stage === 3) step.focus({ preventScroll: true });
-      if (stage === 4 && net >= 500 && !solved) {
-        solved = true;
-        done("Selling for $4,000 and buying back for " + dollars(price * 100) + " gives Jax a " + dollars(net) + " profit before costs.");
-      }
+      done(stage === 4 && net >= 500 ? "Selling at $40 and buying back at " + dollars(price) + " earns " + dollars(40 - price) + " per share, or " + dollars(net) + " on 100 shares. A rising price would hurt the short seller." : null);
     }
     update();
     return desk;

@@ -9,7 +9,7 @@ The practice questions are original, not real exam questions. Rules change, so c
 
 ## Interactive examples
 
-In 24 lessons, choose **Read → Try it** to practice a concept. You can split a pizza to model a stock split, run the counter at Stock Burger or balance a put seller’s books. **Check** asks you to apply the same rule to a new situation. **Explore** lets you change the numbers or timing.
+In 24 lessons, choose **Read → Try it** to practice a concept. You can split a pizza to model a stock split, run the counter at Stock Burger or balance a put seller’s books. **Check** asks you to apply the same rule to a new situation. Choose **Get a hint** to see the approach while keeping the question open or **Show answer** for the worked solution. **Explore** lets you change the numbers or timing.
 
 Switch between the three steps in any order. Your work stays on the page until you restart the activity or leave. **Quick reference** opens the original worked example. Practice is optional and does not affect scores.
 

@@ -4,7 +4,7 @@
   color: var(--bond-ink); padding: 1rem clamp(.8rem, 5cqi, 1.5rem);
   font: 500 .96rem/1.38 system-ui, sans-serif; font-variant-numeric: tabular-nums;
 }
-.bond-scene h4 { margin: 0; color: inherit; font: 610 1.48rem/1.1 var(--bond-display); }
+.example .bond-scene h3 { margin: 0; color: inherit; font: 610 1.48rem/1.1 var(--bond-display); }
 .bond-prompt { margin-top: .4rem; max-width: 48ch; }
 .bond-tray { margin: .9rem auto; max-width: 25rem; text-align: center; }
 .bond-actions, .bond-slider, .bond-pizzeria, .bond-equation, .bond-exchange, .bond-accounts {
@@ -122,7 +122,7 @@
 .bond-tax-rate { font: 560 1.1rem var(--bond-display); margin: .4rem 0 .75rem; }
 @container (max-width: 18rem) {
   .bond-scene { font-size: .92rem; }
-  .bond-scene h4 { font-size: 1.35rem; }
+  .example .bond-scene h3 { font-size: 1.35rem; }
   .bond-btn,.bond-lot { font-size: .95rem; }
   .bond-counter .bond-key { padding-inline: .15rem; }
 }
@@ -132,3 +132,7 @@
   .bond-plate svg,.bond-mine,.bond-bundle { animation: bond-pop .2s ease both; }
   @keyframes bond-pop { from { transform: translateY(-3px); opacity: .7; } }
 }
+
+.bond-match { margin-top: .8rem; font-weight: 600; }
+.bond-match .bond-actions { margin-top: .7rem; }
+.bond-book .bond-head { font-size: .83rem; color: #b4d8ef; padding-top: .25rem; }
