@@ -70,6 +70,7 @@
   }
   // Keep each activity in the exact position of its worked example. A missing
   // script or renamed heading leaves the complete original reading in place.
+  var reading = window.lessonReading && (window.READINGS || {})[id];
   var example = (window.EXAMPLES || {})[id];
   var original = example && more.points.find(function (p) { return p[0] === example.point; });
   var hasExample = !!(window.lessonExample && original && example.sceneView && example.bridge && example.topic && Array.isArray(example.review));
@@ -107,15 +108,15 @@
     card.append(resume);
     return card;
   }
-  function deeper() {
+  function deeper(later) {
     if (!more.points.length) return null;
-    var blocks = [el("h2", {}, "Go deeper")];
-    if (!hasExample) blocks.push(el("p", { class: "muted" }, "Details and examples. The exam asks about this too."));
+    var blocks = hasExample && more.points[0] === original ? [] : [el("h2", {}, "Go deeper")];
+    if (!reading && !hasExample) blocks.push(el("p", { class: "muted" }, "Details and examples. The exam asks about this too."));
     more.points.forEach(function (p) {
       var block = point(p);
       if (hasExample && p === original) {
         practice = activity(block);
-        blocks.push(practice);
+        blocks.push(practice, ...later);
       } else blocks.push(block);
     });
     return el("div", { class: "deeper" }, blocks);
@@ -148,11 +149,22 @@
       }))
     ]);
   }
-  var shortTitle = el("h2", { id: "short", tabindex: "-1" }, "The short version");
-  var notes = el("section", { class: "card short", "aria-labelledby": "short" }, [
-    shortTitle, el("p", { class: "idea" }, L.idea), hasExample ? jumpToPractice() : null
-  ].concat(L.summary.map(function (p) { return el("p", {}, rich(p)); }), [
-    hook(), deeper(), yourTurn(), back,
+  function readingBlocks() {
+    if (!reading) {
+      return [el("h2", { id: "short", tabindex: "-1" }, "The short version"),
+        el("p", { class: "idea" }, L.idea), hasExample ? jumpToPractice() : null
+      ].concat(L.summary.map(function (p) { return el("p", {}, rich(p)); }), [hook(), deeper([])]);
+    }
+    var view = window.lessonReading;
+    var sections = reading.sections.map(function (parts) { return view.section(parts, L.summary, rich); });
+    // Optional side topics can follow practice. Keep all notes if practice is unavailable.
+    var later = hasExample && reading.beforePractice != null ? sections.splice(reading.beforePractice) : [];
+    var blocks = [view.opening(reading)];
+    if (hasExample && (sections.length || more.points[0] !== original)) blocks.push(jumpToPractice());
+    return blocks.concat(sections, [deeper(later), hook(), view.recap(L)]);
+  }
+  var notes = el("section", { class: "card short", "aria-labelledby": "short" }, readingBlocks().concat([
+    yourTurn(), back,
     el("details", {}, [el("summary", {}, "Read the transcript"), el("p", {}, L.transcript)]),
     el("div", { class: "row" }, [button(onward, game ? play : questions), game ? button("Skip to the questions", questions, "quiet") : null])
   ]));
@@ -297,11 +309,11 @@
     el("nav", { class: "wrap ends", "aria-label": "Lessons" }, [prev ? el("a", { href: SIE.link(prev) }, [el("small", {}, "Previous stop"), LESSONS[prev].title]) : el("span"),
       next ? el("a", { href: SIE.link(next) }, [el("small", {}, "Next stop"), LESSONS[next].title]) : el("a", { href: "exam.html" }, [el("small", {}, "You've reached the end"), "Take a practice exam"])]));
   if (SIE.bests()[id] >= SIE.PASS) allDone();
-  if (hasExample && location.hash === "#example") {
+  if (location.hash === "#read" || (hasExample && location.hash === "#example")) {
     step("read");
     mode("reading");
     lookBack();
-    visit(practice);
+    visit(location.hash === "#read" ? notes.querySelector("#short") : practice);
   } else if (typeof SIE.bests()[id] === "number" || L.quiz.some(function (_, i) { return SIE.state().a[id + ":" + i]; })) {      // been here before. A game question on the topic doesn't count
     ready();
     step(null);

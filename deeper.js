@@ -1863,8 +1863,8 @@ window.DEEPER = {
     }
    ],
    [
-    "Which order?",
-    "",
+    "Which yield comes first?",
+    "Follow the gain or loss at maturity. For the yield-to-call comparison, assume a single earlier call at par. An earlier call brings the gain on a discount bond or the loss on a premium bond forward.",
     {
      "head": [
       "Bond",
@@ -1888,8 +1888,12 @@ window.DEEPER = {
     }
    ],
    [
-    "Basis points",
-    "100 basis points = 1%. A yield that goes from 4.25% to 4.60% rose 35 basis points. A point is different: that's 1% of a bond's par, or $10."
+    "How do you read a price quote?",
+    "One bond point equals 1% of par, or $10 on a $1,000 bond. A price quote of 98 means 98% of par. On a $1,000 bond, that’s $980."
+   ],
+   [
+    "What do basis points measure?",
+    "100 basis points equal one percentage point. A yield that goes from 4.25% to 4.60% rose 35 basis points."
    ],
    [
     "Common trap",
@@ -1933,7 +1937,7 @@ window.DEEPER = {
     "",
     {
      "head": [
-      "6% bond, last paid January 1, settles March 11",
+      "6% corporate bond, $1,000 par, last paid January 1, settles March 11",
       "Count"
      ],
      "rows": [
@@ -1974,7 +1978,7 @@ window.DEEPER = {
     "Trading flat means without accrued interest. It isn't about the price staying the same."
    ]
   ],
-  "ask": "A 5% corporate bond last paid on March 1, and your trade settles on April 16",
+  "ask": "A 5% corporate bond with $1,000 par value last paid on March 1. Your trade settles on April 16",
   "tries": [
    [
     "Days in March",
@@ -2100,7 +2104,7 @@ window.DEEPER = {
    ],
    [
     "Conversion math",
-    "A bond convertible at $50 costs $1,100.",
+    "A bond with $1,000 par value trades at $1,100. Its conversion price is $50 per share.",
     {
      "head": [],
      "rows": [
@@ -2175,7 +2179,7 @@ window.DEEPER = {
   ]
  },
  "treasuries": {
-  "hook": "Bills under 1, notes up to 10, bonds 20 and up.",
+  "hook": "Bills last one year or less, notes two to ten years, and bonds twenty or thirty years.",
   "bold": [
    "sold at a discount and pay no coupon",
    "TIPS adjust their principal",
@@ -3810,12 +3814,16 @@ window.DEEPER = {
     }
    ],
    [
-    "What makes options cost more",
-    "The deeper in the money, the more intrinsic value. The rest of the premium is time value, measured in dollars. Implied volatility (IV) is the market's estimate of price swings, expressed as a percentage. All else equal, higher IV generally raises time value, and passing time generally lowers it. At expiration, time value is zero."
+    "When is an option in the money?",
+    "A call is in the money when the stock is above the strike. A put is in the money when the stock is below it. The deeper in the money, the more intrinsic value."
+   ],
+   [
+    "Is time value the same as IV?",
+    "Time value is the premium minus intrinsic value, measured in dollars. Implied volatility (IV) is the market's estimate of price swings, expressed as a percentage. All else equal, higher IV generally raises time value, and passing time generally lowers it. At expiration, time value is zero."
    ],
    [
     "Common trap",
-    "American and European styles have nothing to do with where you live. They're about when you can exercise. Most stock options are American, and most index options are European."
+    "The style tells you when you can exercise. American-style options allow exercise up to and including expiration. European-style options allow it only at expiration. Most stock options are American, and most index options are European."
    ]
   ],
   "ask": "The stock is $47, and a 45 call costs $5",
@@ -4685,7 +4693,7 @@ window.DEEPER = {
       ],
       [
        "\"Buy me some good bank stock\"",
-       "Yes. It needs written permission first"
+       "Yes. Choosing the security requires prior written authorization and firm approval"
       ]
      ],
      "note": ""

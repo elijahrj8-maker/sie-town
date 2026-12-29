@@ -106,7 +106,7 @@
     },
     "options-basics": {
       topic: "Option premiums", review: [2, 3],
-      bridge: "Jax pays for the right to buy at a fixed price. If the stock stays put, which part of the premium disappears at expiration?",
+      bridge: "Now use Jax’s $50 call. If the stock stays at $54, which part of his premium disappears at expiration?",
       point: "Split the premium", title: "Split the call premium", badge: "Split the premium",
       scene: "Jax pays $6 for a $50 call when the stock is at $54. Compare the premium at purchase with a later $8 quote. All figures are per share.",
       hint: "A call lets its owner buy at the strike. Find what exercising would save at today’s stock price, then subtract that saving from today’s premium.",
@@ -199,7 +199,7 @@
     },
     "order-instructions": {
       topic: "Order instructions", review: [0, 1],
-      bridge: "Take the counter at Stock Burger. Every order starts with the same supply. Only the instructions change.",
+      bridge: "Now each Stock Burger customer wants 1,000 shares. Apply a different instruction to the same supply each time.",
       point: "Same order, three endings", title: "Same order, three endings", badge: "Stock Burger", theme: "ex-burger", icon: "clock",
       scene: "Jax places an order to buy 1,000 shares with a $20 limit.",
       hint: "Two instructions require all 1,000 shares together. Look for the one that permits a partial purchase and ends immediately.",

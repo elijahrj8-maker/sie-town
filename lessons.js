@@ -4250,7 +4250,7 @@ window.LESSONS = {
    "One contract usually covers 100 shares, so a premium of $3 costs $300.",
    "Buyers of calls and sellers of puts are bullish. Buyers of puts and sellers of calls are bearish.",
    "A call is in the money when the stock is above the strike. A put is in the money when the stock is below the strike. That amount is intrinsic value.",
-   "Premium = intrinsic value + time value. American-style options can be exercised any time before expiration. European-style only at expiration."
+   "Premium = intrinsic value + time value. American-style options can be exercised up to and including expiration. European-style only at expiration."
   ],
   "terms": [
    [
@@ -4616,7 +4616,7 @@ window.LESSONS = {
   "idea": "You can sell an option, exercise it or let it expire. To close a trade, do the opposite of what opened it.",
   "summary": [
    "Buyers open with an opening purchase and close with a closing sale. Writers open with an opening sale and close with a closing purchase, which ends the obligation.",
-   "American-style options can be exercised any business day before they expire. European-style options can be exercised only at expiration.",
+   "American-style options can be exercised on business days up to and including expiration. European-style options can be exercised only at expiration.",
    "Exercising a stock option moves shares, and that trade settles the next business day (T+1). Index options settle in cash for the amount they're in the money.",
    "Customers get the options disclosure document (ODD) at or before approval. A principal approves the account, and the customer returns a signed options agreement within 15 days. Until then, no new positions after the deadline, only closing trades."
   ],
@@ -5075,7 +5075,7 @@ window.LESSONS = {
   "title": "Four orders, one stock",
   "video": "media/order-types.mp4",
   "poster": "media/order-types.jpg",
-  "idea": "Market orders guarantee a trade, limit orders guarantee a price, and stop orders turn into market orders once a trigger price is hit.",
+  "idea": "Market orders prioritize execution. Limit orders set a price boundary. A stop order becomes a market order once its trigger price is hit.",
   "summary": [
    "Below the current price: buy limits and sell stops. Above the current price: sell limits and buy stops.",
    "A stop order becomes a market order once the trigger is reached, so the fill can be worse than the stop price.",
@@ -5447,7 +5447,7 @@ window.LESSONS = {
   "idea": "Most trades settle one business day after the trade date (T+1). That's when the buyer officially pays and becomes the owner.",
   "summary": [
    "Regular-way settlement for stocks, corporate bonds, municipal bonds, U.S. government securities and options is T+1. Cash settlement is the same day.",
-   "Rule change to know: stocks, corporate bonds and municipal bonds moved from T+2 to T+1 on May 28, 2024. Your book still says T+2.",
+   "Rule change to know: stocks, corporate bonds and municipal bonds moved from T+2 to T+1 on May 28, 2024. Older materials may still say T+2.",
    "Under Regulation T, a customer must pay within two business days after the regular settlement date. If not, the firm can ask for an extension or sell the position.",
    "Freeriding is paying for a purchase with the money from selling the same security. The account is frozen for 90 days: trades need cash up front.",
    "The firm must send a trade confirmation at or before settlement."
@@ -5629,7 +5629,7 @@ window.LESSONS = {
   "title": "Buying stock with borrowed money",
   "video": "media/margin.mp4",
   "poster": "media/margin.jpg",
-  "idea": "Margin lets you borrow up to half the cost of a stock. It doubles your gains and your losses, and the broker can sell you out.",
+  "idea": "You can generally borrow up to half the cost of a marginable stock. Borrowing half doubles percentage gains and losses before financing costs. The broker can sell securities to cover a shortfall.",
   "summary": [
    "Regulation T sets the initial deposit at 50% for most stocks. FINRA's minimum to open a margin position is $2,000 (or the full price if that's less).",
    "FINRA's minimum maintenance is 25% for long positions and 30% for short stock. Many firms set it higher. Below the minimum, the customer gets a margin call.",
@@ -6279,7 +6279,7 @@ window.LESSONS = {
   "summary": [
    "You need earned income to contribute to an IRA. Yearly limits change, so check the current numbers with the IRS.",
    "Traditional withdrawals are taxed as ordinary income, usually with a 10% penalty before age 59½. Qualified Roth withdrawals (after 59½ and at least 5 years) are tax free.",
-   "Required minimum distributions (RMDs) start at age 73 for traditional IRAs and most employer plans. Roth IRA owners don't have RMDs.",
+   "Required minimum distributions (RMDs) generally start at age 73 for people born in 1951 through 1959, and at 75 for those born in 1960 or later. These rules apply to traditional IRAs and most employer plans. Roth IRA owners don't have RMDs.",
    "Employer plans include 401(k)s (companies), 403(b)s (schools and nonprofits) and 457s (state and local governments). ERISA sets standards for private-sector plans."
   ],
   "terms": [
@@ -6556,7 +6556,7 @@ window.LESSONS = {
   "summary": [
    "The customer identification program (CIP) requires name, date of birth, address and an ID number before the account is opened, and the firm has to verify them.",
    "The investment profile covers age, finances, tax status, goals, experience, time horizon, liquidity needs and risk tolerance.",
-   "Regulation Best Interest (Reg BI) has four obligations: disclosure, care, conflict of interest and compliance. Form CRS is the short relationship summary given to retail customers.",
+   "Regulation Best Interest (Reg BI) has four obligations: disclosure, care, conflict of interest and compliance. Form CRS is the short relationship summary for retail customers. A broker-dealer must deliver it at or before the first recommendation, order placement or account opening, whichever comes first.",
    "Firms ask for a trusted contact person: someone the firm can talk to if it suspects exploitation or can't reach the customer. The contact can't trade in the account."
   ],
   "terms": [
@@ -7111,7 +7111,7 @@ window.LESSONS = {
    "Pump and dump: buy cheap, hype the stock with false or misleading claims, then sell to the people who believed it.",
    "Wash trades and matched orders fake activity. Marking the close pushes the final price. Spoofing shows orders the trader never means to fill.",
    "Front running is trading ahead of a customer's large order. Backing away is a market maker refusing to honor its quote.",
-   "The Securities Exchange Act of 1934 bans manipulative and deceptive practices. SEC Rule 10b-5 covers fraud in buying or selling any security."
+   "The Securities Exchange Act of 1934 created the SEC and bans manipulative and deceptive practices. SEC Rule 10b-5 covers fraud in buying or selling any security."
   ],
   "terms": [
    [
@@ -8310,7 +8310,7 @@ window.LESSONS = {
    "FINRA's Code of Procedure covers discipline. The Enforcement Department files a complaint, the person charged has 25 days to answer, and a hearing panel decides.",
    "A decision can be appealed within 25 days to the National Adjudicatory Council (NAC), then to the SEC, then to a federal appeals court.",
    "Many cases settle through an acceptance, waiver and consent (AWC). The person neither admits nor denies the findings, accepts the penalty and gives up the right to appeal.",
-   "Form U4 must disclose customer complaints, criminal charges, regulatory actions, bankruptcies and unpaid judgments or liens. Updates are generally due within 30 days. Money disputes don't go here. They go to arbitration."
+   "Form U4 must disclose customer complaints, criminal charges, regulatory actions, bankruptcies and unpaid judgments or liens. Updates are generally due within 30 days. FINRA's Code of Arbitration Procedure covers customer claims for compensation."
   ],
   "terms": [
    [

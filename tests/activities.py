@@ -49,6 +49,29 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def reading(page):
+    """Verify the Read step from its public link, including the original notes."""
+    assert page.locator(".short").evaluate("""notes => {
+        const id = SIE.param("id"), lesson = LESSONS[id], reading = READINGS[id];
+        const prompt = notes.querySelector(".think"), recap = notes.querySelector(".read-recap");
+        const progress = () => JSON.stringify([SIE.bests(), LEARN.load().a]);
+        const before = progress();
+        if (prompt.open || recap.open) return false;
+        prompt.querySelector("summary").click();
+        recap.querySelector("summary").click();
+        const summary = [...recap.querySelectorAll("li")].map(item => item.textContent);
+        return notes.querySelector("#short").textContent === reading.title
+            && prompt.open && prompt.querySelector("p").innerText === reading.answer.replaceAll("**", "")
+            && recap.open && JSON.stringify(summary) === JSON.stringify(lesson.summary)
+            && notes.textContent.includes(lesson.transcript)
+            && notes.querySelectorAll(".tries .tap-check").length === DEEPER[id].tries.length
+            && notes.querySelectorAll(".fact-table").length === DEEPER[id].points.filter(p => p[2]).length
+            && !!notes.querySelector("#example") === !!EXAMPLES[id]
+            && notes.scrollWidth <= notes.clientWidth && document.body.scrollWidth <= innerWidth
+            && before === progress();
+    }""")
+
+
 def exercise(page, lesson, taps, answer):
     activity = page.locator("#example-0")
     activity.wait_for()
@@ -114,10 +137,15 @@ def exercise(page, lesson, taps, answer):
         const next = card.nextElementSibling || card.parentElement.nextElementSibling;
         return next.contains(document.activeElement);
     }""")
-    page.locator(".ex-intro a").tap()
-    assert page.locator("#example:focus").count() and page.locator("#example-2").is_visible()
-    page.locator(".ex-read-on").tap()
-    assert page.locator(".ex-intro + :focus").count()
+    shortcut = page.locator(".ex-intro a")
+    if shortcut.count():
+        shortcut.tap()
+        assert page.locator("#example:focus").count() and page.locator("#example-2").is_visible()
+        page.locator(".ex-read-on").tap()
+        assert page.locator(".ex-intro + :focus").count()
+    else:
+        # The activity is already next, so a shortcut would skip nothing.
+        assert page.locator(".short > .rd:first-child + .deeper > #example:first-child").count()
     page.locator(".ex-restart").tap()
     assert activity.is_visible() and activity.inner_text() == initial
     assert page.locator(".ex-tab.ex-done").count() == 0
@@ -167,15 +195,24 @@ def main():
             page.set_default_timeout(5000)
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
+            base = f"http://127.0.0.1:{server.server_port}/lesson.html?id="
+            page.goto(base + "regulators#read", wait_until="domcontentloaded")
+            lessons = page.evaluate("LEARN.order()")
+            for lesson in lessons:
+                page.goto(base + lesson + "#read", wait_until="domcontentloaded")
+                page.evaluate("document.fonts.ready")
+                reading(page)
+                assert not errors, (lesson, errors)
+            print(f"Passed all {len(lessons)} readings.")
             for lesson, taps, answer in CASES:
                 print(f"Checking {lesson}", flush=True)
-                page.goto(f"http://127.0.0.1:{server.server_port}/lesson.html?id={lesson}#example",
+                page.goto(base + lesson + "#example",
                           wait_until="domcontentloaded")
                 exercise(page, lesson, taps, answer)
                 assert not errors, errors
             assert sorted(page.evaluate("Object.keys(EXAMPLES)")) == sorted(row[0] for row in CASES)
             for missed_index in (3, 1, None):
-                page.goto(f"http://127.0.0.1:{server.server_port}/lesson.html?id=options-basics#example",
+                page.goto(base + "options-basics#example",
                           wait_until="domcontentloaded")
                 quiz_review(page, missed_index)
                 assert not errors, errors
