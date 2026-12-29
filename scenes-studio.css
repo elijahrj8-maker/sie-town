@@ -1,0 +1,170 @@
+/* Price, portfolio and order activities */
+:is(.st-night,.st-ticker,.st-diner,.st-clerk,.st-district,.st-margin) {
+  padding: clamp(14px, 5cqi, 25px); display: grid; gap: 14px; grid-template-columns: minmax(0,1fr);
+  color: #13324c; font: 1rem/1.4 system-ui,sans-serif; --title: 610 clamp(1.4rem, 7.1cqi, 1.8rem)/1.08 var(--ex-font);
+}
+.example :is(.st-night,.st-ticker,.st-diner,.st-clerk,.st-district,.st-margin) h3 { font: var(--title); margin: 0; }
+.st-message { font-size: .94rem; font-weight: 550; }
+.st-message:empty,.st-serve:empty { display: none; }
+.st-action,.st-bill,.st-serve button,.st-stamps button,.st-transfers button,.st-clear {
+  cursor: pointer; border: 0; min-height: 46px; padding: .55rem .7rem; display: flex; align-items: center; justify-content: center;
+  border-radius: 13px; gap: 7px; font: 590 1.07rem/1.13 var(--ex-font); color: #132a47;
+  background: #ffd34e; box-shadow: 0 4px #cc8d10;
+}
+.st-action:disabled,.st-bill:disabled,.st-transfers button:disabled,.st-clear:disabled { cursor: default; opacity: .62; }
+:is(.st-action,.st-serve button,.st-stamps button,.st-transfers button,.st-bill):enabled:active { box-shadow: none; transform: translateY(3px); }
+.st-message,.st-prompt { text-wrap: pretty; }
+.st-booktop,.st-admit,.st-sum,.st-readout,.st-entry,.st-deposit { display: flex; align-items: center; justify-content: space-between; gap: .4rem; }
+.st-quote,.st-pair { display: grid; gap: 2px; }
+.st-quote b,.st-pair b,.st-readout>b,.st-deposit b { font: 600 1.5rem/1 var(--ex-font); }
+
+/* Perforated concert pass and six selectable dollars */
+.st-night {
+  background: radial-gradient(ellipse at 82% 0%,#7648b2 0,transparent 55%), linear-gradient(155deg,#353174,#22194c 70%);
+  color: white; padding-block: 22px 24px;
+}
+.st-ticket {
+  border-radius: 15px; color: #271939; position: relative; isolation: isolate; overflow: hidden;
+  background: linear-gradient(110deg,#fff3d1 8%,#ffc67f 70%,#ff9d92); box-shadow: 0 5px 0 #14143544; transform: rotate(-1.3deg);
+}
+.st-ticket::before {
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  background: repeating-conic-gradient(from -26deg at 82% 38%, #fff6bb5c 0 10deg, transparent 10deg 20deg);
+  mask-image: linear-gradient(90deg,transparent 20%,black 80%);
+}
+.st-admit { font: 650 .73rem/1.2 var(--ex-font); letter-spacing: .08em; padding: 12px 15px 0; }
+.st-ticket-face { display: flex; align-items: center; padding: 13px 15px 16px; }
+.st-pass span { font-size: .9rem; }
+.st-jax { position: absolute; width: 144px; height: 180px; background: url(art/jax-talk.webp) 0 50% / 600% 500%; right: -12px; top: -12px; z-index: -1; }
+.st-stub { position: relative; background: #ffefc7; display: grid; grid-template-columns: 1fr 1fr 20%; align-items: center; gap: 4px; padding: 10px 15px; border-top: 2px dashed #ac7764; }
+.st-stub::before,.st-stub::after { position: absolute; content: ""; left:-9px; top:-10px; width:18px; height:18px; border-radius:50%; background:#322961; }
+.st-stub::after { left:auto; right:-9px; background:#51347c; }
+.st-pair span { font-size: .78rem; font-weight: 630; }
+.st-barcode { height: 36px; background: repeating-linear-gradient(90deg,#302844 0 2px,transparent 2px 5px,#302844 5px 6px,transparent 6px 8px,#302844 8px 12px,transparent 12px 15px); }
+.st-coins { display: flex; justify-content: space-between; gap: 3px; }
+.st-coin {
+  position: relative; cursor: pointer; width: min(15.7%,54px); aspect-ratio: 1; min-height: 44px; margin-block: 3px; padding: 0;
+  border: 3px solid #ffe487; border-radius: 50%; font: 640 1.2rem/1 var(--ex-font); color: #75410e; background: linear-gradient(140deg,#ffdf69 37%,#ffec9d 38% 48%,#ffc43d 49%);
+  box-shadow: 0 4px 0 #cc8509,inset 0 0 0 2px #eaab2d,0 7px 12px #08082f50;
+}
+.st-coin[aria-pressed=true] { background: linear-gradient(135deg,#93ffeb,#5ce1d8); box-shadow: 0 4px #21968e,inset 0 0 0 2px #34c4b8; border-color:#a9fff0; color:#103e53; transform:translateY(-4px); }
+.st-coin[aria-pressed=true]::after { content: "✓"; position: absolute; top:-6px; right:-3px; font: 800 11px/16px system-ui; color:white; background:#00755e; width:16px; border-radius: 50%; }
+.st-coin:disabled { cursor:default; }
+.st-expired .st-coin[aria-pressed=false] { opacity: .25; filter: grayscale(1); transform: scale(.75); text-decoration: line-through; }
+.st-tally { display:grid; grid-template-columns:1fr 1fr; gap: 7px; }
+.st-tally > div { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.25rem; font: 540 .98rem var(--ex-font); color:#82f5e6; border-bottom:2px solid currentColor; padding-bottom:5px; }
+.st-tally b { font-size:1.38rem; font-weight:600; }
+.st-tally .st-tv { color:#ffe285; }
+.st-night .st-message,.st-ticker .st-message {color:#ffe6a5}
+.st-night .st-action { background:#f8f3ff; box-shadow:0 4px #a090ce; color:#37275e; }
+
+/* Closing price and trade ledger */
+.st-ticker { background: linear-gradient(160deg,#14294b,#0c1e34); color:white; gap: 10px; padding-bottom: 23px; }
+.st-ticker .st-prompt {color:#d6e5f4}
+.st-ticker>.st-readout { border-block:1px solid #405679; padding:10px 0; }
+.st-quote span { font-weight: 530; font-size:.83rem; color:#c1d8ef; }
+.st-quote:last-child { text-align:right; }
+.st-loss { color:#ff9d88; }.st-positive { color:#68edc5; }
+.st-ticker>svg {
+  width:100%; max-width: 400px; margin:auto; cursor:crosshair; border-radius:9px;
+  background-image:linear-gradient(#a7cce61a 1px,transparent 1px),linear-gradient(90deg,#a7cce61a 1px,transparent 1px);
+  background-size: 10% 20%; background-color:#152d4b;
+}
+.st-ticker svg text {fill:#d4e1ef; font:500 14px var(--ex-font)}
+.st-ticker input { width:100%; height:44px; margin:-6px 0; cursor:pointer; touch-action: pan-y; accent-color:#ffd34e; }
+.st-clerk {background:repeating-linear-gradient(120deg,#e8f1f4 0 23px,#e4edf0 23px 25px);padding-bottom:22px}
+.st-book { position:relative; background:#fffdf3; box-shadow:0 3px 0 #b7c9cf; border-radius: 10px; padding:16px; border-top:6px solid #296181; }
+.st-booktop {color:#355e78;font:550 .82rem var(--ex-font);letter-spacing:.03em}
+.st-ledger { margin:12px 0;min-height:105px;background:repeating-linear-gradient(transparent 0 34px,#bbd5dd 34px 35px); }
+.st-entry { min-height:35px;font-size:.91rem;font-weight:550; }
+.st-entry b { color:#0c765e; }.st-entry:nth-child(2) b {color:#b23823}
+.st-sum {font:560 1.15rem var(--ex-font)}
+.st-stamps,.st-transfers,.st-bills,.st-serve {display:flex; gap:10px}
+:is(.st-stamps,.st-transfers,.st-bills,.st-serve)>* {flex:1}
+.st-stamps .st-incoming,.st-transfers .st-bond-buy,.st-serve .st-buy {background:#09785f;color:#fff;box-shadow:0 4px #075442}
+.st-stamps .st-outgoing,.st-serve .st-cancel {background:#fff0e8; color:#a13523; box-shadow:0 3px #e69978; border:2px solid #edb8a8;}
+.st-closed { color:#007859; justify-self:center; text-align:center; border:3px double #0c8663; padding:7px; font:620 1.15rem var(--ex-font); letter-spacing:.1em; transform:rotate(-2deg); }
+
+/* Two towers, one fixed portfolio. Each storey moves $500. */
+.st-district { background:linear-gradient(#caedff,#edfaff 64%,#fff); text-align:center; gap:10px; padding-bottom:24px; }
+.st-target { font:540 1rem var(--ex-font); background:#ffffffbc; border-radius:10px; padding:8px; }
+.st-on-target { background:#0b7254;color:white; }
+.st-towers {
+  display:flex; gap:12%; align-items:flex-end; justify-content:center; min-height:222px;
+  background: url(art/cloud1.webp) 75% 12% / 22% auto no-repeat, url(art/cloud2.webp) 8% 27% / 18% auto no-repeat,
+  linear-gradient(transparent 0 73%,#98de9f 73% 78%,#497682 78% 81%,#355261 81% 100%);
+  border-radius:12px;padding:5px 0 0;
+}
+.st-tower {width:32%; display:flex;align-items:center;flex-direction:column;color:#14487a;--glass:#3284da;--edge:#215891;--roof:#d5eaff}
+.st-tower+.st-tower {color:#046354;--glass:#13ae88;--edge:#046553;--roof:#b4f5df}
+.st-tower b {font:620 1.4rem var(--ex-font);margin-bottom:12px}
+.st-tower span {color:white;font:560 1.02rem var(--ex-font);line-height:40px}
+.st-units {
+  position:relative; width:90%; height:calc(var(--count) * 7px); background-color:var(--glass);
+  background-image: linear-gradient(var(--glass) 0 2px, transparent 2px 6px,var(--glass) 6px 7px), repeating-linear-gradient(90deg, var(--edge) 0 3px, #f8fffc 3px 8px,var(--edge) 8px 10px);
+  background-size:100% 7px,100% 7px; box-shadow: 8px 0 var(--edge);
+}
+.st-units::before { content:"";position:absolute;left:4px;right:-4px;top:-8px;height:8px;background:var(--roof);transform:skewX(-45deg) }
+.st-transfers .st-stock-buy,.st-serve .st-wait {color:white;background:#1769b0;box-shadow:0 4px #12528b;}
+.st-district .st-message {font-weight:650;font-size:.92rem}
+.st-district .st-prompt {font-size:.95rem}
+
+/* Equity gauge and deposit slips */
+.st-margin { background:linear-gradient(#feede5,#fff8ea); padding-bottom:22px; }
+.st-gauge {background:#192f47; color:#fff; padding:14px 16px; border-radius:15px; box-shadow:0 4px #c7bfb3}
+.st-meter { position:relative; margin-top:18px; height:17px; background:linear-gradient(to right,#ff9579 62.5%,#68e8c1 62.5%);border-radius:8px; }
+.st-limit {position:absolute;left:62.5%;border-left:2px dashed white;inset-block:-6px}
+.st-needle {position:absolute;top:50%;transform:translate(-50%,-50%);width:14px;height:28px;background:white;border:3px solid #183047; border-radius:5px;box-shadow:0 0 0 1.5px #fff}
+.st-scale {position:relative;display:flex;justify-content:space-between;margin-top:10px;font:500 .87rem var(--ex-font)}
+.st-scale span:nth-child(2) {position:absolute;left:62.5%;transform:translateX(-50%);white-space:nowrap;color:#92ffcd}
+.st-deposit {font-weight:600;gap:10px}
+.st-deposit b { margin-left:auto; }
+.st-clear {background:transparent;box-shadow:none;color:#186599;padding:0 .12rem;text-decoration:underline;font-size:.98rem;}
+.st-bill {
+  position:relative; font:600 1.1rem var(--ex-font); color:#095139; background:radial-gradient(ellipse at center,#e0f2d3 45%,transparent 47%),repeating-linear-gradient(45deg,#aed9b2 0 3px,#bce5be 3px 5px);
+  border:3px solid #3d8b6c; border-radius:5px; outline:1px solid #62a587;outline-offset:-6px; min-height:55px; box-shadow:0 3px #40856b; padding:4px;
+}
+.st-margin .st-action { margin-top:4px; }
+.st-margin .st-message,.st-clerk .st-message { color:#993c27; }
+
+/* Stock Burger counter */
+.st-diner {background:linear-gradient(#a6e8d9,#e4f7ef 62%,#ffefce 62%);text-align:center;gap:11px;padding-top:0;padding-bottom:22px;}
+.st-awning {display:flex;margin-inline:clamp(-25px,-5cqi,-14px);filter:drop-shadow(0 3px #50302b22)}
+.st-awning i {height:23px;flex:1;background:#f55c45;border-radius:0 0 11px 11px;box-shadow:inset 0 -5px #c83c29}
+.st-awning i:nth-child(even) {background:#fffbdf;box-shadow:inset 0 -5px #ffe9b0}
+.st-shop {display:flex;justify-content:center;gap:10px;align-items:center}
+.st-shop svg {width:41px}.example .st-shop h3 {font-size:1.75rem}
+.st-receipt {
+  position:relative; display:grid; gap:6px; padding:13px 16px 17px; border-radius:7px 7px 0 0; background:#fffdfa;
+  box-shadow:0 4px #46697720; transform:rotate(-1deg);
+}
+.st-receipt::after {content:"";position:absolute;top:100%;inset-inline:0;height:7px;background:linear-gradient(135deg,#fffdfa 50%,transparent 50%) 0 0/14px 100%,linear-gradient(225deg,#fffdfa 50%,transparent 50%) 0 0/14px 100%}
+.st-receipt .st-booktop {border-bottom:1px dashed #93a7b3;padding-bottom:5px;letter-spacing:.09em;font-size:.76rem}
+.st-receipt>b {font:620 1.35rem var(--ex-font)}
+.st-counter {margin:5px 0 6px}
+.st-counter>b {display:block;font:550 1.05rem var(--ex-font);margin-bottom:6px}
+.st-tray {display:flex;gap:5px;align-items:center;justify-content:center;background:#a14635;box-shadow:0 4px #763427,inset 0 2px #ff9e81;border-radius:15px;padding:7px}
+.st-tray>div {flex:1;display:grid;place-items:center;background:#fff0db;border-radius:10px;aspect-ratio:1;max-width:63px}
+.st-tray svg {width:90%}
+.st-tray .st-bought {background:#76f0bd;position:relative}
+.st-bought::after {content:"✓";position:absolute;right:-2px;top:-3px;background:#045e47;color:white;font:bold .85rem/19px system-ui;width:19px;border-radius:50%}
+.st-tray .st-empty {color:#ffceae;background:#803724;font-weight:700}
+.st-serve {gap:6px}.st-serve button {padding-inline:4px; font-size:1rem; min-height:50px;}
+@container (max-width: 19.5rem) {
+  .st-coins { display: grid; grid-template-columns: repeat(3,1fr); justify-items: center; padding-inline: 7%; gap: 6px; }
+  .st-coin { width: 47px; }
+}
+@container (max-width: 19rem) {
+  .st-jax {right:-26px;top:-8px;width:127px;height:159px}
+  .st-admit {font-size:.65rem}.st-stub{grid-template-columns:1fr 1fr 16%}
+  .st-stub,.st-admit,.st-ticket-face {padding-inline:10px}
+  .st-tally>div {display:grid;justify-items:center}
+  .st-serve button{font-size:.93rem}
+  .st-bill {font-size:1rem}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .st-units {transition:height .35s cubic-bezier(.24,.8,.4,1)}
+  .st-coin {transition:transform .2s,opacity .3s}
+  .st-needle {transition:left .22s}
+  .st-bought,.st-entry,.st-closed {animation:peek .22s ease-out}
+}

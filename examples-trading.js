@@ -97,13 +97,13 @@
     "options-basics": {
       point: "Split the premium", title: "What did Jax pay for?", badge: "Split the premium",
       scene: "Jax buys a $50 call for $6 per share. The stock is at $54.",
-      question: "How much intrinsic value does the call have per share?",
-      answers: ["$0", "$2", "$4", "$6"], correct: 2,
+      question: "Before expiration, the stock rises to $55 and the call trades at $8. How much of the new premium is time value per share?",
+      answers: ["$0", "$2", "$3", "$5"], correct: 2,
       feedback: [
-        "The stock is above the strike. What would Jax save by exercising?",
-        "That’s the time value. Compare the stock price with the strike.",
-        "Jax can buy a $54 share for $50. The $4 he saves is intrinsic value.",
-        "That’s the whole premium. How far above the strike is the stock?"
+        "The option still trades for more than its exercise value.",
+        "That was the time value at purchase. Use the new stock price and premium.",
+        "The right to buy at $50 saves $5. Subtract that intrinsic value from the new $8 premium to get $3.",
+        "That’s the intrinsic value. Which part of the $8 premium is left over?"
       ],
       build: premium,
       follow: {
@@ -147,10 +147,10 @@
     "covered-calls-protective-puts": {
       point: "Covered call, worked", title: "What did you give up?",
       scene: "You buy 100 shares at $30 and sell a $35 call for $1 a share. Ignore fees and dividends.",
-      question: "The stock hits $50 at expiration. How much did you make in total?",
-      answers: ["$500", "$600", "$2,100"], correct: 1,
-      feedback: ["Include the premium you collected.", "You sell at $35, earning $5 a share plus the $1 premium.", "You agreed to sell at $35 if assigned, even if the market goes higher."],
-      control: "Stock at expiration", range: prices(18, 52), start: 50,
+      question: "If the stock closes at $33 at expiration, what is your total profit?",
+      answers: ["$300", "$400", "$600"], correct: 1,
+      feedback: ["Include the premium you collected.", "The call expires worthless. You keep the $100 premium and have a $300 gain on the stock.", "That’s the maximum profit. Did the stock reach the $35 strike?"],
+      control: "Stock at expiration", range: prices(18, 52), start: 33,
       profit: function (p) { return Math.min(p, 35) - 29; },
       show: function (p) {
         return { rows: [["Stock gain or loss", dollars((p - 30) * 100)], ["Short call payoff", dollars(-call(p, 35) * 100)], ["Premium received", "$100"], ["Covered call net", dollars((Math.min(p, 35) - 29) * 100)]],
@@ -160,10 +160,10 @@
     "straddles-and-spreads": {
       point: "Spread, worked", title: "Find the spread’s ceiling",
       scene: "Buy a $40 call for $5 and sell a $50 call for $2 on the same stock with the same expiration. Ignore fees.",
-      question: "The stock ends at $55. What’s your profit per share?",
-      answers: ["$7", "$10", "$12"], correct: 0,
-      feedback: ["The calls are worth $15 and $5. Subtract the $3 net cost from the $10 difference.", "That’s the spread’s value before subtracting your $3 net cost.", "The call you sold costs you $5 when the stock ends at $55."],
-      control: "Stock at expiration", range: prices(34, 60), start: 55,
+      question: "The stock closes at $47 at expiration. What’s your profit per share?",
+      answers: ["$4", "$7", "$10"], correct: 0,
+      feedback: ["The $40 call is worth $7 and the $50 call expires worthless. Subtract the $3 net cost to get $4.", "That’s the spread’s value before subtracting your $3 net cost.", "That’s the strike difference. The stock finished below the upper strike."],
+      control: "Stock at expiration", range: prices(34, 60), start: 47,
       profit: function (p) { return call(p, 40) - call(p, 50) - 3; },
       show: function (p) {
         var value = call(p, 40) - call(p, 50);
@@ -174,9 +174,9 @@
     "order-instructions": {
       point: "Same order, three endings", title: "Same order, three endings", badge: "Stock Burger", theme: "ex-burger", icon: "clock",
       scene: "Jax wants 1,000 shares at his $20 limit.",
-      question: "Only 600 are available now. Which order buys nothing and stays open for all 1,000?",
-      answers: ["Fill-or-kill (FOK)", "Immediate-or-cancel (IOC)", "All-or-none (AON)"], correct: 2,
-      feedback: ["FOK cancels the entire order if it can’t fill immediately.", "IOC takes 600 now and cancels the remaining 400.", "All-or-none can wait. Compare the three instructions for the same order."],
+      question: "He immediately buys 800 at $20. The remaining 200 are canceled. Which instruction did he use?",
+      answers: ["Fill-or-kill (FOK)", "Immediate-or-cancel (IOC)", "All-or-none (AON)"], correct: 1,
+      feedback: ["FOK would cancel all 1,000 if they could not fill immediately.", "IOC allows an immediate partial fill and cancels the unfilled balance.", "AON requires a complete fill. Could it buy only 800?"],
       build: orderDesk,
       follow: {
         label: "Try a new order", question: "All 300 shares are available immediately at Jax’s price. How many does a 300-share IOC order buy?",

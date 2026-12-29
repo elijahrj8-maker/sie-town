@@ -9,11 +9,13 @@ The practice questions are original, not real exam questions. Rules change, so c
 
 ## Interactive examples
 
-On 24 lessons, choose **Read → Try it**. Make a prediction or choose **Show me how**, then change the numbers or timing. **Quick reference** opens the original worked example. This practice is optional and does not affect scores.
+In 24 lessons, choose **Read → Try it** to practice a concept. You can split a pizza to model a stock split, run the counter at Stock Burger or balance a put seller’s books. **Check** asks you to apply the same rule to a new situation. **Explore** lets you change the numbers or timing.
 
-To test locally, run `python3 -m http.server 3000` from this folder and open `/lesson.html?id=options-basics#example` or `/lesson.html?id=order-instructions#example` on that server. Run `node --test tests/examples.test.js` to check the data and calculations.
+Switch between the three steps in any order. Your work stays on the page until you restart the activity or leave. **Quick reference** opens the original worked example. Practice is optional and does not affect scores.
 
-`examples.js` renders the controls. The three `examples-*.js` files associate a lesson ID with a heading in `deeper.js`. Removing an entry restores the original reading for that lesson. If you regenerate the site from the separate studio project, carry over the changes to the generated pages and reading content.
+To test locally, run `python3 -m http.server 3000` from this folder and open `/lesson.html?id=options-basics#example` or `/lesson.html?id=order-instructions#example` on that server. Run `node --test tests/examples.test.js` to check the data and calculations. With Python Playwright and Chromium installed, run `python3 tests/activities.py` to complete all 24 activities in a simulated phone browser.
+
+`examples.js` renders the controls. The three `examples-*.js` files associate a lesson ID with a heading in `deeper.js`. Each activity has a `sceneView` in its definition or a matching call to `registerScene` in `scenes-market.js` or `scenes-studio.js`. Removing an entry restores the original reading for that lesson. If you regenerate the site from the separate studio project, carry over the changes to the generated pages and reading content.
 
 ## Credits
 

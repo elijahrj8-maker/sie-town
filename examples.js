@@ -137,31 +137,86 @@ window.lessonExample = (function () {
     return box("follow-up", [toggle, area]);
   }
 
+  function registerScene(id, build) {
+    var example = window.EXAMPLES[id];
+    if (example) example.sceneView = build;
+  }
+
+  // The activity, a fresh question and the worked figures can be visited in any
+  // order. Keep each pane alive so a detour to the reference never resets a trade.
   function render(ex, reference) {
-    var head = el("h3", { id: "example-title", tabindex: "-1" }, ex.title);
-    var banner = box("banner", [box("eyebrow", [icon(ex.icon || "desk"), ex.badge || "Try it"]), head]);
-    var stage = box("stage");
-    var area = el("section", { class: "example " + (ex.theme || ""), "data-actor": ex.actor || "jax", id: "example", tabindex: "-1", "aria-labelledby": "example-title" },
-      [banner, box("body", [say(ex.scene, "scene"), stage])]);
-    function predict() {
-      area.classList.remove("ex-solved");
-      stage.replaceChildren(prediction(ex, reveal));
+    var area = el("section", { class: "example " + (ex.theme || ""), "data-actor": ex.actor || "jax", id: "example", tabindex: "-1", "aria-label": ex.title });
+    var panes = ["Try it", "Check", "Explore"].map(function (label, i) {
+      return el("div", { class: "ex-panel", id: "example-" + i, role: "group", "aria-label": label, tabindex: -1 });
+    });
+    var tabs = ["Try it", "Check", "Explore"].map(function (label, i) {
+      var tab = button([el("span", { "aria-hidden": "true" }, String(i + 1)), label], function () { open(i, true); }, "ex-tab");
+      tab.setAttribute("aria-controls", panes[i].id);
+      return tab;
+    });
+    function open(i, move) {
+      panes.forEach(function (p, k) {
+        p.hidden = i !== k;
+        tabs[k].setAttribute("aria-pressed", String(i === k));
+      });
+      if (move) {
+        if (!tabs.includes(document.activeElement)) panes[i].focus({ preventScroll: true });
+        bringIntoView(area);
+      }
     }
-    function reveal(correct) {
-      area.classList.toggle("ex-solved", correct);
-      var message = say([el("b", {}, correct ? "Correct. " : ex.answers[ex.correct] + ". "), ex.feedback[ex.correct]], correct ? "success" : "note");
-      message.tabIndex = -1;
-      stage.replaceChildren(message, ex.build ? ex.build() : experiment(ex));
-      if (ex.follow) stage.append(followUp(ex.follow));
-      stage.append(button([icon("review"), "Start over"], function () { predict(); head.focus({ preventScroll: true }); bringIntoView(area); }, "quiet ex-reset"));
-      message.focus({ preventScroll: true });
-      bringIntoView(area.getBoundingClientRect().height > innerHeight - 105 ? message : area);
+    function mark(i) {
+      tabs[i].classList.add("ex-done");
+      tabs[i].firstChild.replaceChildren(icon("check"));
+      tabs[i].setAttribute("aria-label", panes[i].getAttribute("aria-label") + ", completed");
     }
-    predict();
+    function advance(i, text) {
+      return button([text, el("span", { "aria-hidden": "true" }, "→")], function () { open(i, true); }, "ex-advance");
+    }
+    function reset() {
+      tabs.forEach(function (tab, i) {
+        tab.classList.remove("ex-done");
+        tab.removeAttribute("aria-label");
+        tab.firstChild.textContent = String(i + 1);
+      });
+      var success = box("finish");
+      success.setAttribute("role", "status");
+      function completed(reason) {
+        if (success.childElementCount) return;
+        mark(0);
+        success.append(el("p", {}, [icon("check"), reason]), advance(1, "Test yourself"));
+        // Let the user finish dragging a slider without moving it under their finger.
+        if (document.activeElement && document.activeElement.matches('input[type="range"]')) return;
+        if (success.getBoundingClientRect().bottom > innerHeight - 88) success.scrollIntoView({ block: "nearest" });
+      }
+      function reveal(correct) {
+        if (correct) mark(1);
+        var feedback = say([el("b", {}, correct ? "Correct. " : ex.answers[ex.correct] + ". "), ex.feedback[ex.correct]], correct ? "success" : "note");
+        feedback.tabIndex = -1;
+        var result = box("answer-result", [el("h4", {}, ex.question), feedback, advance(2, "Explore the numbers")]);
+        if (ex.follow) result.append(followUp(ex.follow));
+        check.replaceChildren(result);
+        feedback.focus({ preventScroll: true });
+      }
+      var check = box("check", prediction(ex, reveal));
+      var head = box("banner", [box("eyebrow", [icon("book"), "Quick check"]), el("h3", {}, ex.title)]);
+      panes[0].replaceChildren(ex.sceneView(completed), success);
+      panes[1].replaceChildren(head, box("body", [say(ex.scene, "scene"), check]));
+      panes[2].replaceChildren(box("body", [el("h3", {}, ex.title), say(ex.scene, "scene"), ex.build ? ex.build() : experiment(ex)]));
+      open(0, false);
+    }
+    var restart = button(icon("review"), function () {
+      reset();
+      tabs[0].focus({ preventScroll: true });
+      bringIntoView(area);
+    }, "ex-restart");
+    restart.title = "Start over";
+    restart.setAttribute("aria-label", restart.title);
+    area.append(box("bar", tabs.concat(restart)), ...panes);
     if (reference) area.append(el("details", { class: "ex-reference" }, [
       el("summary", {}, "Quick reference"), reference
     ]));
+    reset();
     return area;
   }
-  return { render: render, box: box, say: say, choices: choices, experiment: experiment, bringIntoView: bringIntoView };
+  return { render: render, registerScene: registerScene, box: box, say: say, choices: choices, experiment: experiment, bringIntoView: bringIntoView };
 })();

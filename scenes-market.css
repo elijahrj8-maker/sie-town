@@ -1,0 +1,135 @@
+/* Local trading-floor scenes. Their controls and visuals share one scale. */
+.mkt-scene {
+  --mkt-font: Fredoka, system-ui, sans-serif;
+  display:grid; gap:.68rem; padding:clamp(.75rem,4.5cqi,1.25rem);
+  color:#13324c; font: .97rem/1.4 system-ui, sans-serif;
+}
+.mkt-scene h3 { margin:0; font:600 clamp(1.38rem,7cqi,1.72rem)/1.1 var(--mkt-font); }
+.mkt-scene button {
+  border:0; border-radius:.75rem; min-height:2.85rem; padding:.55rem; cursor:pointer;
+  color:#13324c; background:#ffcf43; box-shadow:0 3px #d39417; font:580 1.07rem/1.15 var(--mkt-font);
+}
+.mkt-scene button:active:not(:disabled) { transform:translateY(2px); box-shadow:none; }
+.mkt-scene button:disabled { opacity:.55; cursor:default; }
+.mkt-scene button:focus-visible { outline:3px solid #1769b0; outline-offset:2px; }
+.mkt-note { font-size:.9rem; line-height:1.4; }
+.mkt-knobs { display:grid; grid-template-columns:1fr 1.35fr 1fr; align-items:center; gap:5px; text-align:center; }
+.mkt-knobs b { font:590 1.22rem/1.15 var(--mkt-font); }
+
+/* Dark wall panel with a brass clock, ticker and a lit trading signal. */
+.mkt-bell {
+  background:radial-gradient(ellipse at 60% 55%,#1a5370,transparent 68%),#102c43;
+  color:#f5faff;
+}
+.mkt-console {
+  display:flex; justify-content:space-evenly; align-items:center; gap:.6rem; padding:.7rem .4rem;
+  background:repeating-linear-gradient(#39647d40 0 1px,transparent 1px 13px),
+    repeating-linear-gradient(90deg,#39647d40 0 1px,transparent 1px 13px),#0a263b;
+  border-radius:.9rem; box-shadow:inset 0 3px 6px #0004,0 1px #447595;
+}
+.mkt-console svg { width:min(46%,141px); filter:drop-shadow(0 5px 4px #0003); }
+.mkt-console text { fill:#13324c; font:590 16px Fredoka, sans-serif; }
+.mkt-signal { display:grid; justify-items:center; gap:.65rem; }
+.mkt-ticker { letter-spacing:.04em; font:700 clamp(.75rem,4cqi,1rem)/1.1 monospace; color:#ff997b; }
+.mkt-lamp {
+  --light:#ffbf43; --glyph:#694414; background:var(--light); color:var(--glyph);
+  width:3.65rem; height:3.65rem; border-radius:50%; display:grid; place-items:center;
+  box-shadow:0 0 0 4px #061829,0 0 0 6px #42647c,0 0 18px 3px var(--light), inset 0 -4px #0002;
+}
+.mkt-lamp::before { content:""; width:.55rem; height:1.4rem; border-inline:6px solid; }
+.mkt-open .mkt-lamp { --light:#48e3ad; --glyph:#104536; }
+.mkt-open .mkt-lamp::before { width:0; height:0; border:12px solid transparent; border-left:19px solid; margin-right:-17px; }
+.mkt-signal b { font:560 1.05rem var(--mkt-font); }
+.mkt-bell .mkt-note { color:#cce6fb; }
+.mkt-bell button:focus-visible { outline-color:white; }
+
+/* The strike is a literal ceiling on the covered side of the sky. */
+.mkt-cap { background:#ecf7ff; }
+.mkt-sky {
+  display:flex; min-height:155px; border-radius:.9rem .9rem 0 0; overflow:hidden;
+  background:url(art/cloud1.webp) 7% 17%/26% auto no-repeat,
+    url(art/cloud2.webp) 91% 25%/27% auto no-repeat,
+    url(art/street.webp) center calc(100% + 5px)/auto 45px no-repeat,
+    linear-gradient(#72cff9,#dcf6ff);
+}
+.mkt-flight { position:relative; flex:1; }
+.mkt-flight + .mkt-flight { border-left:2px dashed #fff9; }
+.mkt-roof {
+  position:absolute; bottom:105px; left:7%; width:86%; padding:.12rem; background:#fff8d9; color:#664211;
+  font:560 1rem var(--mkt-font); text-align:center; border-bottom:5px solid #e49416; border-radius:.45rem .45rem 0 0;
+}
+.mkt-hit .mkt-roof { background:#ffcf43; border-color:#96551e; }
+.mkt-balloon { width:50px; position:absolute; left:50%; transform:translateX(-50%); }
+.mkt-balloon svg { display:block; width:100%; filter:drop-shadow(1px 3px 1px #13528636); }
+.mkt-profits,.mkt-ledger { display:flex; text-align:center; justify-content:space-around; }
+.mkt-profits { border-radius:0 0 .9rem .9rem; margin-top:-.68rem; background:#fff; border:1px solid #c2e2f8; }
+.mkt-score,.mkt-due { flex:1; padding:.44rem .1rem; display:grid; gap:2px; font:530 .97rem var(--mkt-font); }
+.mkt-score:first-child { color:#9d361c; }
+.mkt-score:last-child { color:#086856; }
+.mkt-score b,.mkt-due b { font:620 1.28rem var(--mkt-font); }
+.mkt-cap .mkt-pump:first-child { background:#fff; box-shadow:inset 0 0 0 1px #95c6e7,0 3px #95c6e7; }
+
+/* Perforated tickets on a green felt blotter. */
+.mkt-spread { color:#fff; background:repeating-linear-gradient(125deg,#ffffff03 0 2px,transparent 2px 5px),#12564f; }
+.mkt-tickets { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.mkt-tickets .mkt-ticket {
+  background:radial-gradient(circle at 0 66%,#12564f 5px,transparent 5.5px),
+    radial-gradient(circle at 100% 66%,#12564f 5px,transparent 5.5px),#fff6dc;
+  display:grid; gap:2px; text-align:center; border-radius:8px; padding:.45rem .45rem .25rem;
+  box-shadow:0 3px #06252355; color:#13324c;
+}
+.mkt-ticket b { font:610 1.17rem/1.1 var(--mkt-font); }
+.mkt-ticket span { font:500 .85rem/1.25 system-ui,sans-serif; }
+.mkt-ticket em {
+  display:block; border-top:1.5px dashed #ab946d; margin-top:4px;
+  padding-top:4px; font:620 .92rem var(--mkt-font); color:#795111;
+}
+.mkt-spread .mkt-ticket:focus-visible { outline-color:#ffce40; }
+.mkt-ticket[aria-pressed=true] { background-color:#c3f8e6; }
+.mkt-ticket[aria-pressed=true] em { color:#075344; letter-spacing:.12em; }
+.mkt-ticket.mkt-sold { background-color:#ffdbd1; }
+.mkt-ticket.mkt-sold em { color:#932e1d; }
+.mkt-receipt { background:#083f3b; padding:.55rem .75rem; border-radius:.7rem; display:grid; gap:.25rem; }
+.mkt-entry { display:flex; align-items:center; justify-content:space-between; gap:.4rem; font-size:.93rem; }
+.mkt-entry b { color:#ffda69; font:580 1.06rem var(--mkt-font); }
+.mkt-spread .mkt-note { color:#e3fff6; }
+
+/* Follow the share certificate from broker to seller to market and back. */
+.mkt-delivery { background:#fff8e8; }
+.mkt-road {
+  display:grid; grid-template-columns:repeat(3,1fr); align-items:end;
+  position:relative; padding:.65rem 0 4rem; background:linear-gradient(#b7e2fb,#e7f7ff 65%,#d7eac8 65%);
+  border-radius:.85rem .85rem 0 0; isolation:isolate; overflow:hidden;
+}
+.mkt-road::before {
+  content:""; position:absolute; z-index:-1; inset:auto 0 0; height:52px;
+  background:repeating-linear-gradient(90deg,#ffdb70 0 12px,transparent 12px 20px) center/100% 3px no-repeat,#67748c;
+  border-block:3px solid #a7b1bb;
+}
+.mkt-stop { text-align:center; font:560 1rem var(--mkt-font); }
+.mkt-stop img { display:block; width:90%; max-width:94px; height:64px; object-fit:contain; margin:0 auto 4px; }
+.mkt-cert {
+  position:absolute; bottom:5px; transform:translateX(-50%); padding:3px 7px; min-width:3.8rem;
+  border:4px double #874b11; border-radius:.25rem; background:#ffefb1; text-align:center;
+  font:520 .81rem/1 var(--mkt-font); box-shadow:0 2px 3px #0003;
+}
+.mkt-cert b { display:block; font:630 1.1rem/1 var(--mkt-font); }
+.mkt-ledger { color:white; background:#13324c; margin-top:-.68rem; border-radius:0 0 .9rem .9rem; }
+.mkt-due b { color:#ffdb70; }
+.mkt-quotes { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.mkt-delivery .mkt-quote { background:#1769b0; box-shadow:0 3px #0c467a; color:white; font-size:1.16rem; }
+@container (max-width:290px) {
+  .mkt-scene { font-size:.9rem; gap:.55rem; }
+  .mkt-profits,.mkt-ledger { margin-top:-.55rem; }
+  .mkt-knobs button { font-size:.94rem; padding-inline:.24rem; }
+  .mkt-knobs b { font-size:1.03rem; }
+  .mkt-ticker { font-size:.72rem; }
+  .mkt-signal b { font-size:.92rem; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .mkt-balloon { transition:bottom .42s cubic-bezier(.3,.8,.32,1); }
+  .mkt-cert { transition:left .48s cubic-bezier(.24,.8,.42,1); }
+  .mkt-ticket[aria-pressed=true] em { animation:mkt-stamp .22s ease-out; }
+  .mkt-console g:first-of-type + g + g { transition:transform .24s ease-out; }
+  @keyframes mkt-stamp { from { opacity:.3; transform:rotate(-9deg) scale(1.35); } }
+}

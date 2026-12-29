@@ -7,13 +7,20 @@ const vm = require("node:vm");
 
 const site = vm.createContext({ SIE: {} });
 site.window = site;
-for (const file of ["lessons.js", "deeper.js", "examples.js", "examples-bonds.js", "examples-investing.js", "examples-trading.js"]) {
+for (const file of ["lessons.js", "deeper.js", "examples.js", "examples-bonds.js", "examples-investing.js", "examples-trading.js", "scenes-studio.js", "scenes-market.js"]) {
   vm.runInContext(readFileSync(join(__dirname, "..", file), "utf8"), site, { filename: file });
 }
 
 test("all 92 lessons have readings", () => {
   assert.equal(Object.keys(site.DEEPER).length, 92);
   assert.deepEqual(Object.keys(site.DEEPER).sort(), Object.keys(site.LESSONS).sort());
+});
+
+test("each interactive reading has its own activity", () => {
+  const activities = Object.values(site.EXAMPLES).map(example => example.sceneView);
+  assert.equal(activities.length, 24);
+  assert.ok(activities.every(activity => typeof activity === "function"));
+  assert.equal(new Set(activities).size, activities.length);
 });
 
 function text(value) {
@@ -41,7 +48,7 @@ for (const [id, ex] of Object.entries(site.EXAMPLES)) {
     text(ex.scene);
     prediction(ex);
     if (ex.follow) { text(ex.follow.label); prediction(ex.follow); }
-    if (typeof ex.build === "function") return; // Custom controls require a DOM.
+    if (typeof ex.show !== "function") { assert.equal(typeof ex.build, "function"); return; } // Custom controls require a DOM.
 
     text(ex.control);
     let inputs;

@@ -71,7 +71,7 @@
   // heading changes, render the original reading without removing any of its points.
   var example = (window.EXAMPLES || {})[id];
   var original = example && more.points.find(function (p) { return p[0] === example.point; });
-  var hasExample = !!(window.lessonExample && original);
+  var hasExample = !!(window.lessonExample && original && example.sceneView);
   function deeper() {
     if (!more.points.length) return null;
     var blocks = [el("h2", {}, "Go deeper")];

@@ -6,17 +6,231 @@
   function price(n) { return "$" + n.toFixed(2); }
   function millions(n) { return "$" + n + " million"; }
 
+  function block(cls, children) { return SIE.el("div", { class: "inv-" + cls }, children); }
+  function text(tag, value) { return SIE.el(tag, {}, value); }
+  function action(label, fn, cls) { return SIE.button(label, fn, "inv-" + cls); }
+  function status() { return SIE.el("p", { class: "inv-note", role: "status" }); }
+  function scene(cls, heading, task, parts) {
+    return block("scene inv-" + cls, [text("h3", heading), text("p", task)].concat(parts));
+  }
+  function pair(name, value) { return block("pair", [text("span", name), text("b", value)]); }
+  function drawing(viewBox, children) { return SIE.svg("svg", { viewBox: viewBox, "aria-hidden": "true" }, children); }
+
+  // Each operation on the ledger has different units. Divide only after the liability is removed.
+  function navDesk(done) {
+    var fund = this, result = fund.show(52), paid = false, note = status();
+    var assets = block("assets"), ledger = block("ledger");
+    function draw(split) {
+      var cols = Array.from({ length: 5 }, function (_, i) {
+        var y = split ? 25 : [38, 26, 15, 13, 30][i];
+        return SIE.svg("g", {}, [SIE.svg("rect", { x: 9 + 51 * i, y: y, rx: 6, width: 39, height: 56 - y, fill: "#127965" }),
+          SIE.svg("path", { d: "M" + (14 + 51 * i) + " " + (y + 8) + "h29", stroke: "#75e7bc", "stroke-width": 4 })]);
+      });
+      assets.replaceChildren(drawing("0 0 261 60", cols));
+      ledger.replaceChildren(pair("Fund assets", "$52 million"), pair("Less liabilities", paid ? "−$2 million" : "Pending"),
+        pair("Net assets", paid ? result.rows[1][1] : "—"), pair("NAV per share", split ? result.rows[2][1] : "—"));
+    }
+    var deduct = action("Subtract debt", function () {
+      paid = !paid;
+      draw(false);
+      deduct.textContent = paid ? "Undo subtraction" : "Subtract debt";
+      note.textContent = paid ? "The fund has $50 million left for shareholders. Divide it among 2.5 million shares." : "Debt restored. Find net assets first.";
+    }, "primary");
+    var divide = action("Divide by shares", function () {
+      if (!paid) {
+        note.textContent = "$52 million ÷ 2.5 million gives $20.80. That includes money owed to creditors. Subtract the debt first.";
+        return;
+      }
+      draw(true);
+      note.textContent = "$50 million ÷ 2.5 million shares = $20 per share.";
+      done("Subtract liabilities from assets before dividing by the number of shares.");
+    }, "secondary");
+    draw(false);
+    return scene("nav", "Close the books", "The fund owes $2 million. Find today’s NAV per share for 2.5 million shares.", [
+      block("statement", [assets, ledger]), block("actions", [deduct, divide]), note
+    ]);
+  }
+
+  function checkout(done) {
+    var target = this.show(2), tender = 0, note = status(), receipt = block("receipt");
+    function add(n) {
+      tender = Math.max(0, tender + n);
+      var net = Math.round(tender * 93) / 100;
+      receipt.replaceChildren(block("receipt-head", ["Fund receipt", text("span", "1 share")]),
+        pair("You pay", price(tender)), pair("Sales charge · 7%", (tender ? "−" : "") + price(tender - net)), pair("Invested", price(net)));
+      undo.disabled = !tender;
+      note.textContent = net < 18.60 ? price(18.60 - net) + " still needed in the fund." :
+        net > 18.60 ? "Over by " + price(net - 18.60) + ". Take back a dollar at a time." :
+        "Exact payment. " + target.rows[2][1] + " paid less " + target.rows[1][1] + " leaves $18.60.";
+      if (net === 18.60) done("The charge is 7% of the price paid. The NAV is the other 93%.");
+    }
+    var undo = action("−$1", function () { add(-1); }, "undo");
+    var bills = [1, 5, 10].map(function (n) {
+      return action("+$" + n, function () { add(n); }, "bill");
+    });
+    add(0);
+    return scene("checkout", "Pay for one share", "Tap the bills to invest exactly $18.60 after a 7% sales charge.", [
+      receipt, block("bills", bills.concat(undo)), note
+    ]);
+  }
+
+  function drawEtf(chart, values) {
+    function y(n) { return 110 - (n - 92) * 1.73; }
+    function line(first, last, color, offset) {
+      return SIE.svg("g", {}, [SIE.svg("polyline", { points: "27," + y(100) + " 141," + y(first) + " 245," + y(last),
+        stroke: color, "stroke-width": 3.5, "stroke-linejoin": "round", fill: "none" }),
+        SIE.svg("circle", { cx: 141, cy: y(first), r: 4, fill: color }),
+        SIE.svg("circle", { cx: 245, cy: y(last), r: 5, fill: color }),
+        SIE.svg("text", { x: 291, y: y(last) + 5 + offset, "text-anchor": "end", fill: color }, String(last))]);
+    }
+    var gap = values[1] - values[0];
+    var offset = Math.abs(gap) < 5 ? (gap < 0 ? 6 : -6) : 0;
+    chart.replaceChildren(block("chart-key", [text("span", "Index · " + values[0]), text("span", "2× ETF · " + values[1])]),
+      drawing("0 0 295 135", [
+        SIE.svg("path", { d: "M27 8V113M141 8V113M245 8V113M27 96H245", stroke: "#496987", fill: "none", "stroke-dasharray": "4 4" }),
+        line(120, values[1], "#ffdc63", offset), line(110, values[0], "#6ef2da", -offset),
+        SIE.svg("text", { x: 20, y: 84, fill: "white" }, "100"),
+        SIE.svg("text", { x: 12, y: 131, fill: "#d4e6ff" }, "Start"),
+        SIE.svg("text", { x: 122, y: 131, fill: "#d4e6ff" }, "Day 1"),
+        SIE.svg("text", { x: 226, y: 131, fill: "#d4e6ff" }, "Day 2")
+      ]));
+  }
+
+  // Keep the check's −5% case out of the opening challenge. Explore can replay all four moves.
+  function etfExplore() {
+    var fund = this, chart = block("chart");
+    var control = window.lessonExample.experiment({
+      choices: fund.choices, control: fund.control, start: fund.start,
+      show: function (i) {
+        var result = fund.show(i);
+        drawEtf(chart, result.rows.map(function (r) { return r[1]; }));
+        return result;
+      }
+    });
+    return block("etf-explore", [chart, control]);
+  }
+
+  function resetChart(done) {
+    var fund = this, seen = [false, false, false], chart = block("chart"), note = status();
+    var moves = [0, 2, 3];
+    function draw(i) {
+      var result = fund.show(moves[i]), values = result.rows.map(function (r) { return r[1]; });
+      drawEtf(chart, values);
+      buttons.forEach(function (button, k) { button.setAttribute("aria-pressed", String(i === k)); });
+      seen[i] = true;
+      note.textContent = i === 1 ? "The index rose 10% on day one. The ETF rose 20%. Now change day two." :
+        "ETF ends at " + values[1] + " (" + values[2] + "). " + (i ? "20% of 120 adds 24." : "20% of 120 takes away 24.") +
+        (!seen[2 - i] ? " Try " + fund.choices[moves[2 - i]] + " next." : "");
+      if (seen[0] && seen[2]) done("A daily 2× ETF doubles each day’s move. Its second move starts from 120.");
+    }
+    var buttons = moves.map(function (move, i) {
+      return action(fund.choices[move], function () { draw(i); }, "shift");
+    });
+    draw(1);
+    return scene("etf", "Change the second day", "Compare both a 10% drop and a 10% rise in the index. Ignore fees.", [
+      chart, block("actions", buttons), note
+    ]);
+  }
+
+  function quoteDesk(done) {
+    var ex = this, step = 0, amount = 2015, note = status(), log = block("tape");
+    var buttons = ["Bid", "Ask"].map(function (side, i) {
+      return action([side, text("b", "")], function () {
+        if (step === 2) return;
+        if (i === step) {
+          note.textContent = step === 0 ? "The bid is what buyers offer. To buy immediately, find a seller’s price." :
+            "The ask is what sellers want. To sell immediately, find a buyer’s price.";
+          return;
+        }
+        step++;
+        draw();
+      }, "quote");
+    });
+    var replay = action("Trade a wider spread", function () {
+      step = 0; amount = amount === 2015 ? 2030 : 2015; draw(); buttons[0].focus({ preventScroll: true });
+    }, "replay");
+    function draw() {
+      var result = ex.show(amount);
+      buttons.forEach(function (b, i) {
+        b.disabled = step === 2;
+        b.querySelector("b").textContent = price(i ? amount / 100 : 20.10);
+      });
+      log.replaceChildren(pair("Bought 100", step ? "−" + result.rows[0][1] : "—"),
+        pair("Sold 100", step === 2 ? "+" + result.rows[1][1] : "—"),
+        pair("Net result", step === 2 ? "−" + result.rows[2][1] : "—"));
+      replay.hidden = step !== 2;
+      replay.textContent = amount === 2015 ? "Try a wider spread" : "Try a tighter spread";
+      note.textContent = step === 0 ? "First trade · Tap the price Mia pays to buy." :
+        step === 1 ? "Bought at the ask. Now tap the price Mia receives when she sells." : result.note;
+      if (step === 2) done("Buying at the ask and selling at the bid costs the spread on every share.");
+    }
+    draw();
+    return scene("trade", "Trade both sides", "Buy 100 shares for Mia, then sell them immediately. Same quote, no fees.", [
+      block("quotes", buttons), log, note, replay
+    ]);
+  }
+
+  function vault(done) {
+    var plan = this, note = status(), total = text("b", ""), bar = block("vesting");
+    function lock(open) {
+      return drawing("0 0 40 46", [
+        SIE.svg("path", { d: open ? "M10 24V13a10 10 0 0 1 20 0" : "M10 24V13a10 10 0 0 1 20 0V24", stroke: "currentColor", "stroke-width": 5, "stroke-linecap": "round", fill: "none" }),
+        SIE.svg("rect", { x: 2, y: 18, width: 36, height: 26, rx: 6, fill: open ? "#ffcf43" : "#c3d4e7" }),
+        SIE.svg("path", { d: open ? "M13 31l5 5 10-11" : "M20 28v6", stroke: "#13324c", "stroke-width": 4, "stroke-linecap": "round", fill: "none" })
+      ]);
+    }
+    function show(year) {
+      var result = plan.show(year);
+      keys.forEach(function (b, i) {
+        b.setAttribute("aria-pressed", String(i + 1 === year));
+        b.classList.toggle("inv-unlocked", i < year);
+        b.replaceChildren(lock(i < year), "Yr " + (i + 1));
+      });
+      total.textContent = result.rows[2][1];
+      bar.replaceChildren(pair("Jax’s money", "$3,000"), pair("Employer’s vested part", result.rows[1][1]));
+      note.textContent = year ? year * 20 + "% vested. Jax keeps " + result.rows[2][1] + " if he leaves now." : "Jax keeps all $3,000 of his own contributions from day one.";
+      if (year === 3) done("Three years unlock 60% of $5,000, or $3,000. Jax keeps $6,000 in total.");
+    }
+    var keys = [1, 2, 3, 4, 5].map(function (n) {
+      return action("", function () { show(n); }, "lock");
+    });
+    show(0);
+    return scene("vault", "Unlock Jax’s match", "His employer’s $5,000 vests 20% a year. Tap the first year Jax can keep $6,000 total. Ignore market moves.", [
+      block("safe", [block("owned", ["Jax keeps", total]), block("locks", keys)]), bar, note
+    ]);
+  }
+
+  function taxCalendar(done) {
+    var stock = this, note = status(), tear = block("tear"), result = block("taxed");
+    function show(i) {
+      var data = stock.show(i);
+      days.forEach(function (b, j) { b.setAttribute("aria-pressed", String(j === i)); });
+      tear.replaceChildren(text("span", ["Tuesday", "Wednesday", "Thursday"][i]), text("b", "April " + (i + 1)), text("span", "2025"));
+      result.replaceChildren(text("span", "Time held"), text("b", data.rows[0][1]), text("span", "$10 gain"), text("b", data.rows[2][1]));
+      note.textContent = data.note;
+      if (i === 2) done("Long-term treatment requires more than one year. Count from the day after purchase through the sale date.");
+    }
+    var days = ["April 1", "April 2", "April 3"].map(function (s, i) {
+      return action(s, function () { show(i); }, "date");
+    });
+    show(0);
+    return scene("tax", "Cross the one-year mark", "Jax bought stock on April 2, 2024. Move his sale to the first date the $10 gain is long-term.", [
+      block("planner", [tear, result]), block("actions", days), note
+    ]);
+  }
+
   Object.assign(window.EXAMPLES, {
     "mutual-funds": {
+      sceneView: navDesk,
       point: "Worked example",
       title: "What’s one fund share worth?",
       scene: "A fund owes $2 million and has 2.5 million shares outstanding. Only the value of its assets changes.",
-      question: "If the assets are worth $52 million, what’s the NAV per share?",
-      answers: ["$10.00", "$20.00", "$20.80"],
+      question: "If the assets are worth $62 million, what’s the NAV per share?",
+      answers: ["$12.00", "$24.00", "$24.80"],
       correct: 1,
       feedback: [
         "That would fit 5 million shares. This fund has half that many.",
-        "Subtract the $2 million debt first. The remaining $50 million belongs to 2.5 million shares.",
+        "Subtract the $2 million debt first. The remaining $60 million belongs to 2.5 million shares, or $24 each.",
         "You divided all the assets by the shares. What does the fund still owe?"
       ],
       control: "Total assets",
@@ -32,16 +246,17 @@
     },
 
     "fund-fees": {
+      sceneView: checkout,
       point: "Finding the public offering price",
       title: "What does the buyer pay?",
       scene: "A fund’s NAV is $18.60 per share. The front-end sales charge is a percentage of the public offering price (POP).",
-      question: "With a 7% sales charge, what’s the POP?",
-      answers: ["$18.60", "$19.90", "$20.00"],
+      question: "With a 5% sales charge, what’s the POP to the nearest cent?",
+      answers: ["$18.60", "$19.53", "$19.58"],
       correct: 2,
       feedback: [
         "That’s the NAV. The buyer pays the sales charge too.",
-        "Adding 7% to NAV uses the wrong base. The $18.60 represents 93% of what the buyer pays.",
-        "At $20, the charge is $1.40. That leaves $18.60 invested."
+        "The $18.60 represents 95% of what the buyer pays. Divide by 0.95.",
+        "$18.60 ÷ 0.95 gives a price of $19.58, rounded to cents."
       ],
       control: "Front-end sales charge",
       choices: ["0%", "5%", "7%"],
@@ -58,26 +273,29 @@
     },
 
     "etfs-and-friends": {
+      sceneView: resetChart,
+      build: etfExplore,
       point: "Why daily resets hurt",
       title: "Two days in a 2× ETF",
       scene: "An index and a daily 2× ETF each start at 100. On day one the index gains 10% to reach 110. The ETF gains 20% to reach 120. Ignore fees.",
-      question: "The index falls 10% on day two. Where does the ETF finish?",
-      answers: ["96", "98", "100"],
+      question: "The index falls 5% on day two. Where does the ETF finish?",
+      answers: ["108", "110", "114"],
       correct: 0,
       feedback: [
-        "On day two the ETF loses 20% of 120. That’s 24 points, leaving 96.",
-        "The index lost 1% over both days. The ETF targets twice each day’s move separately.",
-        "The second move starts at 120. A 20% loss there costs more than the first day’s 20% gain."
+        "The ETF loses 10% of 120. That’s 12 points, leaving 108.",
+        "A 10% fall is measured from 120 on day two.",
+        "That applies the index’s 5% drop directly. Double the daily percentage move for this ETF."
       ],
       control: "Day two’s index move",
-      choices: ["−10%", "0%", "+10%"],
+      choices: ["−10%", "−5%", "0%", "+10%"],
       start: 0,
       show: function (i) {
-        var move = i - 1, index = 110 + 11 * move, fund = 120 + 24 * move;
+        var move = [-10, -5, 0, 10][i], index = 110 + 110 * move / 100, fund = 120 + 120 * 2 * move / 100;
         return {
           rows: [["Index at close", String(index)], ["ETF at close", String(fund)], ["ETF two-day return", (fund > 100 ? "+" : "") + (fund - 100) + "%"]],
           note: [
             "The index ends down 1%. The ETF ends down 4% because its 20% drop comes off a higher starting value.",
+            "The index falls 5% from 110 to 104.5. The ETF falls 10% from 120 to 108, leaving an 8% two-day gain.",
             "Both stay flat today. The ETF keeps its day-one gain of 20%.",
             "The ETF adds 20% of 120, or 24 points. It’s up 44% over both days. Doubling the index’s two-day gain would give only 42%."
           ][i]
@@ -90,13 +308,13 @@
       point: "Rebalancing example",
       title: "Get Nora back to 60/40",
       scene: "Nora has $7,000 in stocks and $3,000 in bonds. Her target is 60% stocks and 40% bonds. Ignore taxes and fees.",
-      question: "How much should she move from stocks to bonds?",
-      answers: ["$700", "$1,000", "$2,000"],
+      question: "After moving $800 from stocks into bonds, how much more should she transfer to reach her target?",
+      answers: ["$80", "$200", "$1,000"],
       correct: 1,
       feedback: [
-        "That’s 10% of her stocks. The target percentages apply to her entire $10,000.",
-        "She needs $6,000 in stocks. Moving $1,000 to bonds leaves her with exactly $4,000 in bonds.",
-        "That would leave equal amounts in stocks and bonds. Nora wants more in stocks."
+        "Calculate the target using all $10,000. Then compare it with what’s left in stocks.",
+        "The first transfer leaves $6,200 in stocks. Her target is $6,000, so she moves another $200.",
+        "That’s the total transfer she needs. She has already moved $800 of it."
       ],
       control: "Move from stocks to bonds",
       range: { min: 0, max: 2000, step: 200, format: dollars },
@@ -113,15 +331,16 @@
     },
 
     "bid-ask": {
+      sceneView: quoteDesk,
       actor: "mia",
       point: "Reading a quote",
       title: "Buy and sell a second later",
       scene: "Mia buys 100 shares and immediately sells them. The quote stays the same during both trades. Ignore fees.",
-      question: "The bid is $20.10 and the ask is $20.15. How much does Mia lose?",
-      answers: ["$5", "$0.05", "$0"],
+      question: "The bid is $20.10 and the ask is $20.22. How much does Mia lose?",
+      answers: ["$12", "$0.12", "$0"],
       correct: 0,
       feedback: [
-        "She pays the ask and receives the bid. Five cents per share times 100 shares is $5.",
+        "She pays the ask and receives the bid. Twelve cents per share times 100 shares is $12.",
         "That’s the spread on one share. How many shares did Mia trade?",
         "Even a steady quote has two prices. She pays the higher one to buy and receives the lower one to sell."
       ],
@@ -165,15 +384,16 @@
     },
 
     "deferred-comp": {
+      sceneView: vault,
       point: "Vesting example",
       title: "How much can Jax keep?",
       scene: "Jax contributes $3,000 to his 401(k). His employer adds $5,000 that vests 20% each year. Ignore investment gains and losses.",
-      question: "If Jax leaves after three years, how much of the $8,000 belongs to him?",
-      answers: ["$3,000", "$6,000", "$4,800"],
+      question: "If Jax leaves after two years, how much of the $8,000 belongs to him?",
+      answers: ["$3,000", "$5,000", "$3,200"],
       correct: 1,
       feedback: [
-        "That covers Jax’s own contribution. Add the part of the employer’s money that vested over three years.",
-        "Jax keeps his $3,000 plus 60% of the employer’s $5,000.",
+        "That covers Jax’s own contribution. Add the part of the employer’s money that vested over two years.",
+        "Jax keeps his $3,000 plus 40% of the employer’s $5,000.",
         "Only the employer’s money follows the vesting schedule. His own $3,000 is always his."
       ],
       control: "Completed years of service",
@@ -189,16 +409,17 @@
     },
 
     "investment-taxes": {
+      sceneView: taxCalendar,
       point: "Holding period",
       title: "What difference does a day make?",
       scene: "Jax buys stock for $20 on April 2, 2024, in a taxable account. He sells for $30 the following spring.",
-      question: "Which is the first day Jax can sell for a long-term gain?",
-      answers: ["April 1, 2025", "April 2, 2025", "April 3, 2025"],
+      question: "He sells on April 2, 2025. What’s his result per share?",
+      answers: ["$10 long-term gain", "$10 unrealized gain", "$10 short-term gain"],
       correct: 2,
       feedback: [
-        "He hasn’t reached the anniversary yet. Start counting the day after purchase.",
-        "That’s exactly one year. A long-term gain requires more than a year.",
-        "April 3 is the first day past the anniversary. The holding period starts the day after purchase and includes the sale date."
+        "The sale is exactly on the anniversary. What does “more than one year” mean?",
+        "The sale has already happened, so the gain is realized.",
+        "The $10 gain is short-term because the stock was held exactly one year. April 3 would qualify as long-term."
       ],
       control: "Sale date in 2025",
       choices: ["April 1", "April 2", "April 3"],

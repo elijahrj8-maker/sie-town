@@ -1,0 +1,83 @@
+.inv-scene {
+  --inv-ink:#13324c; --inv-green:#087b67; --inv-gold:#ffcf43;
+  display:grid; gap:.85rem; padding:clamp(.8rem,5cqw,1.4rem); color:var(--inv-ink);
+  line-height:1.38; font-size:.98rem; font-variant-numeric:tabular-nums;
+}
+.example .inv-scene h3 { color:inherit; font:610 clamp(1.35rem,7.2cqw,1.65rem)/1.08 Fredoka,sans-serif; margin:0 0 -.35rem; }
+.inv-scene button {
+  border:0; padding:.6rem .3rem; font:560 1rem/1.15 Fredoka,sans-serif;
+  color:inherit; cursor:pointer; border-radius:.8rem; min-height:46px; touch-action:manipulation;
+}
+.inv-scene button:focus-visible {outline:3px solid #1769b0; outline-offset:3px;box-shadow:0 0 0 3px white}
+.inv-scene button:active:not(:disabled) { transform:translateY(2px); box-shadow:none }
+.inv-scene button:disabled {cursor:default}
+.inv-scene .inv-note {font-size:.94rem;line-height:1.36}
+.inv-note:empty {display:none}
+.inv-pair {display:flex;justify-content:space-between;gap:.6rem;align-items:baseline}
+.inv-pair b {white-space:nowrap}
+.inv-actions, .inv-quotes, .inv-bills, .inv-locks {display:flex;gap:.5rem}
+:is(.inv-actions,.inv-quotes,.inv-bills,.inv-locks)>button {flex:1}
+.inv-nav {background:linear-gradient(135deg,#d8f6df,#f1ffed)}
+.inv-statement {background:white;border-radius:.9rem;box-shadow:0 4px 0 #23675420;padding:0 .9rem .8rem}
+.inv-assets svg {display:block;width:100%;height:3.4rem}
+.inv-ledger,.inv-receipt,.inv-tape,.inv-vesting {display:grid;gap:.4rem;font-size:.93rem}
+.inv-ledger {margin-top:.5rem}
+:is(.inv-ledger,.inv-receipt,.inv-tape) .inv-pair:last-child {border-top:1px dashed #99b7bc;padding-top:.5rem;font-size:1.02rem}
+.inv-primary {background:#087461;color:white!important;box-shadow:0 3px 0 #095948}
+.inv-secondary {background:var(--inv-gold);box-shadow:0 3px 0 #df9d16}
+.inv-checkout {background:#f7e5c6;background-image:repeating-linear-gradient(90deg,#e9cca530 0 2px,transparent 2px 24px)}
+.inv-receipt {background:#fffdf6;position:relative;box-shadow:0 5px 9px #512f151a;padding:.85rem 1rem 1.1rem;margin-bottom:.35rem;border-radius:.2rem}
+.inv-receipt:after {content:"";position:absolute;inset:100% 0 auto;height:6px;background:linear-gradient(135deg,#fffdf6 50%,transparent 51%) 0 0/12px 6px,linear-gradient(225deg,#fffdf6 50%,transparent 51%) 0 0/12px 6px}
+.inv-receipt b {font-family:ui-monospace,monospace}
+.inv-receipt-head {display:flex;justify-content:space-between;gap:5px;border-bottom:1px dashed #ab9985;padding-bottom:8px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.045em;font-size:.8rem;font-weight:750}
+.inv-bills {gap:.4rem}
+.inv-bills .inv-bill {font-size:1.09rem;background:#b7eac2;color:#0d5536;border-radius:6px;border:3px double #2e7451;box-shadow:0 3px #679f73}
+.inv-undo {background:#fff7e9;box-shadow:0 3px #b9a284}
+.inv-undo:disabled {opacity:.65}
+.inv-etf {background:linear-gradient(148deg,#112e4c,#1c4665);color:#f5fbff}
+.inv-chart {background:#0c263f;border-radius:.9rem;padding:.75rem .7rem .6rem}
+.inv-chart svg {display:block;width:100%;height:auto;max-height:165px;font:520 14px Fredoka,sans-serif}
+.inv-chart-key {display:flex;justify-content:space-between;color:#6ef2da;font:540 1.02rem Fredoka,sans-serif;gap:.3rem;margin-bottom:.15rem}
+.inv-chart-key span+span {color:#ffdc63}
+.inv-etf .inv-shift {background:#295a7c;border:1px solid #8fb2cf;font-size:1.12rem}
+.inv-etf .inv-shift[aria-pressed=true] {color:#102f49;background:var(--inv-gold);border-color:var(--inv-gold)}
+.inv-trade {background:#eaf2ff}
+.inv-quotes .inv-quote {display:grid;text-align:left;gap:.3rem;background:#fff4f1;border:2px solid #e69882;color:#923220;padding:.8rem;box-shadow:0 3px #df957c}
+.inv-quote b {font:610 clamp(1.3rem,7.5cqw,1.9rem) Fredoka,sans-serif}
+.inv-quotes .inv-quote+.inv-quote {background:#e0f9eb;border-color:#6cbb97;box-shadow:0 3px #5ea982;color:#0d664e}
+.inv-tape {background:var(--inv-ink);border-radius:.85rem;padding:.85rem 1rem;color:#f6fbff}
+.inv-tape .inv-pair:last-child {color:#ffda7e}
+.inv-replay {background:var(--inv-gold)}
+.inv-vault {background:linear-gradient(#efe9ff,#f9f8ff)}
+.inv-safe {border:4px solid #597299;box-shadow:0 4px 0 #1a3653; background:#16324c;padding:.9rem .8rem;border-radius:1.1rem;color:#fff}
+.inv-owned {display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin:0 0 .8rem;font:510 1.1rem Fredoka,sans-serif}
+.inv-owned b {font:600 1.7rem Fredoka,sans-serif;color:#ffda66}
+.inv-locks {gap:.3rem}
+.inv-locks .inv-lock {display:grid;justify-items:center;gap:.35rem;font-size:.91rem;background:#284e71;border:2px solid transparent;padding:.55rem .08rem}
+.inv-lock svg {width:78%;max-width:40px;height:40px;color:#a9c5e5}
+.inv-locks .inv-lock.inv-unlocked {background:#115e5f}
+.inv-lock.inv-unlocked svg {color:#ffcf43}
+.inv-lock[aria-pressed=true] {border-color:#ffdc74}
+.inv-tax {background:repeating-linear-gradient(#22698e09 0 1px,transparent 1px 20px),repeating-linear-gradient(90deg,#22698e09 0 1px,transparent 1px 20px),#fff8e6}
+.inv-planner {display:grid;align-items:center;grid-template-columns:1.12fr 1fr;gap:.9rem;padding:.5rem 0 .4rem}
+.inv-tear {background:white;border-radius:.8rem;position:relative;text-align:center;box-shadow:0 3px #e3dac3,0 5px white,0 7px #d7cdb8;display:grid;padding-bottom:.55rem;font:550 1.05rem Fredoka,sans-serif}
+.inv-tear span:first-child {background:#b94430;color:white;border-radius:.8rem .8rem 0 0;padding:.65rem .15rem .45rem}
+.inv-tear:before,.inv-tear:after {content:"";width:7px;height:18px;background:#324e67;border:1px solid #13324c;border-radius:8px;position:absolute;top:-10px;left:18%}
+.inv-tear:after {left:auto;right:18%}
+.inv-tear b {font:610 clamp(1.5rem,9cqw,2rem) Fredoka,sans-serif;padding:.5rem 0 .05rem}
+.inv-taxed {display:grid;font-size:.9rem;gap:.1rem}
+.inv-taxed b {font:590 1.1rem Fredoka,sans-serif}
+.inv-taxed span+ b+span {margin-top:.75rem}
+.inv-tax .inv-date {background:white;border:2px solid #dbcdae}
+.inv-tax .inv-date[aria-pressed=true] {background:#13324c;color:white;border-color:#13324c}
+@container (max-width:300px) {
+  .inv-scene {font-size:.94rem;gap:.68rem}
+  .inv-scene .inv-note,.inv-locks .inv-lock {font-size:.86rem}
+  .inv-safe {padding:.65rem .35rem}
+  .inv-locks {gap:.18rem}
+  .inv-planner {gap:.65rem}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .inv-unlocked svg,.inv-tear b,.inv-ledger .inv-pair:last-child b { animation:inv-stamp .22s ease-out }
+  @keyframes inv-stamp {from{transform:translateY(-4px) scale(.94);opacity:.6}to{transform:none;opacity:1}}
+}

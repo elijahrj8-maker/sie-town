@@ -1,0 +1,134 @@
+/* Eight tactile market scenes. The host owns question navigation and progress. */
+.bond-scene {
+  --bond-ink: #13324c; --bond-display: Fredoka, system-ui, sans-serif;
+  color: var(--bond-ink); padding: 1rem clamp(.8rem, 5cqi, 1.5rem);
+  font: 500 .96rem/1.38 system-ui, sans-serif; font-variant-numeric: tabular-nums;
+}
+.bond-scene h4 { margin: 0; color: inherit; font: 610 1.48rem/1.1 var(--bond-display); }
+.bond-prompt { margin-top: .4rem; max-width: 48ch; }
+.bond-tray { margin: .9rem auto; max-width: 25rem; text-align: center; }
+.bond-actions, .bond-slider, .bond-pizzeria, .bond-equation, .bond-exchange, .bond-accounts {
+  display: flex; align-items: center; justify-content: center; gap: .6rem;
+}
+.bond-btn {
+  flex: 1 1 0; min-height: 2.8rem; border: 1.5px solid #11304c33; border-radius: .8rem;
+  box-shadow: 0 3px #13324c35; padding: .6rem .35rem; background: white; color: var(--bond-ink);
+  font: 580 1.03rem/1.15 var(--bond-display); cursor: pointer;
+}
+.bond-btn.bond-primary { background: #ffcf43; border-color: #edbc32; box-shadow: 0 3px #ce9124; }
+.bond-btn:disabled { cursor: default; opacity: .56; }
+.bond-btn:active:enabled { transform: translateY(2px); box-shadow: none; }
+.bond-btn:focus-visible, .bond-slider input:focus-visible { outline: 3px solid #1769b0; outline-offset: 2px; box-shadow: 0 0 0 6px white; }
+.bond-hint { margin-top: .8rem; border-radius: .8rem; font-size: .92rem; padding: .65rem .78rem; color: #23445f; background: #ffffffd9; }
+/* The shared finish panel presents the solution and the next action. */
+.bond-hint.bond-right { display: none; }
+.bond-art { display: block; width: 100%; }
+.bond-big { font: 600 1.47rem/1.2 var(--bond-display); }
+.bond-slider { padding-block: .25rem; font: 560 1rem var(--bond-display); }
+.bond-slider input { flex: 1; margin: 0; height: 2.8rem; cursor: pointer; accent-color: #1769b0; touch-action: pan-y; }
+
+/* Picnic table */
+.bond-pizza { background-color: #fff4db; background-image: linear-gradient(90deg,#ee796c16 50%, transparent 50%),linear-gradient(#ee796c16 50%, transparent 50%); background-size: 28px 28px; }
+.bond-pizzeria { gap: 4%; margin-bottom: .9rem; }
+.bond-plate { width: 54%; max-width: 10.8rem; filter: drop-shadow(0 4px #c89665) drop-shadow(0 6px 4px #75422226); }
+.bond-figures { width: 43%; background: #fffdf3; box-shadow: 0 3px 6px #6d32112b; padding: .9rem .2rem; transform: rotate(2deg); border: 1px solid #e8d6b3; }
+.bond-figures .bond-big { font-size: clamp(1.08rem, 6cqi, 1.55rem); }
+.bond-each { font-size: .96rem; }
+.bond-total { font: 580 1.1rem var(--bond-display); margin-top: .65rem; border-top: 2px dashed #eac8a3; padding-top: .5rem; color: #a43921; }
+
+/* Rate seesaw */
+.bond-park { background: linear-gradient(#dbf4ff,#b2e6ff 58%,#d9f1db); }
+.bond-see { position: relative; margin-inline: auto; max-width: 22rem; }
+.bond-see .bond-art { border-radius: 0 0 .85rem .85rem; }
+.bond-left, .bond-right:not(.bond-hint) {
+  width: 33%; position: absolute; padding: .3rem .1rem; border-radius: .68rem;
+  background: #1769b0; color: white; font: 500 .85rem var(--bond-display); box-shadow: 0 3px #13324c4a;
+}
+.bond-left { left: 2%; }
+.bond-see .bond-right { right: 2%; background: #087b67; }
+.bond-see .bond-big { font-size: clamp(1rem,5cqi,1.36rem); }
+.bond-park .bond-slider { margin: .35rem 0 -.65rem; }
+
+/* Counter receipt */
+.bond-counter { background: radial-gradient(ellipse at 50% 50%, #2c7080, #10394f); color: white; }
+.bond-paper { margin: 0 auto .95rem; width: 92%; padding: .75rem 1rem 1rem; background: #fff9e8; color: #173049; position: relative; filter: drop-shadow(0 6px 5px #12303e5e); }
+.bond-paper::after { content:""; position: absolute; inset: auto 0 -7px; height: 8px; background: linear-gradient(135deg,#fff9e8 49%,transparent 50%) 0 0/14px 12px, linear-gradient(-135deg,#fff9e8 49%,transparent 50%) 0 0/14px 12px; }
+.bond-receipt-label { font: bold .8rem monospace; letter-spacing: .18em; border-bottom: 1px dashed #c5ac79; padding-bottom: .45rem; }
+.bond-equation { font: 600 1.18rem var(--bond-display); padding-top: .5rem; }
+.bond-fraction, .bond-quotient { flex: 1; }
+.bond-quotient { color: #10604e; }
+.bond-slot { padding: .3rem 0; color: #3e5969; font-size: 1.06rem; }
+.bond-slot + .bond-slot { border-top: 2px solid currentColor; }
+.bond-counter .bond-key { background: #ffda69; box-shadow: 0 3px #c68d37; }
+.bond-counter .bond-action { background: transparent; box-shadow: none; border: 0; color: white; text-decoration: underline; padding-inline: .8rem; margin: .4rem 0 -.82rem; }
+
+/* Two railway tickets */
+.bond-rail { background: linear-gradient(165deg,#e0efff 40%,#c3daef); }
+.bond-rail .bond-art { margin: .2rem auto; max-width: 20rem; }
+.bond-btn.bond-ticket { position: relative; padding: .75rem .2rem 0; background: #fff9df; border: 2px solid #c9a646; color: #744314; }
+.bond-btn.bond-ticket + .bond-ticket { border-color: #65b3af; background: #ecfffb; color: #075745; }
+.bond-ticket .bond-big { margin-block: .5rem; color: #173854; }
+.bond-ticket::before,.bond-ticket::after { content:""; position: absolute; width: .65rem; height: 1rem; background: #c9dff1; bottom: 2.15rem; border-radius: 2rem; }
+.bond-ticket::before { left: 0; width: .33rem; border-radius: 0 1rem 1rem 0; }
+.bond-ticket::after { right: 0; width: .33rem; border-radius: 1rem 0 0 1rem; }
+.bond-stamp { border-top: 2px dashed #4d616653; padding: .67rem .2rem; text-transform: uppercase; letter-spacing: .08em; font-size: .86rem; }
+.bond-mark .bond-stamp { color: white; background: #173854; border-radius: 0 0 .65rem .65rem; }
+.bond-mark .bond-stamp::after { content: " ✓"; }
+
+/* Share bundles */
+.bond-mint { background: linear-gradient(150deg,#dcf6e7,#9de5cf); }
+.bond-exchange { height: 9rem; gap: .35rem; }
+.bond-certificate { flex: 1; border: 4px double #988055; background: repeating-radial-gradient(ellipse at center,#fff9df 0 4px,#f9f1d5 4px 5px); padding: .9rem .1rem; transform: rotate(-4deg); box-shadow: 0 3px 0 #fff9df,0 4px 2px #4a846b; }
+.bond-cert-label { font: bold .78rem monospace; letter-spacing: .08em; }
+.bond-seal { border-radius: 50%; background: #ffe777; width: 2.2rem; height: 2.2rem; line-height: 1.92rem; border: 3px double #bf7d29; color: #ad6710; margin: 0 auto .45rem; }
+.bond-trade { font-size: 1.5rem; }
+.bond-stack { flex: 1; display: flex; flex-direction: column; justify-content: end; align-items: center; height: 100%; border: 2px dashed #449985; border-radius: .8rem; padding: .3rem; }
+.bond-stack:empty::before { content: "0 shares"; margin-block: auto; font: 540 1rem var(--bond-display); color: #186957; }
+.bond-bundle { position: relative; width: 100%; margin-top: -.65rem; padding: .18rem; border-radius: .25rem; font: 520 .92rem var(--bond-display); color: white; background: #14765c; box-shadow: 0 2px 0 #a9e4af,inset 0 0 0 2px #095540; }
+.bond-bundle:not(:last-child) { color: transparent; }
+.bond-stack-sum { font: 580 1.25rem var(--bond-display); margin: .6rem 0; }
+
+/* Treasury auction book */
+.bond-auction { background: #12324d; color: white; }
+.bond-book { background: #09213a; border-radius: .75rem; padding: .45rem; margin-bottom: .8rem; border: 1px solid #396183; }
+.bond-lot { display: grid; grid-template-columns: 1.25fr .75fr 1fr .7fr; align-items: center; padding: .5rem .25rem; font: 540 1rem var(--bond-display); }
+.bond-owner { text-align: left; }
+.bond-lot + .bond-lot { border-top: 1px solid #ffffff18; }
+.bond-lot.bond-mine { background: #93ead5; color: #12324d; border-radius: .4rem; }
+.bond-award { text-align: right; }
+.bond-auction .bond-actions { margin: 0 auto .65rem; max-width: 14rem; }
+.bond-btn.bond-knob { flex: 0 0 2.8rem; font-size: 1.35rem; }
+.bond-bid { flex: 1; font: 600 1.6rem var(--bond-display); }
+.bond-auction .bond-primary { width: 100%; }
+
+/* Corporate credit spread */
+.bond-chart { background: linear-gradient(150deg,#ecf6ff,#ccd6ff); }
+.bond-chart .bond-tray { border-radius: 1rem; background: #102d46; padding: .4rem .7rem; color: white; }
+.bond-plot .bond-art { max-width: 19rem; margin: auto; }
+.bond-spread { font: 600 1.18rem var(--bond-display); margin-top: .32rem; }
+.bond-chart input { accent-color: #6cf8d1; }
+
+/* Wallet and tax envelope */
+.bond-tax { background: linear-gradient(160deg,#fff1c7,#ffdda9); }
+.bond-accounts { gap: 1rem; padding-block: 1.6rem .8rem; }
+.bond-wallet,.bond-envelope { flex: 1; font: 500 1rem var(--bond-display); border-radius: .65rem; }
+.bond-wallet { background: #0c574f; position: relative; padding: .4rem; color: white; box-shadow: 0 4px #06433a; transform: rotate(-3deg); }
+.bond-pocket { position: relative; border-radius: .5rem; border: 1.5px dashed #c2f5de; padding: .7rem 0; background: #087b67; }
+.bond-cash { position: absolute; top: -1.15rem; left: 12%; width: 78%; height: 2.3rem; background: #b1e7a1; border: 4px double #45894a; transform: rotate(6deg); box-shadow: -5px 6px #8ab883; }
+.bond-envelope { position: relative; background: #fffef7; border: 2px solid #edb456; box-shadow: 0 4px #d59f5d; padding: 1.65rem 0 .7rem; transform: rotate(3deg); }
+.bond-envelope::before { content: ""; position: absolute; inset: 0 0 auto; height: 1.4rem; background: #ffe3a7; clip-path: polygon(0 0,100% 0,50% 100%); }
+.bond-meter { overflow: hidden; height: .6rem; border-radius: 1rem; background: #ba8b442e; }
+.bond-meter-fill { height: 100%; background: #c65025; }
+.bond-tax-rate { font: 560 1.1rem var(--bond-display); margin: .4rem 0 .75rem; }
+@container (max-width: 18rem) {
+  .bond-scene { font-size: .92rem; }
+  .bond-scene h4 { font-size: 1.35rem; }
+  .bond-btn,.bond-lot { font-size: .95rem; }
+  .bond-counter .bond-key { padding-inline: .15rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bond-left, .bond-see .bond-right { transition: bottom .2s ease; }
+  .bond-meter-fill { transition: width .16s ease; }
+  .bond-plate svg,.bond-mine,.bond-bundle { animation: bond-pop .2s ease both; }
+  @keyframes bond-pop { from { transform: translateY(-3px); opacity: .7; } }
+}
