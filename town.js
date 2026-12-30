@@ -17,16 +17,17 @@
     if (s.done) return finished(s);
     if (s.kind === "resume") {
       var x = exam.now, n = x.picks.filter(function (p) { return p !== null; }).length;
-      return ["exam.html", "clock", "Finish your practice exam", n + " of " + x.items.length + " answered"];
+      return ["exam.html", "clock", x.mini ? "Finish your mini exam" : "Finish your practice exam", n + " of " + x.items.length + " answered"];
     }
     if (s.kind === "review") {
-      var q = Math.min(s.n, 12);
-      return ["review.html#go", "review", q ? "Review " + many(q, "question") : "Daily review", s.n > q ? q + " of the " + s.n + " that are due" : q ? "About " + many(Math.max(1, Math.ceil(q / 2)), "minute") : "All caught up"];
+      var q = s.mix.keys.length, t = s.mix.totals;
+      var mix = [t.missed && t.missed + " missed", t.guesses && t.guesses + " guessed", t.recall && t.recall + " to recall", t.apply && t.apply + " new"].filter(Boolean);
+      return ["review.html#go", "review", "Today’s training · " + many(q, "question"), mix.join(" · ")];
     }
     if (s.kind === "lesson") return [SIE.link(s.id), "play", LESSONS[s.id].title, s.of > 1 ? "Lesson " + (s.have + 1) + " of " + s.of + " for today" : "Stop " + (order.indexOf(s.id) + 1) + ": a short video and 5 questions"];
     if (s.kind === "numbers") return ["numbers.html#go", "numbers", "Drill the numbers", "Ten limits, percentages and deadlines"];
     if (s.kind === "finra") return ["progress.html#ready", "exam", "Take FINRA's own practice test", "75 questions, free, on finra.org"];
-    if (s.kind === "examday") return ["numbers.html", "star", "It's exam day. Good luck!", "Bring your ID, arrive early, and answer every question"];
+    if (s.kind === "examday") return ["numbers.html#quick", "star", "It's exam day. Good luck!", "Bring your ID, arrive early, and answer every question"];
     if (s.kind === "exam") return ["exam.html", "exam", "Take a practice exam", "75 questions in 105 minutes"];
     if (s.kind === "weak") return ["review.html?focus=" + s.id, "alert", "Practice: " + LESSONS[s.id].title, "You missed " + s.missed + " of " + s.of];
     return ["games.html?play=" + s.game, "games", GAME[s.game][0], GAME[s.game][1]];

@@ -3,12 +3,12 @@
 Object.assign(window.READINGS, {
   "bond-yields": {
     title: "How can a 5% bond yield 5.6%?",
-    lead: "Zoe pays **$900** for a ten-year bond. The issuer bases interest on its **$1,000 face value**, also called par.",
+    lead: "Zoe’s ten-year bond **trades at 90**. A corporate bond quote is a percentage of face value, also called par. With **$1,000 par**, Zoe pays 90% × $1,000 = **$900**.",
     visual: "coupon",
     columns: ["Yield", "Calculation", "Rate"],
     rows: [["Coupon rate", "$50 ÷ $1,000 par", "5%"], ["Current yield", "$50 ÷ $900 price", "≈ 5.6%"]],
-    insight: "Paying less for the same $50 raises your **current yield**. Divide annual interest by the current market price.",
-    prompt: "If the price rises to $1,100, will the issuer pay more interest?",
+    insight: "“Trades at 110” means $1,100 on this bond. The issuer still pays **$50 a year**. To find **current yield**, divide annual interest by the market price.",
+    prompt: "At a quote of 110, what happens to the payment and current yield?",
     answer: "**It still pays $50.** The fixed coupon stays at 5%. Current yield falls to about 4.5% because $50 ÷ $1,100 is smaller.",
     covered: [0, 1, 2, 3],
     sections: [
@@ -215,7 +215,7 @@ Object.assign(window.READINGS, {
     answer: "**A $500 gain.** Covering means buying the shares back. You received $4,000 and spent $3,500 to replace them.",
     covered: [0, 1],
     beforePractice: 1,
-    sections: [["Where do the borrowed shares come from?", 2], ["What happens to dividends while you’re short?", 3]]
+    sections: [["Where do the borrowed shares come from?", 2, "Regulation T generally requires a 50% initial deposit on a short sale. If rising prices force short sellers to buy back shares, their purchases can drive the price still higher. That’s a **short squeeze**."], ["What happens to dividends while you’re short?", 3]]
   },
   "settlement": {
     title: "When do the securities and money change hands?",
@@ -266,7 +266,7 @@ Object.assign(window.READINGS, {
     prompt: "A customer wants a margin loan but refuses to lend shares to short sellers. Which form can they leave unsigned?",
     answer: "**Loan consent.** The customer can still sign the two required agreements to borrow against the shares.",
     covered: [0, 1],
-    sections: [["Who owns shares in street name?", 2], ["How are shares recorded, transferred and pledged?", 3]]
+    sections: [["Who owns shares in street name?", 2, "The firm can transfer shares electronically at settlement without waiting for the customer to sign and deliver a certificate. The customer keeps the economic benefits."], ["How are shares recorded, transferred and pledged?", 3, "Lending **fully paid shares** from a cash account requires a separate written securities lending agreement and collateral. Ordinary margin loan consent does not authorize this."]]
   },
   "short-margin": {
     title: "Why does a rising price reduce short equity?",

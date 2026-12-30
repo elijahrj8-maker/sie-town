@@ -112,8 +112,9 @@
     if (!more.points.length) return null;
     var blocks = hasExample && more.points[0] === original ? [] : [el("h2", {}, "Go deeper")];
     if (!reading && !hasExample) blocks.push(el("p", { class: "muted" }, "Details and examples. The exam asks about this too."));
-    more.points.forEach(function (p) {
+    more.points.forEach(function (p, i) {
       var block = point(p);
+      block.id = "d" + i;
       if (hasExample && p === original) {
         practice = activity(block);
         blocks.push(practice, ...later);
@@ -156,7 +157,11 @@
       ].concat(L.summary.map(function (p) { return el("p", {}, rich(p)); }), [hook(), deeper([])]);
     }
     var view = window.lessonReading;
-    var sections = reading.sections.map(function (parts) { return view.section(parts, L.summary, rich); });
+    var sections = reading.sections.map(function (parts, i) {
+      var node = view.section(parts, L.summary, rich);
+      node.id = "s" + i;
+      return node;
+    });
     // Optional side topics can follow practice. Keep all notes if practice is unavailable.
     var later = hasExample && reading.beforePractice != null ? sections.splice(reading.beforePractice) : [];
     var blocks = [view.opening(reading)];
@@ -309,11 +314,23 @@
     el("nav", { class: "wrap ends", "aria-label": "Lessons" }, [prev ? el("a", { href: SIE.link(prev) }, [el("small", {}, "Previous stop"), LESSONS[prev].title]) : el("span"),
       next ? el("a", { href: SIE.link(next) }, [el("small", {}, "Next stop"), LESSONS[next].title]) : el("a", { href: "exam.html" }, [el("small", {}, "You've reached the end"), "Take a practice exam"])]));
   if (SIE.bests()[id] >= SIE.PASS) allDone();
-  if (location.hash === "#read" || (hasExample && location.hash === "#example")) {
+  var hash = location.hash.slice(1);
+  var target = hash === "read" ? notes.querySelector("#short") : hash === "example" && hasExample ? practice :
+    /^[sd]\d+$/.test(hash) ? notes.querySelector("#" + hash) : null;
+  if (target) {
     step("read");
     mode("reading");
     lookBack();
-    visit(location.hash === "#read" ? notes.querySelector("#short") : practice);
+    target.tabIndex = -1;
+    var question = SIE.param("exam");
+    if (/^[1-9]\d?$/.test(question)) {
+      var view = SIE.param("view") === "mini" ? "mini" : "results", filter = SIE.param("filter");
+      var suffix = /^[012]$/.test(filter) ? "-" + filter : "";
+      var backToExam = el("a", { href: "exam.html#" + view + "-" + question + suffix, class: "exam-back" },
+        "← Back to exam review · Question " + question);
+      target.before(backToExam);
+      visit(backToExam);
+    } else visit(target);
   } else if (typeof SIE.bests()[id] === "number" || L.quiz.some(function (_, i) { return SIE.state().a[id + ":" + i]; })) {      // been here before. A game question on the topic doesn't count
     ready();
     step(null);

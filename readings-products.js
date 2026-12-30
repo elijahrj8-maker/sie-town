@@ -22,7 +22,7 @@ Object.assign(window.READINGS, {
   },
   "yield-to-worst": {
     title: "What if the bond ends early?",
-    lead: "You pay **$1,080** for a 6% bond that repays **$1,000**. The issuer can call it once, in year 3. Compare the quoted yields for an early call and for holding to maturity, assuming no default.",
+    lead: "You pay **$1,080** for a 6% bond that repays **$1,000**. The issuer can call it once, in year 3. **Call protection** prevents an earlier call. Compare the quoted yields for an early call and for holding to maturity, assuming no default.",
     columns: ["Possible ending", "Annual yield"],
     rows: [
       ["Call in year 3", "Yield to call ≈ **3.2%**"],
@@ -72,7 +72,7 @@ Object.assign(window.READINGS, {
     covered: [0],
     sections: [
       ["Which Treasuries adjust for inflation or pay only at maturity?", 1],
-      ["Who taxes the interest?", 2],
+      ["Who taxes the interest?", 2, "In a taxable account, a long-term zero-coupon bond issued at a discount can create **phantom income**. Part of the original issue discount generally counts as taxable interest each year even without a coupon payment. This applies to corporate zeros as well as Treasury STRIPS."],
       ["Which housing securities have federal backing?", 3]
     ]
   },
@@ -125,8 +125,8 @@ Object.assign(window.READINGS, {
     answer: "**Yes.** The corporate bond leaves 6% × 0.68 = 4.08% after federal tax. That edges out 4%.",
     covered: [0, 1],
     sections: [
-      ["What backs the promise to repay?", 2],
-      ["What else should a muni buyer check?", 3]
+      ["What backs the promise to repay?", 2, "A **tax anticipation note (TAN)** bridges a short-term cash gap until the issuer collects taxes. A **bond anticipation note (BAN)** is repaid from a future bond sale."],
+      ["What else should a muni buyer check?", 3, "In a **traditional IRA**, interest already grows tax deferred. The usual federal exemption on municipal interest adds little there. Profits on sales in a taxable account can still trigger capital gains tax."]
     ]
   },
   "more-munis": {
@@ -292,7 +292,7 @@ Object.assign(window.READINGS, {
     covered: [1],
     sections: [
       ["How much income must a REIT distribute?", 0],
-      ["Why can a hedge fund tie up your money?", 2],
+      ["Why can a hedge fund tie up your money?", 2, "A common U.S. hedge fund structure is a **limited partnership**. The general partner directs the fund. Investors participate as limited partners."],
       ["How does private equity earn a return?", 3]
     ]
   },

@@ -25,6 +25,16 @@ To test locally, run `python3 -m http.server 3000` from this folder and open `/l
 
 `examples.js` renders the controls. The three `examples-*.js` files associate a lesson ID with a heading in `deeper.js`. The heading determines where practice appears in the reading. Set `topic` for the shortcut, `bridge` for a short introduction and `review` to the zero-based positions of related questions in that lesson’s `quiz` array. Check those positions when editing the quiz. Display order can vary. Each activity has a `sceneView` in its definition or a matching call to `registerScene` in `scenes-market.js` or `scenes-studio.js`. Removing an entry restores the original reading for that lesson. If you regenerate the site from the separate studio project, carry over the changes to the generated pages and reading content.
 
+## Exams and review
+
+**Exam** draws 75 questions in 105 minutes across the four SIE sections (12, 33, 23 and 7 questions). The 998-question pool includes the three sets in SIE Town’s 225-question PDF. Questions are mixed across sets. A fresh profile gets 13 full exams before a repeat. The real SIE also includes five unscored questions.
+
+**Mini exams** draw 10 or 20 questions from 245 practice items. They contribute to study history and leave the full-exam average and unseen exam pool unchanged. Marking a guess is independent of flagging a question to revisit during the test. Correct guesses earn the point and return for review the next day.
+
+**Review** offers up to 12 questions per round. It aims for four recent misses, three correct guesses, three due reviews and two new applications, filling gaps with other due work and questions from started topics. On a full exam, **Try another question** records practice without altering the original score. **Progress** shows first attempts and recall after a week alongside stats from the last two full exams. Older saves keep their scores. New metrics are collected going forward.
+
+Keep the saved keys stable when editing. Append to each lesson in `exam-questions.js` (full exam keys such as `bond-yields:x0`) or `applications.js` (practice keys such as `bond-yields:p0`). In `exam-guide.js`, explanations follow the three incorrect choices in source order. Reading and practice targets refer to the teaching lesson, specified by `see` if different. Use `read` for its opening, `s0` for its first reading section or `d0` for its first detailed note. Check those references after moving content. Carry these additions into any external studio rebuild. Run `node --test` to check scoring, references, saved data and scheduling. Run `python3 tests/exam_flow.py` with Playwright and Chromium for the phone walkthrough.
+
 ## Credits
 
 - Characters use Roblox avatar items, which belong to Roblox and their creators.

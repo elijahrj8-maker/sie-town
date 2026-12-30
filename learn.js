@@ -1,10 +1,10 @@
 // How the site remembers answers, finds weak spots and plans reviews. Only the rules live here, no page code.
-// Tested by studio/test_learn.js. Every question has a key: "lesson:0" quiz, "lesson:x0" exam-only, "lesson:t0" key term, "lesson:f0" trading floor, "lesson:n0" number card, "lesson:s0" sorting card, "lesson:r0" inbox message.
+// Tested by studio/test_learn.js. Every question has a key: "lesson:0" quiz, "lesson:x0" exam-only, "lesson:p0" application, "lesson:t0" key term, "lesson:f0" trading floor, "lesson:n0" number card, "lesson:s0" sorting card, "lesson:r0" inbox message.
 window.LEARN = (function () {
   "use strict";
   var KEY = "sie-learn-v1", DAY = 86400000;
-  var GAPS = [1, 3, 7, 16, 35, 80];                  // days until a question comes back, longer after each right answer
-  var KEEP = 6, REVIEW = 12, LIGHT = 8, PRACTICE = 8, PASS = 4, DRILL = 10;
+  var GAPS = [1, 3, 7, 14, 35, 80];                  // days until a question comes back, longer after each right answer
+  var KEEP = 6, REVIEW = 12, PRACTICE = 8, PASS = 4, DRILL = 10;
   var GOAL = 85, REPEATS = 90, PART = 70, OFFICIAL = 60;                 // ready: an exam score, one with many repeated questions, each section, and right answers out of 75 on FINRA's own test
   var LESSON = 12, WARMUP = 10, EXAM_DAY = 130, OFFICIAL_DAY = 120, FIX = 30, LIGHT_DAY = 20;                 // minutes in the study plan, for a beginner who takes their time
   var GAMES = ["sort", "match", "mail", "lab", "desk", "floor", "math", "boss"];
@@ -22,12 +22,13 @@ window.LEARN = (function () {
 
   // ---------------------------------------------------------------- finding questions
   function split(key) {
-    var m = /^(.+):([xtfnsr]?)(\d+)$/.exec(key);
+    var m = /^(.+):([xptfnsr]?)(\d+)$/.exec(key);
     return m && has(LESSONS, m[1]) ? { id: m[1], kind: m[2], n: Number(m[3]) } : null;
   }
   function shelf(id, kind) {
     var L = LESSONS[id];
     if (kind === "x") return (window.EXAM_ONLY || {})[id] || [];
+    if (kind === "p") return (window.APPLICATIONS || {})[id] || [];
     if (kind === "f") return (window.FLOOR || {})[id] || [];
     if (kind === "n") return (window.NUMBERS || {})[id] || [];
     if (kind === "s" || kind === "r") return rounds(kind, id);
@@ -44,7 +45,7 @@ window.LEARN = (function () {
     return q && q.see && has(LESSONS, q.see) ? q.see : p.id;
   }
   function items(id) {                               // everything you can practise in a lesson; new exam questions stay secret
-    return ["", "t", "f", "n"].reduce(function (all, kind) { return all.concat(shelf(id, kind).map(function (_, k) { return id + ":" + kind + k; })); }, []);
+    return ["", "p", "t", "f", "n"].reduce(function (all, kind) { return all.concat(shelf(id, kind).map(function (_, k) { return id + ":" + kind + k; })); }, []);
   }
   function shuffled(q, rnd) {
     var o = shuffle(q.a.map(function (_, i) { return i; }), rnd).sort(function (a, b) { return LAST.test(q.a[a]) - LAST.test(q.a[b]); });
@@ -63,11 +64,21 @@ window.LEARN = (function () {
   // ---------------------------------------------------------------- saved answers
   // a = { key: [last few answers, day of the last one, step in GAPS, day it is due] }; answers: 1 right, 0 wrong, r right again on the day of a miss, k said they knew it and m said not yet (definition cards)
   function tidy(x) {
-    var st = { a: {}, days: [], exam: 0, stars: {}, first: {}, did: {}, games: {}, plan: null, official: null };
+    var st = { a: {}, guesses: {}, follow: {}, metrics: { first: [0, 0], week: [0, 0] }, days: [], exam: 0, stars: {}, first: {}, did: {}, games: {}, plan: null, official: null };
     if (!plain(x)) return st;
     Object.keys(plain(x.a) ? x.a : {}).forEach(function (k) {
       var r = x.a[k];
       if (Array.isArray(r) && /^[01rkm]{1,9}$/.test(r[0]) && r.length === 4 && r.slice(1).every(Number.isInteger) && r[2] >= 0 && r[2] < GAPS.length && raw(k)) st.a[k] = r;
+    });
+    Object.keys(plain(x.guesses) ? x.guesses : {}).forEach(function (k) {
+      if (st.a[k] && x.guesses[k] === true) st.guesses[k] = true;
+    });
+    Object.keys(plain(x.follow) ? x.follow : {}).forEach(function (k) {
+      if (Number.isInteger(x.follow[k]) && /^[^:]+:[pntf]?\d+$/.test(k) && raw(k)) st.follow[k] = x.follow[k];
+    });
+    Object.keys(st.metrics).forEach(function (kind) {
+      var pair = x.metrics && x.metrics[kind];
+      if (Array.isArray(pair) && pair.length === 2 && pair.every(Number.isSafeInteger) && pair[0] >= 0 && pair[0] <= pair[1]) st.metrics[kind] = pair;
     });
     if (Array.isArray(x.days)) st.days = x.days.filter(Number.isInteger);
     if (x.exam > 0) st.exam = x.exam;
@@ -84,9 +95,26 @@ window.LEARN = (function () {
 
   function wrong(st, key) { return !!st.a[key] && /[0m]$/.test(st.a[key][0]); }             // missed the last time they saw it
   function proof(hist) { return hist.replace(/[km]/g, ""); }                                // only real answers say how well a topic is known
-  function answer(st, key, right, now, self) {         // self = they marked themselves, so it sets the next review but proves nothing
+  function answer(st, key, right, now, self, guessed) {         // self = they marked themselves, so it sets the next review but proves nothing
     if (!split(key)) return;
     var t = day(now), r = st.a[key], id = teaches(key);
+    // Count one first attempt per question and only real answers after a week away.
+    // A self-rating on a card is not a first attempt. A correct exam guess is.
+    if (!self && counts(key)) {
+      var first = !r || (!proof(r[0]) && !st.guesses[key]);
+      var metric = first ? st.metrics.first : !guessed && t - r[1] >= 7 && proof(r[0]) ? st.metrics.week : null;
+      if (metric) { metric[1]++; if (right) metric[0]++; }
+    }
+    if (!self) {
+      delete st.follow[key];
+      if (right && guessed) {
+        // Credit stays on the exam. A guessed answer alone earns no mastery.
+        st.guesses[key] = true;
+        st.a[key] = [((r ? proof(r[0]) : "") + "k").slice(-KEEP), t, 1, t + 1];
+        return;
+      }
+      delete st.guesses[key];
+    }
     if (!r) st.a[key] = right ? [self ? "k" : "1", t, 3, t + GAPS[2]] : [self ? "m" : "0", t, 0, t];
     else {
       var missed = wrong(st, key), today = r[1] === t, news = !self && /[km]$/.test(r[0]);  // news: a real answer after only marking themselves
@@ -102,15 +130,28 @@ window.LEARN = (function () {
     if (earned > (st.stars[id] || 0) && know(st, {}, id, now).level === "strong") st.stars[id] = earned;
   }
 
+  function recordAnswers(st, x, at) {
+    x.items.forEach(function (it, i) {
+      var key = it[0] + ":" + it[1], q = raw(key);
+      if (!q) return;
+      var right = x.picks[i] === q.c, guess = !!(x.guesses && x.guesses[i]);
+      answer(st, key, right, at, false, guess);
+      // One related application per topic, without drawing from future exams.
+      var guide = (window.EXAM_GUIDE || {})[key];
+      if (guide && (!right || guess)) {
+        var practiceKey = teaches(key) + ":" + guide.practice;
+        var prior = st.a[practiceKey];
+        if (raw(practiceKey) && (!prior || !proof(prior[0])) && !st.guesses[practiceKey] && !st.follow[practiceKey]) st.follow[practiceKey] = day(at) + 1;
+      }
+    });
+  }
+
   // Adds the last finished practice exam, unless it has been counted already.
   function count(st, exam) {
     try {
       var at = exam.past[0].at, x = exam.last.exam;
       if (!(at > st.exam)) return false;
-      x.items.forEach(function (it, i) {
-        var key = it[0] + ":" + it[1], q = raw(key);
-        if (q) answer(st, key, x.picks[i] === q.c, at);
-      });
+      recordAnswers(st, x, at);
       st.exam = at;
       mark(st, day(at));
       return true;
@@ -164,7 +205,13 @@ window.LEARN = (function () {
 
   // ---------------------------------------------------------------- what to practise
   function urgency(st) { return function (a, b) { return wrong(st, b) - wrong(st, a) || st.a[a][3] - st.a[b][3]; }; }
-  function due(st, now) { var t = day(now); return Object.keys(st.a).filter(function (k) { return st.a[k][3] <= t; }).sort(urgency(st)); }
+  function due(st, now) {
+    var t = day(now);
+    // Flipping a definition card can set a later date, but only an answer
+    // to a question completes the scheduled check. Queue each key once.
+    return Object.keys(st.a).filter(function (k) { return st.a[k][3] <= t; }).sort(urgency(st))
+      .concat(Object.keys(st.follow).filter(function (k) { return st.follow[k] <= t && (!st.a[k] || st.a[k][3] > t); }));
+  }
   function mix(keys, rnd) {                          // never the same lesson twice in a row, if that can be helped
     var g = {}, out = [], last = null;
     shuffle(keys.slice(), rnd).forEach(function (k) { var id = split(k).id; (g[id] = g[id] || []).push(k); });
@@ -176,17 +223,45 @@ window.LEARN = (function () {
     }
     return out;
   }
-  function review(st, bests, now, rnd) {
-    var got = shuffle(due(st, now), rnd).sort(urgency(st)).slice(0, REVIEW), g = byLesson(st);
-    var started = order().filter(function (id) { return g[id] || typeof bests[id] === "number"; })
-      .map(function (id) { return { score: rate(st, bests, id, g[id], now).score, left: shuffle(items(id).filter(function (k) { return !st.a[k]; }), rnd) }; })
-      .sort(function (a, b) { return a.score - b.score; });
-    for (var more = true; got.length < LIGHT && more;) {
-      more = false;
-      started.forEach(function (s) { if (s.left.length && got.length < LIGHT) { got.push(s.left.pop()); more = true; } });
+  // Reserve space for different kinds of recall. Refill unused slots from
+  // other due work, then unseen lesson questions. Never reveal an unused exam item.
+  function training(st, bests, now, rnd) {
+    var buckets = { missed: [], guesses: [], recall: [], apply: [] }, g = byLesson(st);
+    due(st, now).forEach(function (k) {
+      buckets[st.guesses[k] ? "guesses" : wrong(st, k) ? "missed" : st.follow[k] ? "apply" : "recall"].push(k);
+    });
+    var selected = [], totals = { missed: 0, guesses: 0, recall: 0, apply: 0 };
+    function take(name, n) {
+      var list = buckets[name].splice(0, Math.min(n, REVIEW - selected.length));
+      totals[name] += list.length;
+      selected.push.apply(selected, list);
     }
-    return mix(got, rnd);
+    var topics = order().filter(function (id) { return g[id] || typeof bests[id] === "number"; })
+      .map(function (id) {
+        var left = items(id).filter(function (k) { return !st.a[k] && !st.follow[k]; });
+        shuffle(left, rnd).sort(function (a, b) { return Number(split(a).kind === "p") - Number(split(b).kind === "p"); });
+        return { score: rate(st, bests, id, g[id], now).score, left: left };
+      }).sort(function (a, b) { return a.score - b.score; });
+    function fresh(limit) {
+      for (var more = true; selected.length < limit && more;) {
+        more = false;
+        topics.forEach(function (topic) {
+          if (topic.left.length && selected.length < limit) {
+            selected.push(topic.left.pop()); totals.apply++; more = true;
+          }
+        });
+      }
+    }
+    take("missed", 4);
+    take("guesses", 3);
+    take("recall", 3);
+    take("apply", 2);
+    fresh(selected.length + 2 - totals.apply);
+    Object.keys(buckets).forEach(function (name) { take(name, REVIEW); });
+    fresh(REVIEW);
+    return { keys: mix(selected, rnd), totals: totals };
   }
+  function review(st, bests, now, rnd) { return training(st, bests, now, rnd).keys; }
   function practice(st, ids, rnd) {                  // one lesson: what you missed first. Several lessons: some of each, mixed.
     var list = [].concat(ids), g = byLesson(st), each = list.length > 1 ? Math.max(2, Math.floor(REVIEW / list.length)) : PRACTICE;
     var sets = list.map(function (id) {
@@ -293,7 +368,8 @@ window.LEARN = (function () {
     if (on && on.today) return [{ kind: "examday", done: false }];
     var mine = on ? on.lessons.filter(function (x) { return !(bests[x] >= PASS); }) : [], w = weak(st, bests, now).filter(function (k) { return k.id !== (mine[0] || id); })[0];
     if (exam && exam.now) out.push({ kind: "resume", done: false });
-    if (n || d.review) out.push({ kind: "review", n: n, done: !!d.review });
+    var daily = training(st, bests, now, Math.random);
+    if (daily.keys.length || d.review) out.push({ kind: "review", n: n, mix: daily, done: !!d.review });
     if (!on) out.push(id ? { kind: "lesson", id: id, done: !!d.lesson } : { kind: "exam", done: !!d.exam });
     else if (on.lessons.length) out.push({ kind: "lesson", id: mine[0] || id, have: on.lessons.length - mine.length, of: on.lessons.length, done: !mine.length });
     else if (on.exam) out.push({ kind: "exam", done: !!d.exam });
@@ -303,7 +379,10 @@ window.LEARN = (function () {
     return out;
   }
 
-  function tally(st) { var all = Object.keys(st.a).filter(function (k) { return counts(k) && proof(st.a[k][0]); }); return { asked: all.length, right: all.filter(function (k) { return proof(st.a[k][0]).slice(-1) !== "0"; }).length }; }
+  function tally(st) {
+    var all = Object.keys(st.a).filter(function (k) { return counts(k) && (st.guesses[k] || proof(st.a[k][0])); });
+    return { asked: all.length, right: all.filter(function (k) { return st.guesses[k] || proof(st.a[k][0]).slice(-1) !== "0"; }).length };
+  }
 
   // Five signs that someone is ready for the real exam. Passing is 70%, but these aren't the real questions, so aim well above it.
   function split4(p) { return Array.isArray(p.parts) && p.parts.length === 4 && p.parts.every(function (x) { return Array.isArray(x) && Number.isInteger(x[0]) && x[1] > 0; }); }
@@ -330,7 +409,7 @@ window.LEARN = (function () {
   function exams(x) {
     var e = plain(x) ? x : {}, now = plain(e.now) && Array.isArray(e.now.items) && Array.isArray(e.now.picks) ? e.now : null;
     var past = (Array.isArray(e.past) ? e.past : []).filter(function (p) { return plain(p) && p.at > 0 && [p.at, p.percent, p.right, p.minutes].every(function (n) { return typeof n === "number" && n >= 0; }); });
-    return { now: now, last: plain(e.last) ? e.last : null, seen: plain(e.seen) ? e.seen : {}, past: past };
+    return { now: now, last: plain(e.last) ? e.last : null, lastMini: plain(e.lastMini) ? e.lastMini : null, seen: plain(e.seen) ? e.seen : {}, past: past };
   }
 
   // ---------------------------------------------------------------- a copy to move to another browser
@@ -361,6 +440,6 @@ window.LEARN = (function () {
   }
   function saved() { return kept; }
 
-  return { KEY: KEY, PASS: PASS, GOAL: GOAL, REPEATS: REPEATS, PART: PART, OFFICIAL: OFFICIAL, GAMES: GAMES, day: day, order: order, shuffle: shuffle, items: items, question: question, shuffled: shuffled, tidy: tidy, answer: answer, wrong: wrong, count: count, level: level, know: know, weak: weak,
-    sections: sections, due: due, review: review, lookback: lookback, practice: practice, drill: drill, deck: deck, term: term, aim: aim, schedule: schedule, settle: settle, agenda: agenda, official: official, did: did, streak: streak, stars: stars, next: next, today: today, tally: tally, ready: ready, exams: exams, pack: pack, unpack: unpack, load: load, change: change, saved: saved };
+  return { KEY: KEY, PASS: PASS, GOAL: GOAL, REPEATS: REPEATS, PART: PART, OFFICIAL: OFFICIAL, GAMES: GAMES, day: day, order: order, shuffle: shuffle, items: items, question: question, shuffled: shuffled, tidy: tidy, answer: answer, wrong: wrong, recordAnswers: recordAnswers, count: count, level: level, know: know, weak: weak,
+    sections: sections, due: due, training: training, review: review, lookback: lookback, practice: practice, drill: drill, deck: deck, term: term, aim: aim, schedule: schedule, settle: settle, agenda: agenda, official: official, did: did, streak: streak, stars: stars, next: next, today: today, tally: tally, ready: ready, exams: exams, pack: pack, unpack: unpack, load: load, change: change, saved: saved };
 })();

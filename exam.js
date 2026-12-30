@@ -6,10 +6,14 @@ window.EXAM = (function () {
   var LAST = /^(both|neither|(all|none) of (these|the above))$/i;
 
   function key(it) { return it[0] + ":" + it[1]; }
-  // A question is [lesson, number]: "x0", "x1"... are exam-only questions. Older saved exams also have 0 to 4, from the lesson's quiz.
+  // x = full exam, p = shared practice and mini exams, integers = legacy quizzes.
+  var SHORT = { 10: [2, 4, 3, 1], 20: [3, 9, 6, 2] };
   function extra(id) { return (window.EXAM_ONLY || {})[id] || []; }
-  function isNew(it) { return typeof it[1] === "string"; }
-  function ask(it) { return isNew(it) ? extra(it[0])[Number(it[1].slice(1))] : LESSONS[it[0]].quiz[it[1]]; }
+  function ask(it) {
+    if (typeof it[1] === "number") return LESSONS[it[0]].quiz[it[1]];
+    var bank = it[1][0] === "p" ? APPLICATIONS[it[0]] : extra(it[0]);
+    return bank[Number(it[1].slice(1))];
+  }
   function shuffle(list, rnd) {
     for (var i = list.length - 1; i > 0; i--) { var k = Math.floor(rnd() * (i + 1)), t = list[i]; list[i] = list[k]; list[k] = t; }
     return list;
@@ -18,17 +22,23 @@ window.EXAM = (function () {
   function pool() { return SECTIONS.reduce(function (all, s) { return all.concat.apply(all, s.lessons.map(questionsOf)); }, []); }
 
   // One question at a time: an unseen one if any is left, from the lesson used least in this exam, then the one with the most unseen questions.
-  function draw(seen, rnd) {
+  function draw(seen, rnd, size) {
+    var mix = SHORT[size];
+    function questions(id) {
+      if (!mix) return questionsOf(id);
+      return (APPLICATIONS[id] || []).map(function (_, i) { return [id, "p" + i]; });
+    }
     function times(it) { return seen[key(it)] || 0; }
     var all = [];
-    SECTIONS.forEach(function (s) {
-      var groups = shuffle(s.lessons.map(function (id) { return count({ taken: 0, list: shuffle(questionsOf(id), rnd).sort(function (a, b) { return times(a) - times(b); }) }); }), rnd);
+    SECTIONS.forEach(function (s, index) {
+      var countNeeded = mix ? mix[index] : s.count;
+      var groups = shuffle(s.lessons.map(function (id) { return count({ taken: 0, list: shuffle(questions(id), rnd).sort(function (a, b) { return times(a) - times(b); }) }); }), rnd);
       function count(g) {                                                      // best: how often its least-used question has come up. fresh: how many are like that
         g.best = g.list.length ? times(g.list[0]) : Infinity;
         g.fresh = g.list.filter(function (it) { return times(it) === g.best; }).length;
         return g;
       }
-      for (var n = 0; n < s.count; n++) {
+      for (var n = 0; n < countNeeded; n++) {
         groups.sort(function (a, b) { return (a.best === b.best ? 0 : a.best - b.best) || a.taken - b.taken || b.fresh - a.fresh; });
         all.push(groups[0].list.shift());
         groups[0].taken += 1;
@@ -57,15 +67,29 @@ window.EXAM = (function () {
   }
 
   // What is kept of a finished exam: the score, right answers by section, and how many questions had come up on an earlier one
+  function guessed(x, i) { return !!(x.guesses && x.guesses[i] === true && x.picks[i] !== null); }
+
   function record(x, seen, now, minutes) {
     var g = grade(x.items, x.picks);
-    return { at: now, percent: g.percent, right: g.right, minutes: minutes, parts: g.sections.map(function (s) { return [s.right, s.total]; }), old: x.items.filter(function (it) { return seen[key(it)] > 0; }).length };
+    var freshRight = 0, freshGuesses = 0, guesses = 0, guessedRight = 0;
+    x.items.forEach(function (it, i) {
+      var correct = x.picks[i] === ask(it).c;
+      if (!seen[key(it)] && correct) freshRight++;
+      if (guessed(x, i)) {
+        guesses++;
+        if (!seen[key(it)]) freshGuesses++;
+        if (correct) guessedRight++;
+      }
+    });
+    return { freshRight: freshRight, freshGuesses: freshGuesses, guesses: guesses, guessedRight: guessedRight,
+      at: now, percent: g.percent, right: g.right, minutes: minutes, parts: g.sections.map(function (s) { return [s.right, s.total]; }), old: x.items.filter(function (it) { return seen[key(it)] > 0; }).length };
   }
 
   // The clock: "end" is when time runs out; while paused it is null and "left" holds the time.
-  function start(seen, rnd, now) {
-    var items = draw(seen, rnd);
-    return { items: items, picks: items.map(function () { return null; }), marks: items.map(function () { return false; }), at: 0, left: MINUTES * 60000, end: now + MINUTES * 60000 };
+  function minutesFor(size) { return SHORT[size] ? Math.round(size * MINUTES / 75) : MINUTES; }
+  function start(seen, rnd, now, size) {
+    var items = draw(seen, rnd, size), duration = minutesFor(size) * 60000;
+    return { mini: !!SHORT[size], items: items, guesses: items.map(function () { return false; }), picks: items.map(function () { return null; }), marks: items.map(function () { return false; }), at: 0, left: duration, end: now + duration };
   }
   function left(x, now) { return x.end === null ? x.left : Math.max(0, x.end - now); }
   function pause(x, now) { x.left = left(x, now); x.end = null; }
@@ -83,7 +107,7 @@ window.EXAM = (function () {
         x.items.every(function (it) { return ask(it).a.length === it[2].length; });
     } catch (e) { return false; }
   }
-  return { MINUTES: MINUTES, PASS: PASS, key: key, ask: ask, pool: pool, draw: draw, grade: grade, record: record, start: start, left: left, pause: pause, resume: resume, slept: slept, usable: usable };
+  return { MINUTES: MINUTES, minutesFor: minutesFor, PASS: PASS, guessed: guessed, key: key, ask: ask, pool: pool, draw: draw, grade: grade, record: record, start: start, left: left, pause: pause, resume: resume, slept: slept, usable: usable };
 })();
 
 (function () {
@@ -95,7 +119,8 @@ window.EXAM = (function () {
 
   function load() {
     var d = SIE.exam();
-    return { now: EXAM.usable(d.now) ? d.now : null, last: d.last && EXAM.usable(d.last.exam) ? d.last : null, seen: d.seen, past: d.past };
+    return { now: EXAM.usable(d.now) ? d.now : null, last: d.last && EXAM.usable(d.last.exam) ? d.last : null,
+      lastMini: d.lastMini && EXAM.usable(d.lastMini.exam) ? d.lastMini : null, seen: d.seen, past: d.past };
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); kept = true; } catch (e) { kept = false; } }
   function clock(ms) {
@@ -117,7 +142,11 @@ window.EXAM = (function () {
 
   function open() {
     clearInterval(timer);
-    if (!store.now) return store.last && location.hash === "#results" ? results(store.last) : lobby();
+    if (!store.now) {
+      var match = /^#(results|mini)(?:-\d+(?:-[012])?)?$/.exec(location.hash);
+      var lastDone = match && (match[1] === "mini" ? store.lastMini : store.last);
+      return lastDone ? results(lastDone) : lobby();
+    }
     if (store.now.end === null) return paused();
     running();
   }
@@ -126,17 +155,30 @@ window.EXAM = (function () {
 
   function lobby() {
     address("");
-    var rules = ["Skip a question or mark it for review, then come back whenever you like.", "Answers and explanations show at the end.", "If you pause or leave, the clock stops and your answers are saved in this browser.",
-      "None of these questions are in the lessons, and ten exams go by before one repeats. The real exam has different questions, plus 5 that don't count."];
+    function mini(size) {
+      var state = SIE.state(), seen = {};
+      Object.keys(state.a).forEach(function (k) { seen[k] = 1; });
+      store.now = EXAM.start(seen, Math.random, Date.now(), size);
+      save();
+      running();
+    }
+    var rules = ["Skip or flag questions. Pause any time to save your place in this browser.",
+      "Check “I’m guessing” to practice a question again even if you get it right.",
+      "See explanations after you finish. The " + EXAM.pool().length + " questions cover 13 full exams before any repeat."];
     var kids = [el("div", { class: "wrap cols" }, [
-      el("div", { class: "desk card ready" }, [el("div", {}, [el("h2", {}, "How it works"),
+      el("div", { class: "desk card ready" }, [el("div", {}, [el("h2", {}, "Full exam · 75 questions"),
         el("ul", { class: "rules" }, rules.map(function (t) { return el("li", {}, [SIE.icon("check"), el("span", {}, t)]); })),
         el("div", { class: "row" }, [button("Start the exam", function () { store.now = EXAM.start(store.seen, Math.random, Date.now()); save(); running(); }), store.last ? button("Review your last exam", function () { results(store.last); }, "btn plain") : null])]),
         SIE.actor("principal", "point")]),
-      el("section", { class: "how", "aria-labelledby": "early" }, [el("h2", { id: "early" }, "Don't feel ready?"),
-        el("p", {}, "Take it anyway. Trying questions before you know the answers helps you learn them later."),
-        el("p", {}, "At the end you'll see your weakest topics, with a video and practice questions for each."),
-        el("p", {}, ["Want a warm-up first? ", el("a", { href: "numbers.html" }, "Go over the numbers to know"), "."])])])];
+      el("section", { class: "card short-exams", "aria-labelledby": "short-exams" }, [
+        el("h2", { id: "short-exams" }, "Mini exams"),
+        el("p", {}, "Practice all four sections with a separate set of questions. Your full exam average stays the same."),
+        el("div", { class: "mini-sizes" }, [10, 20].map(function (size) {
+          return button([SIE.icon("clock"), size + " questions · " + EXAM.minutesFor(size) + " minutes"], function () { mini(size); }, "btn plain");
+        })),
+        store.lastMini ? button("Review your last mini exam", function () { results(store.lastMini); }, "quiet") : null,
+        el("a", { href: "numbers.html#quick" }, [SIE.icon("book"), "Review formulas and rules"])
+      ])])];
     if (store.past.length) {
       var rows = store.past.map(function (p) {
         return el("tr", {}, [el("td", {}, new Date(p.at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })),
@@ -145,7 +187,7 @@ window.EXAM = (function () {
       kids.push(el("section", { class: "wrap block" }, [el("h2", {}, "Your past exams"),
         el("div", { class: "card" }, el("table", {}, [el("thead", {}, el("tr", {}, ["Date", "Score", "Result", "Time"].map(function (t) { return el("th", { scope: "col" }, t); }))), el("tbody", {}, rows)]))]));
     }
-    show("Practice exam", ["75 questions in 105 minutes, split across the four sections like the real SIE. You need " + EXAM.PASS + "% to pass."], kids);
+    show("Practice exam", ["You have 105 minutes for the full exam. Aim for " + EXAM.PASS + "% or higher to pass here. The real SIE includes 5 additional unscored questions."], kids);
   }
 
   function paused(note) {
@@ -160,13 +202,15 @@ window.EXAM = (function () {
       keep.focus();
     }
     choices();
-    show("Exam paused", [note], [el("div", { class: "wrap" }, el("div", { class: "card result" }, [SIE.actor(SIE.me(), "talk"), el("div", {}, [el("h2", {}, clock(x.left) + " left"), el("p", {}, "You've answered " + n + " of " + x.items.length + ". Everything is saved."), warning(), box])]))]);
+    show(x.mini ? "Mini exam paused" : "Exam paused", [note], [el("div", { class: "wrap" }, el("div", { class: "card result" }, [SIE.actor(SIE.me(), "talk"), el("div", {}, [el("h2", {}, clock(x.left) + " left"), el("p", {}, "You've answered " + n + " of " + x.items.length + ". Everything is saved."), warning(), box])]))]);
   }
 
   function running() {
     address("");
     document.body.classList.add("busy");
     var x = store.now, total = x.items.length;
+    // A paused exam from before confidence tracking has no guesses yet.
+    if (!Array.isArray(x.guesses) || x.guesses.length !== total) x.guesses = x.items.map(function () { return false; });
     var time = el("span", { class: "time", role: "timer", "aria-label": "Time left" }), count = el("span", {}), bar = SIE.meter(0, "Answered so far", "plain");
     var say = el("p", { class: "note", role: "status" }), where = el("p", { class: "count", role: "status" });
     var stage = el("div");
@@ -181,7 +225,7 @@ window.EXAM = (function () {
       var n = answered(x);
       count.textContent = n + " of " + total + " answered";
       bar.firstChild.style.setProperty("--to", n / total);
-      where.textContent = "Question " + (x.at + 1) + " of " + total + (x.marks[x.at] ? ", marked for review" : "");
+      where.textContent = (x.mini ? "Mini exam · Question " : "Question ") + (x.at + 1) + " of " + total + (x.marks[x.at] ? ", marked for review" : "");
       back.disabled = x.at === 0;
       next.textContent = x.at === total - 1 ? "Finish" : "Next";
       flag.textContent = x.marks[x.at] ? "Remove mark" : "Mark for review";
@@ -202,7 +246,11 @@ window.EXAM = (function () {
         picks.append(el("label", { class: "choice" }, [input, el("span", { class: "pick" }, [el("span", { class: "key", "aria-hidden": "true" }, "ABCD"[k]), el("span", { class: "text" }, q.a[c])])]));
       });
       field.append(picks);
-      stage.replaceChildren(field);
+      var guess = el("input", { type: "checkbox" });
+      guess.checked = x.guesses[i] === true;
+      guess.addEventListener("change", function () { x.guesses[i] = guess.checked; save(); });
+      stage.replaceChildren(field, el("label", { class: "tick confidence" }, [guess,
+        el("span", {}, [el("b", {}, "I’m guessing"), el("small", {}, "Review this even if I’m right.")]) ]));
       paint();
       if (focus) legend.focus({ preventScroll: true });
       if (stage.getBoundingClientRect().top < 60 || focus) scrollTo(0, 0);
@@ -230,7 +278,7 @@ window.EXAM = (function () {
     removeEventListener("keydown", typing);
     typing = function (e) {                                     // A to D or 1 to 4 picks an answer
       if (e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1 || !stage.isConnected) return;
-      var k = "abcd".indexOf(e.key.toLowerCase()), box = stage.querySelectorAll("input")[k < 0 ? "1234".indexOf(e.key) : k];
+      var k = "abcd".indexOf(e.key.toLowerCase()), box = stage.querySelectorAll("input[type=radio]")[k < 0 ? "1234".indexOf(e.key) : k];
       if (box) { box.focus(); box.click(); }
     };
     addEventListener("keydown", typing);
@@ -255,15 +303,25 @@ window.EXAM = (function () {
     clearInterval(timer);
     var x = store.now, now = Date.now(), g = EXAM.grade(x.items, x.picks);
     EXAM.pause(x, now);
-    var minutes = Math.max(1, Math.round((EXAM.MINUTES * 60000 - x.left) / 60000)), record = EXAM.record(x, store.seen, now, minutes);
-    x.items.forEach(function (it) { var k = EXAM.key(it); store.seen[k] = (store.seen[k] || 0) + 1; });
-    store.last = { exam: x, late: late, minutes: minutes };
-    store.past = [record].concat(store.past).slice(0, 20);
+    var minutes = Math.max(1, Math.round((EXAM.minutesFor(x.items.length) * 60000 - x.left) / 60000));
+    var done = { exam: x, late: late, minutes: minutes };
+    if (x.mini) {
+      store.lastMini = done;
+    } else {
+      var record = EXAM.record(x, store.seen, now, minutes);
+      x.items.forEach(function (it) { var k = EXAM.key(it); store.seen[k] = (store.seen[k] || 0) + 1; });
+      store.last = done;
+      store.past = [record].concat(store.past).slice(0, 20);
+    }
     store.now = null;
     save();
-    LEARN.change(function (st) { LEARN.count(st, store); LEARN.did(st, "exam", now); });       // every answer counts toward your weak spots
+    LEARN.change(function (st) {
+      if (x.mini) LEARN.recordAnswers(st, x, now);
+      else LEARN.count(st, store);
+      LEARN.did(st, x.mini ? "mini" : "exam", now);
+    });
     SIE.shell();
-    results(store.last);
+    results(done);
     if (g.passed) { SIE.sound("win"); SIE.confetti(); }
   }
 
@@ -282,7 +340,9 @@ window.EXAM = (function () {
   }
 
   function results(done) {
-    address("#results");                                       // so Back from a lesson returns here
+    var view = done.exam.mini ? "#mini" : "#results";
+    var target = /^#(?:results|mini)-(\d+)(?:-([012]))?$/.exec(location.hash);
+    address(target ? location.hash : view);
     var x = done.exam, g = EXAM.grade(x.items, x.picks), before = store.past[1], up = store.last === done && before ? g.percent - before.percent : 0;
     var line = el("span", { class: "line" }), main = el("div", { class: "gauge" + (g.passed ? "" : " call"), role: "img", "aria-label": g.percent + " percent. Passing is " + EXAM.PASS + "." }, [el("i"), line]);
     main.firstChild.style.width = g.percent + "%";
@@ -291,33 +351,22 @@ window.EXAM = (function () {
       var share = s.right / s.total;
       return el("li", {}, [el("span", {}, s.name), SIE.meter(share, s.name + ": " + s.right + " of " + s.total + " right", 100 * share >= EXAM.PASS ? "" : "weak"), el("span", {}, s.right + " of " + s.total)]);
     });
-    var all = el("input", { type: "checkbox" }), list = el("div", { class: "answers" });
-    function review() {
-      var pick = numbers(x, function (i) { return all.checked || x.picks[i] !== EXAM.ask(x.items[i]).c; });
-      list.replaceChildren.apply(list, pick.map(function (i) {
-        var it = x.items[i], q = EXAM.ask(it), mine = x.picks[i], id = q.see || it[0];
-        return el("article", { class: "card" }, [el("h3", {}, (i + 1) + ". " + q.q),
-          el("ul", {}, it[2].map(function (c) {
-            var good = c === q.c, tag = good ? (c === mine ? "Your answer, correct" : "Correct answer") : c === mine ? "Your answer" : "";
-            return el("li", { class: good ? "right" : c === mine ? "wrong" : "" }, [good ? SIE.icon("check") : c === mine ? SIE.icon("cross") : null, el("span", {}, q.a[c]), tag ? el("b", {}, tag) : null]);
-          })),
-          el("p", {}, (mine === null ? "You left this blank. " : "") + q.why),
-          el("p", {}, el("a", { href: SIE.link(id) }, "Lesson: " + LESSONS[id].title))]);
-      }));
-    }
-    all.addEventListener("change", review);
-    all.checked = !g.missed.length;
-    review();
-    show(g.percent + "%: " + (g.passed ? "you passed!" : "not yet"),
-      [(done.late ? "Time ran out. " : "") + "You got " + g.right + " of " + g.total + " right in " + many(done.minutes, "minute") + ". Passing is " + EXAM.PASS + "%." + (up > 0 ? " That's up " + many(up, "point") + " from your last exam." : "")],
+    var review = SIE.examReview(x, target ? Number(target[1]) - 1 : null, address, target && target[2]);
+    show(x.mini ? "Mini exam · " + g.percent + "%" : g.percent + "%: " + (g.passed ? "you passed!" : "not yet"),
+      [(done.late ? "Time ran out. " : "") + "You got " + g.right + " of " + g.total + " right in " + many(done.minutes, "minute") + (x.mini ? ". Your full exam average is unchanged." : ". Passing is " + EXAM.PASS + "%.") + (up > 0 ? " That's up " + many(up, "point") + " from your last exam." : "")],
       [el("div", { class: "wrap" }, warning()),
         el("div", { class: "wrap report" }, [
-          el("section", { class: "card result", "aria-label": "Your score by section" }, [SIE.actor(SIE.me(), g.passed ? "joy" : "talk"), el("div", {}, [main, el("p", { class: "muted under" }, EXAM.PASS + "% to pass"), el("ul", { class: "parts" }, parts)])]),
+          el("section", { class: "card result", "aria-label": "Your score by section" }, [SIE.actor(SIE.me(), g.passed ? "joy" : "talk"), el("div", {}, [main, el("p", { class: "muted under" }, EXAM.PASS + "% to pass"), el("ul", { class: "parts" }, parts),
+            button("Review answers ↓", function () { review.focus({ preventScroll: true }); review.scrollIntoView({ block: "start" }); }, "btn small plain")])]),
           g.missed.length ? advice(g) : null]),
-        el("section", { class: "wrap block" }, [el("h2", {}, g.missed.length ? "The ones you missed" : "Your answers"), el("label", { class: "tick" }, [all, "Show the ones I got right too"]), list,
-          el("div", { class: "row" }, [button("Take another exam", lobby), el("a", { class: "btn plain", href: "index.html" }, "Back to town")])])]);
+        review,
+        el("div", { class: "wrap block" }, el("div", { class: "row" }, [
+          button("Take another exam", lobby), el("a", { class: "btn plain", href: "index.html" }, "Back to town")
+        ]))]);
+    if (target) review.scrollIntoView({ block: "start" });
   }
 
+  addEventListener("hashchange", function () { if (!store.now) open(); });
   addEventListener("pagehide", function () { if (store.now && store.now.end !== null) { EXAM.pause(store.now, Date.now()); save(); } });
   addEventListener("pageshow", function (e) { if (e.persisted && store.now) { store = load(); open(); } });
   addEventListener("storage", function (e) { if (e.key === KEY || e.key === null) { store = load(); open(); } });   // changed in another tab

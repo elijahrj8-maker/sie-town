@@ -1,4 +1,4 @@
-// Made by studio/build_site.py from studio/exam_questions.py. The right answer is listed first here; the exam shuffles the choices.
+// Full exams. Append new items to each lesson to preserve saved keys. The correct choice comes first before shuffling. See README before regenerating.
 window.EXAM_ONLY = {
  "regulators": [
   {
@@ -88,6 +88,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The FDIC covers bank deposits. A fund isn't a deposit, even when a bank sells it."
+  },
+  {
+   "q": "If a FINRA member firm violates an MSRB rule, which of the following organizations may bring a disciplinary action against the firm?",
+   "a": [
+    "FINRA",
+    "MSRB",
+    "SIPC",
+    "NASAA"
+   ],
+   "c": 0,
+   "why": "The MSRB writes rules for municipal securities but doesn't enforce them. FINRA, the SEC and bank regulators do."
+  },
+  {
+   "q": "State securities laws, which may require the registration of securities, firms and individuals within the state, are commonly known as:",
+   "a": [
+    "blue-sky laws.",
+    "red herring rules.",
+    "uniform practice codes.",
+    "safe harbor rules."
+   ],
+   "c": 0,
+   "why": "State regulators enforce blue-sky laws and work together through NASAA."
+  },
+  {
+   "q": "Which of the following organizations has direct oversight of FINRA and must generally approve changes to its rules?",
+   "a": [
+    "Securities and Exchange Commission",
+    "Federal Reserve Board",
+    "North American Securities Administrators Association",
+    "Municipal Securities Rulemaking Board"
+   ],
+   "c": 0,
+   "why": "FINRA is a self-regulatory organization that operates under SEC oversight."
   }
  ],
  "the-fed": [
@@ -190,6 +223,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Banks must hold back more of their deposits, so they have less to lend."
+  },
+  {
+   "q": "When the Federal Open Market Committee directs the purchase of a large amount of Treasury securities in the open market, which of the following is the most likely result?",
+   "a": [
+    "Bank reserves increase, and short-term interest rates fall.",
+    "Bank reserves decrease, and short-term interest rates rise.",
+    "Bank reserves decrease, and short-term interest rates fall.",
+    "Bank reserves increase, and short-term interest rates rise."
+   ],
+   "c": 0,
+   "why": "The Fed pays for the securities, which puts money into the banking system and pushes rates down."
+  },
+  {
+   "q": "The interest rate that the Federal Reserve charges banks that borrow directly from it is the:",
+   "a": [
+    "discount rate.",
+    "call money rate.",
+    "prime rate.",
+    "federal funds rate."
+   ],
+   "c": 0,
+   "why": "The Fed charges banks the discount rate on direct loans. The federal funds rate applies to overnight loans between banks, and the prime rate applies to banks' most creditworthy customers."
+  },
+  {
+   "q": "Which of the following actions would the Federal Reserve most likely take to slow a rapidly growing economy with rising inflation?",
+   "a": [
+    "Sell Treasury securities in the open market",
+    "Increase federal income tax rates",
+    "Lower bank reserve requirements",
+    "Lower the discount rate"
+   ],
+   "c": 0,
+   "why": "Selling securities takes money out of the banking system and pushes rates up. Tax rates are set by Congress, not the Fed."
   }
  ],
  "business-cycle": [
@@ -292,6 +358,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The trough is the lowest point. Growth starts again from there."
+  },
+  {
+   "q": "Which of the following is considered a leading economic indicator?",
+   "a": [
+    "New building permits",
+    "The prime rate",
+    "Industrial production",
+    "The average length of unemployment"
+   ],
+   "c": 0,
+   "why": "Permits are issued before construction begins, so they point to future activity. Production moves with the economy, and the other two lag."
+  },
+  {
+   "q": "An investor believes the economy is entering a prolonged contraction and wants to own common stocks that tend to hold their value during slowdowns. Which of the following industries best fits this goal?",
+   "a": [
+    "Prescription drugs",
+    "Home construction",
+    "Luxury hotels",
+    "Automobile manufacturing"
+   ],
+   "c": 0,
+   "why": "Drug companies are defensive because people need medicine in any economy. The other three are cyclical."
   }
  ],
  "financial-statements": [
@@ -382,6 +470,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "It has $1 million more cash and owes $1 million more. Equity doesn't change."
+  },
+  {
+   "q": "A company's balance sheet shows current assets of $900,000, current liabilities of $600,000 and long-term debt of $500,000. What is the company's working capital?",
+   "a": [
+    "$300,000",
+    "$100,000",
+    "$400,000",
+    "$1,500,000"
+   ],
+   "c": 0,
+   "why": "Working capital equals current assets minus current liabilities. Subtract $600,000 from $900,000 to get $300,000. Long-term debt is excluded."
+  },
+  {
+   "q": "A corporation has total assets of $4.5 million and total liabilities of $2.7 million. If the corporation uses $300,000 of cash to repay a bank loan, what is its shareholders' equity after the payment?",
+   "a": [
+    "$1.8 million",
+    "$1.5 million",
+    "$2.1 million",
+    "$4.2 million"
+   ],
+   "c": 0,
+   "why": "Equity is $4.5 million - $2.7 million = $1.8 million. Repaying the loan lowers assets and liabilities by the same amount, so equity doesn't change."
   }
  ],
  "market-players": [
@@ -495,6 +605,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "It stands between the buyer's and seller's firms and settles the trade."
+  },
+  {
+   "q": "A brokerage firm accepts customer orders but uses another broker-dealer to hold customer assets, settle trades and send account statements. The firm that accepts the orders is known as the:",
+   "a": [
+    "introducing firm.",
+    "carrying firm.",
+    "prime broker.",
+    "transfer agent."
+   ],
+   "c": 0,
+   "why": "The introducing firm handles the customer relationship. The carrying, or clearing, firm holds the assets and settles trades."
+  },
+  {
+   "q": "Which of the following is responsible for keeping the record of a corporation's registered shareholders and canceling old stock certificates?",
+   "a": [
+    "Transfer agent",
+    "Options Clearing Corporation",
+    "Market maker",
+    "Custodian bank"
+   ],
+   "c": 0,
+   "why": "The transfer agent maintains ownership records and issues and cancels shares for the company."
   }
  ],
  "four-markets": [
@@ -597,6 +729,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Nasdaq is a dealer market. The NYSE is an auction with one designated market maker for each stock."
+  },
+  {
+   "q": "A corporation sells 2 million newly issued shares to the public, and an investor who buys 500 of them sells them on an exchange one month later. Which of the following statements about these transactions is true?",
+   "a": [
+    "Only the first sale raises money for the corporation.",
+    "Both sales raise money for the corporation.",
+    "Both sales take place in the primary market.",
+    "Only the second sale raises money for the corporation."
+   ],
+   "c": 0,
+   "why": "New shares are sold in the primary market, and the issuer gets the money. The later sale is a secondary market trade between investors."
+  },
+  {
+   "q": "An institution buys 50,000 shares of a stock listed on the New York Stock Exchange from a broker-dealer in an over-the-counter transaction. This trade takes place in the:",
+   "a": [
+    "third market.",
+    "primary market.",
+    "first market.",
+    "second market."
+   ],
+   "c": 0,
+   "why": "The third market is over-the-counter trading of exchange-listed securities. The second market is over-the-counter trading of unlisted securities."
+  },
+  {
+   "q": "Two pension funds trade a large block of stock directly with each other through an electronic communications network, without using a broker-dealer as an intermediary. This trade takes place in the:",
+   "a": [
+    "fourth market.",
+    "third market.",
+    "first market.",
+    "second market."
+   ],
+   "c": 0,
+   "why": "The fourth market is direct trading between institutions through electronic networks."
   }
  ],
  "ipo": [
@@ -612,7 +777,7 @@ window.EXAM_ONLY = {
    "why": "Before the effective date, only nonbinding indications of interest are allowed. No sales and no money."
   },
   {
-   "q": "A company has hired an underwriter but hasn't filed a registration statement. Which is allowed now?",
+   "q": "An underwriter is planning a conventional IPO before filing. Without a special exemption, which action is permitted?",
    "a": [
     "Planning the deal with the company",
     "Mailing out a red herring",
@@ -711,6 +876,17 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "On the effective date, the underwriters can start selling."
+  },
+  {
+   "q": "During the cooling-off period for an initial public offering, a registered representative may do which of the following?",
+   "a": [
+    "Accept a customer's nonbinding indication of interest",
+    "Send customers a research report that recommends the issue",
+    "Accept a deposit to reserve shares for a customer",
+    "Confirm sales to customers at the expected offering price"
+   ],
+   "c": 0,
+   "why": "Between filing and the effective date, firms may use the preliminary prospectus and take indications of interest. They can't make sales or take money."
   }
  ],
  "underwriting": [
@@ -812,6 +988,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The customer has to know about the firm's stake by the time the trade is completed."
+  },
+  {
+   "q": "In a best-efforts underwriting, the risk that some of the shares will go unsold is borne by the:",
+   "a": [
+    "issuer.",
+    "syndicate members.",
+    "selling group members.",
+    "managing underwriter."
+   ],
+   "c": 0,
+   "why": "The underwriters act as agents and don't promise to buy unsold shares, so the issuer carries the risk."
+  },
+  {
+   "q": "A corporation sells new shares to the public at $25 per share and receives $23.50 per share from the underwriters. The difference of $1.50 per share is known as the:",
+   "a": [
+    "underwriting spread.",
+    "net asset value.",
+    "selling concession.",
+    "stabilizing bid."
+   ],
+   "c": 0,
+   "why": "The spread is the public offering price minus what the issuer receives. The selling concession is only one part of it."
   }
  ],
  "exempt-offerings": [
@@ -902,6 +1100,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "All three are exempt from the 1933 act's registration rules, though never from the antifraud rules."
+  },
+  {
+   "q": "An issuer plans to advertise a private placement on its public website and sell it under Rule 506(c) of Regulation D. Which of the following requirements applies?",
+   "a": [
+    "All purchasers must be verified as accredited investors.",
+    "All purchasers must live in the issuer's home state.",
+    "The offering may not raise more than $5 million.",
+    "No more than 35 purchasers may be accredited investors."
+   ],
+   "c": 0,
+   "why": "Rule 506(c) allows general advertising, but every buyer must be accredited and the issuer must take reasonable steps to verify it."
+  },
+  {
+   "q": "An investor who is not affiliated with the issuer buys restricted stock from a company that has been an SEC reporting issuer for several years. Under Rule 144, the minimum holding period before resale is generally:",
+   "a": [
+    "six months.",
+    "30 days.",
+    "two years.",
+    "90 days."
+   ],
+   "c": 0,
+   "why": "The holding period is six months for a reporting company and one year for a company that doesn't file reports."
   }
  ],
  "strong-dollar": [
@@ -993,6 +1213,17 @@ window.EXAM_ONLY = {
    "c": 0,
    "why": "GNP follows the owner. GDP follows the place.",
    "see": "business-cycle"
+  },
+  {
+   "q": "If the U.S. dollar strengthens significantly against the euro, which of the following is the most likely result?",
+   "a": [
+    "U.S. goods become more expensive for European buyers.",
+    "U.S. exports to Europe increase because the dollar buys more.",
+    "U.S. travelers pay more for hotels in Europe.",
+    "European goods become more expensive for U.S. consumers."
+   ],
+   "c": 0,
+   "why": "Europeans need more euros to buy each dollar, so U.S. goods cost them more and U.S. exports tend to fall."
   }
  ],
  "common-stock": [
@@ -1030,12 +1261,12 @@ window.EXAM_ONLY = {
    "why": "To stay at 5%, the investor needs 5% of the new shares."
   },
   {
-   "q": "Which decision do common shareholders NOT vote on?",
+   "q": "Which decision generally belongs to the board of directors without a common shareholder vote?",
    "a": [
     "The amount of the next dividend",
     "Who sits on the board",
     "Whether to merge with a rival",
-    "A stock split"
+    "A change to the corporate charter requiring shareholder approval"
    ],
    "c": 0,
    "why": "The board declares dividends. Shareholders vote on directors and major changes."
@@ -1052,7 +1283,7 @@ window.EXAM_ONLY = {
    "why": "Without it, owners could be diluted each time new stock is sold."
   },
   {
-   "q": "What must a firm give a new customer before their first penny stock trade?",
+   "q": "Before a new retail customer’s first nonexempt penny stock transaction, which document must the firm provide?",
    "a": [
     "A risk disclosure document",
     "An options agreement",
@@ -1094,6 +1325,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Cumulative voting lets the owner put all of their votes on one person."
+  },
+  {
+   "q": "A shareholder owns 300 voting shares of a company that uses cumulative voting. Four board seats are open. How can the shareholder give one candidate the maximum possible support?",
+   "a": [
+    "Casting all 1,200 votes for one candidate",
+    "Casting no more than 300 votes for any one candidate",
+    "Casting 300 votes in total, divided among the four candidates",
+    "Casting 1,200 votes for each of the four candidates"
+   ],
+   "c": 0,
+   "why": "Cumulative voting gives 300 x 4 = 1,200 votes, which may be divided in any way. This helps smaller shareholders."
+  },
+  {
+   "q": "A corporation plans to issue additional common shares. The right that allows existing shareholders to buy enough of the new shares to maintain their percentage of ownership is called:",
+   "a": [
+    "a preemptive right.",
+    "a right of accumulation.",
+    "a cumulative right.",
+    "a conversion right."
+   ],
+   "c": 0,
+   "why": "A corporation may carry out preemptive rights through a rights offering. A right of accumulation is a mutual fund discount."
+  },
+  {
+   "q": "Which of the following statements about common stockholders is true?",
+   "a": [
+    "They have the last claim on the company's assets in a liquidation.",
+    "They are paid before preferred stockholders in a liquidation.",
+    "They have a legal right to receive a dividend every quarter.",
+    "They are personally responsible for the company's debts."
+   ],
+   "c": 0,
+   "why": "Common stock is a residual claim. Dividends aren't guaranteed, and liability is limited to the amount invested."
   }
  ],
  "preferred-stock": [
@@ -1195,6 +1459,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "It gets its fixed dividend and may share in extra profits."
+  },
+  {
+   "q": "A corporation skipped the dividends on its cumulative preferred stock last year. Before the corporation may pay a dividend to common shareholders this year, it must first pay:",
+   "a": [
+    "the missed and the current preferred dividends.",
+    "the missed preferred dividends only.",
+    "the par value of the preferred stock.",
+    "the current preferred dividend only."
+   ],
+   "c": 0,
+   "why": "Cumulative preferred dividends that are missed add up. All of them, plus the current one, come before any common dividend."
+  },
+  {
+   "q": "The market price of a fixed-rate preferred stock is most likely to fall when:",
+   "a": [
+    "market interest rates rise.",
+    "the common stock splits 2-for-1.",
+    "the issuer's credit rating improves.",
+    "market interest rates fall."
+   ],
+   "c": 0,
+   "why": "When new investments offer higher rates, buyers pay less for a preferred share paying the same fixed dividend. The lower price raises its yield."
+  },
+  {
+   "q": "A corporation has 6% cumulative preferred stock with a $100 par value and an annual dividend. It skipped last year's dividend. At the end of this year, how much must it pay per preferred share before paying a common dividend?",
+   "a": [
+    "$12",
+    "$6",
+    "$18",
+    "$106"
+   ],
+   "c": 0,
+   "why": "The annual dividend is $6. The corporation owes last year's $6 and this year's $6."
   }
  ],
  "dividend-dates": [
@@ -1265,7 +1562,7 @@ window.EXAM_ONLY = {
    "why": "The board sets the declaration, record and payable dates."
   },
   {
-   "q": "An investor receives a stock dividend instead of cash. When is it usually taxed?",
+   "q": "A corporation pays all common shareholders a proportional stock dividend with no cash option. When would an investor generally recognize a taxable gain in a taxable account?",
    "a": [
     "When the shares are sold",
     "On the record date",
@@ -1273,7 +1570,7 @@ window.EXAM_ONLY = {
     "On the declaration date"
    ],
    "c": 0,
-   "why": "The investor owns more shares at a lower cost each. There's no gain to tax until a sale."
+   "why": "A proportional stock dividend with no cash choice generally spreads the original cost basis across more shares. A sale above that adjusted basis produces a taxable gain."
   },
   {
    "q": "Which investor receives the next dividend?",
@@ -1285,6 +1582,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "You have to buy before the ex-dividend date to get the dividend."
+  },
+  {
+   "q": "A corporation declares a regular quarterly cash dividend payable to shareholders of record on Thursday, March 12. With regular-way settlement of one business day, the last day an investor may buy the stock and receive the dividend is:",
+   "a": [
+    "Wednesday, March 11.",
+    "Friday, March 13.",
+    "Tuesday, March 10.",
+    "Thursday, March 12."
+   ],
+   "c": 0,
+   "why": "A trade on Wednesday settles on Thursday, the record date. The ex-dividend date is Thursday, the same day as the record date."
+  },
+  {
+   "q": "A stock closes at $32.00 on the day before its ex-dividend date for a $0.50 cash dividend. If no other factors affect the price, the stock should open on the ex-dividend date at approximately:",
+   "a": [
+    "$31.50.",
+    "$31.00.",
+    "$32.00.",
+    "$32.50."
+   ],
+   "c": 0,
+   "why": "New buyers don't receive the dividend, so the price usually opens lower by about the amount of the dividend."
   }
  ],
  "splits-buybacks": [
@@ -1375,6 +1694,50 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "A split lowers the price per share. It brings in no money and changes nobody's percentage."
+  },
+  {
+   "q": "An investor owns 200 shares of a stock trading at $60 per share when the company completes a 3-for-2 stock split. Immediately after the split, the investor's position will be:",
+   "a": [
+    "300 shares at $40 per share.",
+    "300 shares at $60 per share.",
+    "600 shares at $20 per share.",
+    "133 shares at $90 per share."
+   ],
+   "c": 0,
+   "why": "200 x 3/2 = 300 shares, and $60 x 2/3 = $40. The total value stays at $12,000."
+  },
+  {
+   "q": "An investor owns 500 shares of a stock trading at $55 per share when the company pays a 10% stock dividend. Assuming no other change in market value, the investor will own:",
+   "a": [
+    "550 shares worth about $50 each.",
+    "550 shares worth about $55 each.",
+    "500 shares and $2,750 in cash.",
+    "500 shares worth about $60.50 each."
+   ],
+   "c": 0,
+   "why": "500 x 1.10 = 550 shares, and $55 / 1.10 = $50. The total value stays at $27,500."
+  },
+  {
+   "q": "An investor owns 1,000 shares of a stock trading at $2 per share. The company completes a 1-for-5 reverse split. Immediately after the split, the investor will own:",
+   "a": [
+    "200 shares at $10 per share.",
+    "1,000 shares at $10 per share.",
+    "200 shares at $2 per share.",
+    "5,000 shares at $0.40 per share."
+   ],
+   "c": 0,
+   "why": "1,000 / 5 = 200 shares, and $2 x 5 = $10. The total value stays at $2,000."
+  },
+  {
+   "q": "A corporation uses excess cash to buy back 10% of its outstanding common shares. If positive net income does not change, which of the following is the most likely result?",
+   "a": [
+    "Earnings per share increase.",
+    "The par value of each share doubles.",
+    "The number of outstanding shares increases.",
+    "Earnings per share decrease."
+   ],
+   "c": 0,
+   "why": "The same net income is divided among fewer outstanding shares."
   }
  ],
  "rights-warrants-adrs": [
@@ -1465,6 +1828,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Neither one pays dividends or votes until it's turned into stock."
+  },
+  {
+   "q": "An investor owns American depositary receipts (ADRs) representing shares of a Japanese company. If the company's share price in Tokyo is unchanged and the yen weakens against the U.S. dollar, the value of the ADRs will most likely:",
+   "a": [
+    "decrease, because the shares are worth fewer dollars.",
+    "remain the same, because the U.S. bank absorbs the change.",
+    "remain the same, because ADRs are priced in dollars.",
+    "increase, because the shares are worth more dollars."
+   ],
+   "c": 0,
+   "why": "ADRs trade in dollars but still carry currency risk. When the foreign currency weakens, the shares convert into fewer dollars."
+  },
+  {
+   "q": "Which of the following best describes a typical warrant when it is issued?",
+   "a": [
+    "A long-term right to buy stock at a price above the current market price",
+    "A long-term right to sell stock at a price above the current market price",
+    "A short-term right to buy stock at a price below the current market price",
+    "A short-term obligation to buy stock at the current market price"
+   ],
+   "c": 0,
+   "why": "Warrants typically allow investors to buy at a price above the market price at issue and last for years. Subscription rights are usually short term and priced below the market."
+  },
+  {
+   "q": "Which of the following is a difference between rights and warrants?",
+   "a": [
+    "Rights usually expire within weeks, while warrants may last for years.",
+    "Rights pay quarterly dividends, while warrants pay interest.",
+    "Rights are usually priced above the market, while warrants are priced below it.",
+    "Rights are sold only to institutions, while warrants are sold to the public."
+   ],
+   "c": 0,
+   "why": "Rights typically last weeks and let existing shareholders buy stock below its current price. Warrants can last years and usually start with an exercise price above the stock’s market price."
   }
  ],
  "corporate-bonds": [
@@ -1504,7 +1900,7 @@ window.EXAM_ONLY = {
   {
    "q": "One company issues a first mortgage bond and a debenture with the same maturity. Which should yield more?",
    "a": [
-    "The debenture, because nothing backs it",
+    "The debenture, because it has no pledged collateral",
     "The mortgage bond, because it's paid last",
     "The mortgage bond, because it's secured",
     "Neither, because the issuer is the same"
@@ -1578,6 +1974,50 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "That's what the owner gets back at maturity, whatever the price was."
+  },
+  {
+   "q": "Which of the following best describes a debenture?",
+   "a": [
+    "A corporate bond backed only by the issuer's general credit",
+    "A municipal bond backed by the issuer's taxing power",
+    "A corporate bond secured by a claim on real estate",
+    "A corporate bond secured by securities held in trust"
+   ],
+   "c": 0,
+   "why": "A debenture is unsecured. Mortgage bonds are secured by real estate, and collateral trust bonds are secured by securities."
+  },
+  {
+   "q": "An investor buys five corporate bonds, each with a $1,000 par value, at a quoted price of 98 1/2. Before accrued interest and commissions, what is the total cost?",
+   "a": [
+    "$4,925",
+    "$4,900",
+    "$4,985",
+    "$5,075"
+   ],
+   "c": 0,
+   "why": "Bond prices are quoted as a percentage of par. 98.5% of $1,000 is $985, and $985 x 5 = $4,925."
+  },
+  {
+   "q": "A corporation is liquidated in bankruptcy. Which of the following investors would be paid before the others?",
+   "a": [
+    "Holders of first mortgage bonds",
+    "Holders of debentures",
+    "Holders of preferred stock",
+    "Holders of common stock"
+   ],
+   "c": 0,
+   "why": "Secured creditors are paid from their collateral first, followed by unsecured creditors, preferred stockholders and common stockholders."
+  },
+  {
+   "q": "A corporation issues bonds that give investors a claim on the company's land and buildings if it defaults. These bonds are best described as:",
+   "a": [
+    "mortgage bonds.",
+    "debentures.",
+    "equipment trust certificates.",
+    "income bonds."
+   ],
+   "c": 0,
+   "why": "Mortgage bonds are secured by real property. Equipment trust certificates are secured by equipment such as aircraft or rail cars."
   }
  ],
  "bond-prices": [
@@ -1680,6 +2120,17 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Nobody would pay more or less than face value for the same rate."
+  },
+  {
+   "q": "If market interest rates rise by one percentage point, which of the following bonds will most likely have the largest percentage decline in price?",
+   "a": [
+    "A 30-year bond with a 2% coupon",
+    "A 5-year bond with a 7% coupon",
+    "A 30-year bond with a 7% coupon",
+    "A 5-year bond with a 2% coupon"
+   ],
+   "c": 0,
+   "why": "Bonds with longer maturities and lower coupons are the most sensitive to changes in interest rates."
   }
  ],
  "bond-yields": [
@@ -1692,7 +2143,7 @@ window.EXAM_ONLY = {
     "9.8%"
    ],
    "c": 0,
-   "why": "A price of 140 means $1,400, and $70 / $1,400 = 5%."
+   "why": "A quote of 140 means 140% of par. The 7% coupon pays $70 each year on $1,000 of face value. Current yield is $70 ÷ $1,400 = 5%."
   },
   {
    "q": "An investor pays $940 for a $1,000 bond with a 5% coupon. Which is true?",
@@ -1706,7 +2157,7 @@ window.EXAM_ONLY = {
    "why": "On a discount bond, coupon < current yield < yield to maturity."
   },
   {
-   "q": "A customer paid $1,070 for a bond that may be called next year at $1,000. Which yield would be the lowest?",
+   "q": "A 10-year bond costs $1,070 today and can be called in one year at its $1,000 par value. Which yield is lowest?",
    "a": [
     "Yield to call",
     "Yield to maturity",
@@ -1758,7 +2209,7 @@ window.EXAM_ONLY = {
     "7.50%"
    ],
    "c": 0,
-   "why": "$50 of interest divided by the $800 price."
+   "why": "A quote of 80 means 80% of par. The bond pays $50 a year. Current yield is $50 ÷ $800 = 6.25%."
   },
   {
    "q": "Which yield is set when a bond is issued and doesn't change with its price?",
@@ -1772,15 +2223,48 @@ window.EXAM_ONLY = {
    "why": "The other three all depend on what the buyer pays."
   },
   {
-   "q": "One hundred basis points equal:",
+   "q": "A yield increases by 100 basis points. How many percentage points did it rise?",
    "a": [
-    "1%",
-    "0.01%",
-    "0.1%",
-    "10%"
+    "1 point",
+    "0.01 point",
+    "0.1 point",
+    "10 points"
    ],
    "c": 0,
    "why": "One basis point is one hundredth of a percent."
+  },
+  {
+   "q": "A corporate bond with a $1,000 par value and a 6% coupon is trading at 120. What is the bond's current yield?",
+   "a": [
+    "5.0%",
+    "4.8%",
+    "6.0%",
+    "7.2%"
+   ],
+   "c": 0,
+   "why": "A quote of 120 means 120% of par, or $1,200. The 6% coupon pays $60 a year on $1,000 par. Current yield uses the market price, so $60 ÷ $1,200 = 5%."
+  },
+  {
+   "q": "An investor bought a 20-year corporate bond with a 4% coupon at par. If yields on comparable bonds rise to 5%, which of the following statements about the investor's bond is true?",
+   "a": [
+    "Its market price falls, and its current yield rises.",
+    "Its market price falls, and its current yield falls.",
+    "Its market price rises, and its yield to maturity falls.",
+    "Its coupon rises to 5%, and its market price stays the same."
+   ],
+   "c": 0,
+   "why": "Higher market yields push the bond's price below par. Annual interest stays fixed, so dividing it by the lower market price gives a higher current yield."
+  },
+  {
+   "q": "A corporate bond with a 4% coupon is trading at a discount to par. Which of the following statements about the bond is true?",
+   "a": [
+    "Its yield to maturity is higher than its current yield.",
+    "Its yield to maturity is lower than its current yield.",
+    "Its current yield is lower than its coupon rate.",
+    "Its yield to maturity is equal to its coupon rate."
+   ],
+   "c": 0,
+   "why": "For a discount bond, the order from lowest to highest is coupon, current yield, yield to maturity. The buyer also gains the discount at maturity."
   }
  ],
  "ratings-and-calls": [
@@ -1829,7 +2313,7 @@ window.EXAM_ONLY = {
    "why": "Investors accept a smaller coupon in return for the chance to turn the bond into stock."
   },
   {
-   "q": "A bond is convertible at $40 and trades at $1,200. At what stock price would the shares be worth the same as the bond?",
+   "q": "A $1,000 par bond is convertible at $40 and trades at $1,200. At what stock price would the shares be worth the same as the bond?",
    "a": [
     "$48",
     "$30",
@@ -1882,6 +2366,50 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "$1,000 / $50 = 20 shares, and 20 x $45 = $900."
+  },
+  {
+   "q": "A convertible bond with a $1,000 par value may be converted into common stock at $40 per share. If the common stock is trading at $44, what is the parity price of the bond?",
+   "a": [
+    "$1,100",
+    "$960",
+    "$1,000",
+    "$1,760"
+   ],
+   "c": 0,
+   "why": "$1,000 / $40 = 25 shares. 25 x $44 = $1,100, the price at which the bond and the shares are worth the same."
+  },
+  {
+   "q": "A customer wants to own only bonds that are considered investment grade. Which of the following is the lowest Standard & Poor's rating that meets this requirement?",
+   "a": [
+    "BBB-",
+    "B",
+    "BB+",
+    "A-"
+   ],
+   "c": 0,
+   "why": "Ratings of BBB- and higher are investment grade. BB+ and lower are considered speculative, or high yield."
+  },
+  {
+   "q": "A rating agency lowers a corporation's bond rating from A to BB. Other things equal, which of the following is the most likely effect on its outstanding fixed-rate bonds?",
+   "a": [
+    "Their market price falls, and their yield rises.",
+    "Their market price rises, and their yield falls.",
+    "Their market price falls, and their yield falls.",
+    "Their coupon rate rises to match the added risk."
+   ],
+   "c": 0,
+   "why": "Investors demand a higher yield for more credit risk, so the price drops. The coupon on an existing fixed-rate bond doesn't change."
+  },
+  {
+   "q": "An investor buys a corporate bond with ten years of call protection. This feature benefits the investor because the issuer:",
+   "a": [
+    "may not redeem the bond early during that period.",
+    "must redeem the bond early if interest rates rise.",
+    "may not lower the bond's coupon during that period.",
+    "must repay principal if the bond is downgraded."
+   ],
+   "c": 0,
+   "why": "Issuers tend to call bonds when rates fall. Call protection keeps the income in place for the stated period."
   }
  ],
  "treasuries": [
@@ -1983,6 +2511,72 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Firms bought Treasuries and sold the pieces. STRIPS come from the Treasury's own program."
+  },
+  {
+   "q": "An investor wants a U.S. government security that has no reinvestment risk on interest payments and will pay a known amount at maturity in 15 years. Which of the following best meets these objectives?",
+   "a": [
+    "Treasury STRIPS",
+    "Treasury Inflation-Protected Securities",
+    "Treasury bills",
+    "A Ginnie Mae pass-through certificate"
+   ],
+   "c": 0,
+   "why": "A Treasury STRIP pays a single amount at maturity, with no coupons to reinvest. Treasury bills also have no coupons but mature in a year or less."
+  },
+  {
+   "q": "Which of the following statements about Treasury bills is true?",
+   "a": [
+    "They are typically issued at a discount and mature in one year or less.",
+    "They pay interest every month and mature in 20 or 30 years.",
+    "They are issued at par and adjust their principal for inflation.",
+    "They pay interest every six months and mature in 2 to 10 years."
+   ],
+   "c": 0,
+   "why": "T-bills don't pay a coupon. The investor's return is the difference between the purchase price and par."
+  },
+  {
+   "q": "Which of the following U.S. government securities is issued with a maturity of 2 to 10 years and pays interest every six months?",
+   "a": [
+    "Treasury note",
+    "Treasury bill",
+    "Treasury STRIPS",
+    "Treasury bond"
+   ],
+   "c": 0,
+   "why": "Treasury notes mature in 2 to 10 years and pay semiannual interest. Bills mature in a year or less, STRIPS make a single payment, and Treasury bonds are issued for 20 or 30 years."
+  },
+  {
+   "q": "An investor in a taxable account buys a newly issued 10-year zero-coupon corporate bond at a deep discount. For federal tax purposes, the investor must generally:",
+   "a": [
+    "report part of the discount as interest income each year.",
+    "report the entire discount as income in the year of purchase.",
+    "treat the entire discount as a capital gain at maturity.",
+    "report no income until the bond matures."
+   ],
+   "c": 0,
+   "why": "The original issue discount builds up as taxable interest each year, just as it does on Treasury STRIPS. This is called phantom income because the bond pays no cash until maturity."
+  },
+  {
+   "q": "Interest earned on U.S. Treasury notes is generally subject to:",
+   "a": [
+    "federal income tax only.",
+    "both federal and state income tax.",
+    "neither federal nor state income tax.",
+    "state income tax only."
+   ],
+   "c": 0,
+   "why": "Treasury interest is taxable at the federal level and exempt from state and local income tax."
+  },
+  {
+   "q": "Which of the following is adjusted for changes in the Consumer Price Index on Treasury Inflation-Protected Securities (TIPS)?",
+   "a": [
+    "The principal amount",
+    "The coupon rate",
+    "The maturity date",
+    "The auction yield"
+   ],
+   "c": 0,
+   "why": "The coupon rate is fixed but is applied to the adjusted principal, so the interest payments change too."
   }
  ],
  "yield-curve": [
@@ -2073,6 +2667,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Comparing quality at one maturity gives you a credit spread instead."
+  },
+  {
+   "q": "When short-term Treasury securities yield more than long-term Treasury securities, the yield curve is described as:",
+   "a": [
+    "inverted.",
+    "flat.",
+    "positive.",
+    "normal."
+   ],
+   "c": 0,
+   "why": "An inverted curve slopes downward. It's often viewed as a sign that investors expect the economy to slow."
+  },
+  {
+   "q": "A normal, upward-sloping yield curve shows that:",
+   "a": [
+    "long-term bonds yield more than short-term bonds of similar quality.",
+    "bonds of all maturities offer about the same yield.",
+    "high-quality bonds yield more than low-quality bonds.",
+    "short-term bonds yield more than long-term bonds of similar quality."
+   ],
+   "c": 0,
+   "why": "Investors usually expect a higher yield for tying up their money longer."
   }
  ],
  "municipal-bonds": [
@@ -2222,6 +2838,61 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "4.2% divided by (1 - 0.30) is 6%."
+  },
+  {
+   "q": "An investor pays a marginal federal tax rate of 28% and is considering a federally tax-exempt municipal bond yielding 3.6%. What yield would a taxable corporate bond need to offer to provide the same after-tax return?",
+   "a": [
+    "5.0%",
+    "2.6%",
+    "4.6%",
+    "6.4%"
+   ],
+   "c": 0,
+   "why": "Tax-equivalent yield = 3.6% / (1 - 0.28) = 3.6% / 0.72 = 5%."
+  },
+  {
+   "q": "The debt service on a general obligation bond issued by a city is normally paid from:",
+   "a": [
+    "property and other taxes.",
+    "lease payments from a corporation.",
+    "federal income taxes.",
+    "tolls and user fees."
+   ],
+   "c": 0,
+   "why": "General obligation bonds are backed by the issuer's taxing power. Tolls, fees and leases support revenue bonds."
+  },
+  {
+   "q": "A city issues bonds to build a parking garage, and the debt will be repaid only from parking fees. An investor evaluating these bonds should be most concerned with the:",
+   "a": [
+    "expected use and income of the garage.",
+    "voters' willingness to approve a tax increase.",
+    "total value of taxable property in the city.",
+    "city's per capita debt."
+   ],
+   "c": 0,
+   "why": "This is a revenue bond, so repayment depends on the project. The other factors matter for a general obligation bond."
+  },
+  {
+   "q": "An investor buys a tax-exempt municipal bond at par in a taxable account and sells it two years later at a higher price. For federal tax purposes, the profit is:",
+   "a": [
+    "taxable as a capital gain.",
+    "exempt, because municipal bonds are tax free.",
+    "exempt, if the investor lives in the issuing state.",
+    "taxable as ordinary interest income."
+   ],
+   "c": 0,
+   "why": "The federal exemption covers the interest, not a profit from selling the bond."
+  },
+  {
+   "q": "An analyst is evaluating a general obligation bond issued by a county. Which of the following factors is most important?",
+   "a": [
+    "The county's tax base and existing debt",
+    "The expected toll revenue from a county bridge",
+    "The credit rating of a corporation leasing county property",
+    "The number of dealers that trade the bond"
+   ],
+   "c": 0,
+   "why": "Taxes repay a general obligation bond, so the analyst looks at the taxpayers and the amount the county already owes."
   }
  ],
  "money-market": [
@@ -2312,6 +2983,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "They're often called jumbo CDs, and large investors trade them."
+  },
+  {
+   "q": "All of the following statements about commercial paper are true except:",
+   "a": [
+    "it is secured by the issuer's real estate.",
+    "it is normally issued at a discount.",
+    "it typically matures in 270 days or less.",
+    "it is issued by corporations to meet short-term needs."
+   ],
+   "c": 0,
+   "why": "Commercial paper is unsecured. It depends on the credit of the company that issues it."
+  },
+  {
+   "q": "Which of the following statements is true of typical retail money market mutual funds?",
+   "a": [
+    "They seek to maintain a stable $1 share price, but it is not guaranteed.",
+    "They invest mainly in long-term corporate bonds.",
+    "They are insured by the FDIC for up to $250,000 per investor.",
+    "They usually charge a front-end sales load of up to 8.5%."
+   ],
+   "c": 0,
+   "why": "Retail money market funds generally aim to keep a $1 share price by investing in short-term, high-quality debt. They can lose value and have no FDIC insurance."
+  },
+  {
+   "q": "A securities dealer sells Treasury securities to an investor and agrees to buy them back the next day at a slightly higher price. This transaction is known as a:",
+   "a": [
+    "repurchase agreement.",
+    "banker's acceptance.",
+    "negotiable certificate of deposit.",
+    "commercial paper program."
+   ],
+   "c": 0,
+   "why": "A repurchase agreement, or repo, works like a short-term loan backed by securities."
   }
  ],
  "mortgage-securities": [
@@ -2402,6 +3106,50 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Investors may get their principal back early, when new rates are low."
+  },
+  {
+   "q": "An investor who owns a mortgage-backed pass-through security is most likely to receive principal back earlier than expected when:",
+   "a": [
+    "mortgage interest rates fall.",
+    "the Treasury issues more long-term bonds.",
+    "mortgage interest rates rise.",
+    "home prices in the area decline."
+   ],
+   "c": 0,
+   "why": "When rates fall, homeowners refinance and pay off old loans. This is called prepayment risk."
+  },
+  {
+   "q": "Mortgage interest rates rise sharply after an investor buys a mortgage-backed security. The investor now expects to receive principal more slowly than originally planned. This is an example of:",
+   "a": [
+    "extension risk.",
+    "prepayment risk.",
+    "currency risk.",
+    "default risk."
+   ],
+   "c": 0,
+   "why": "Homeowners are less likely to refinance when rates are higher, so the investor's money is tied up longer."
+  },
+  {
+   "q": "Which of the following mortgage-backed securities is backed by the full faith and credit of the U.S. government?",
+   "a": [
+    "Ginnie Mae pass-through certificate",
+    "Fannie Mae pass-through certificate",
+    "Private-label collateralized mortgage obligation",
+    "Freddie Mac participation certificate"
+   ],
+   "c": 0,
+   "why": "Ginnie Mae is a government agency. Fannie Mae and Freddie Mac are government sponsored, which isn't the same guarantee."
+  },
+  {
+   "q": "In a collateralized mortgage obligation (CMO), which tranche is designed to provide the most predictable principal payment schedule over a range of prepayment speeds?",
+   "a": [
+    "Planned amortization class",
+    "Z-tranche",
+    "Companion class",
+    "Residual class"
+   ],
+   "c": 0,
+   "why": "Companion tranches absorb changes in prepayment speed, which protects the planned amortization class, or PAC."
   }
  ],
  "mutual-funds": [
@@ -2515,6 +3263,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Funds use forward pricing, so every order waits for the next NAV."
+  },
+  {
+   "q": "An open-end mutual fund calculates its net asset value once each business day at 4:00 p.m. Eastern Time. It receives a valid purchase order at 2:00 p.m. Eastern Time on a regular trading day. The purchase price will be based on the net asset value calculated:",
+   "a": [
+    "at 4:00 p.m. that day.",
+    "when the payment settles.",
+    "at the close of trading on the previous business day.",
+    "at the time the order is received."
+   ],
+   "c": 0,
+   "why": "Funds use forward pricing. Every order receives the next net asset value calculated after the order arrives."
+  },
+  {
+   "q": "A mutual fund has total assets of $52 million, liabilities of $2 million and 4 million shares outstanding. What is the fund's net asset value per share?",
+   "a": [
+    "$12.50",
+    "$12.00",
+    "$13.00",
+    "$13.50"
+   ],
+   "c": 0,
+   "why": "Subtract liabilities from assets to get $50 million in net assets. Divide by 4 million shares to get $12.50 per share."
+  },
+  {
+   "q": "An investor asks to redeem shares of an open-end mutual fund that has no redemption fee or deferred sales charge. The investor will receive:",
+   "a": [
+    "the next net asset value calculated after the request is received.",
+    "the highest bid available in the secondary market.",
+    "the net asset value on the date the shares were purchased.",
+    "the public offering price at the time the request is received."
+   ],
+   "c": 0,
+   "why": "Mutual fund shares are redeemed by the fund at net asset value using forward pricing."
   }
  ],
  "fund-fees": [
@@ -2574,7 +3355,7 @@ window.EXAM_ONLY = {
    "why": "No-load means no sales charge. The expense ratio still comes out of the fund every year."
   },
   {
-   "q": "A rep urges a customer to buy a fund today because it pays a dividend tomorrow. What is wrong?",
+   "q": "A representative urges a customer to buy a mutual fund in a taxable account just before it goes ex-dividend, claiming the upcoming taxable distribution is free money. What is wrong?",
    "a": [
     "The price drops and the dividend is taxed",
     "Funds can't pay dividends",
@@ -2616,6 +3397,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "It's 8.5% of the offering price. Funds with extra fees have lower limits."
+  },
+  {
+   "q": "A mutual fund has a net asset value of $19 per share and a public offering price of $20 per share. What is the fund’s sales charge percentage?",
+   "a": [
+    "5.0%",
+    "4.8%",
+    "5.3%",
+    "9.5%"
+   ],
+   "c": 0,
+   "why": "Divide the $1 charge by the $20 public offering price. $1 ÷ $20 = 5%."
+  },
+  {
+   "q": "An investor buys mutual fund shares that have no front-end sales charge but carry a contingent deferred sales charge. The investor will most likely pay this charge if the shares are:",
+   "a": [
+    "redeemed within the first few years.",
+    "transferred to the investor's spouse.",
+    "held for more than 10 years.",
+    "used to reinvest dividends."
+   ],
+   "c": 0,
+   "why": "A contingent deferred sales charge is a back-end sales charge for redeeming shares early. It typically decreases over time and eventually ends."
+  },
+  {
+   "q": "Which of the following fund expenses is used to pay for marketing and distribution and is charged against the fund's assets each year?",
+   "a": [
+    "12b-1 fee",
+    "Redemption fee",
+    "Front-end sales charge",
+    "Contingent deferred sales charge"
+   ],
+   "c": 0,
+   "why": "12b-1 fees are ongoing. Distribution fees are limited to 0.75% a year, plus up to 0.25% for service."
   }
  ],
  "etfs-and-friends": [
@@ -2717,6 +3531,61 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Less trading and research usually means lower fees."
+  },
+  {
+   "q": "Which of the following is an advantage of an exchange-traded fund (ETF) compared with a traditional open-end mutual fund that tracks the same index?",
+   "a": [
+    "Its shares can be bought and sold throughout the trading day.",
+    "Its shares are guaranteed to trade at net asset value.",
+    "Its investors are protected against a decline in the index.",
+    "Its investors never pay commissions or bid-ask spreads."
+   ],
+   "c": 0,
+   "why": "ETFs trade on exchanges at market prices all day. Mutual fund orders are filled once a day at net asset value."
+  },
+  {
+   "q": "All of the following are characteristics of closed-end funds except:",
+   "a": [
+    "they must redeem shares from investors each day at net asset value.",
+    "their shares are bought and sold in the secondary market.",
+    "they typically issue a fixed number of shares in an initial offering.",
+    "their shares may trade below net asset value."
+   ],
+   "c": 0,
+   "why": "Daily redemption at net asset value describes an open-end mutual fund."
+  },
+  {
+   "q": "Which of the following statements describes a unit investment trust (UIT)?",
+   "a": [
+    "It holds a fixed portfolio and has no investment adviser managing it.",
+    "It is managed by a general partner with unlimited liability.",
+    "It issues shares that are backed only by a bank's credit.",
+    "It continuously changes its holdings to beat a market index."
+   ],
+   "c": 0,
+   "why": "A UIT sells redeemable units in a mostly unmanaged portfolio and ends on a set date."
+  },
+  {
+   "q": "A leveraged exchange-traded fund seeks to return twice the daily performance of a stock index. This product is generally least suitable for an investor who:",
+   "a": [
+    "plans to buy it and hold it for 10 years.",
+    "understands the effects of daily resetting.",
+    "can afford to lose the amount invested.",
+    "trades actively and monitors positions each day."
+   ],
+   "c": 0,
+   "why": "The fund resets every day, so its long-term return can be very different from twice the index's return."
+  },
+  {
+   "q": "An investor owns an exchange-traded note (ETN) linked to a commodity index. If the bank that issued the note becomes insolvent, the investor:",
+   "a": [
+    "may lose the investment even if the index has risen.",
+    "is protected because the note owns the commodities.",
+    "is covered by the FDIC, because a bank issued the note.",
+    "will be paid the index value by the exchange."
+   ],
+   "c": 0,
+   "why": "An ETN is unsecured debt of the issuer. It carries credit risk in addition to market risk."
   }
  ],
  "reits-and-private-funds": [
@@ -2765,7 +3634,7 @@ window.EXAM_ONLY = {
    "why": "Private equity funds buy whole companies and try to sell them later for more."
   },
   {
-   "q": "A hedge fund charges 2% of assets and 20% of profits. An investor's $500,000 earns 12% before fees. What are the total fees?",
+   "q": "A hedge fund charges 2% of starting assets and 20% of the gain before fees. An investor starts with $500,000 and earns 12% before fees. What are the total fees?",
    "a": [
     "$22,000",
     "$10,000",
@@ -2818,6 +3687,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The manager is the general partner, and the investors are limited partners."
+  },
+  {
+   "q": "To qualify for favorable federal tax treatment, a real estate investment trust (REIT) must distribute at least what percentage of its taxable income to shareholders?",
+   "a": [
+    "90%",
+    "50%",
+    "75%",
+    "100%"
+   ],
+   "c": 0,
+   "why": "A REIT that pays out at least 90% of its taxable income generally avoids corporate tax on the income it distributes. The 75% figure applies to its assets and income sources."
+  },
+  {
+   "q": "Which of the following is a common characteristic of hedge funds?",
+   "a": [
+    "They may use leverage and limit when investors can withdraw money.",
+    "They must be offered to all retail investors with a prospectus.",
+    "They must calculate a net asset value and redeem shares every day.",
+    "They are prohibited from selling securities short."
+   ],
+   "c": 0,
+   "why": "Hedge funds are private, lightly regulated pools for wealthy and institutional investors. Lockups and leverage are common."
   }
  ],
  "limited-partnerships": [
@@ -2903,7 +3794,7 @@ window.EXAM_ONLY = {
   {
    "q": "A partnership can't repay a recourse loan. What can the lender do?",
    "a": [
-    "Go after the partners' own money",
+    "Pursue the general partner’s personal assets",
     "Take only the property",
     "Sell the partners' tax losses",
     "Nothing at all"
@@ -2943,6 +3834,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "It must fit the customer's goals and finances, because it's risky and very hard to sell."
+  },
+  {
+   "q": "In a limited partnership, the general partner is responsible for which of the following?",
+   "a": [
+    "Managing the business and accepting unlimited liability",
+    "Buying back units from limited partners on request",
+    "Contributing most of the capital and avoiding management",
+    "Guaranteeing that limited partners will recover their investment"
+   ],
+   "c": 0,
+   "why": "The general partner runs the partnership and has unlimited liability. Limited partners provide most of the money and risk only what they invest."
+  },
+  {
+   "q": "An investor in a real estate limited partnership is allocated a $10,000 passive loss for the year. For federal tax purposes, this loss may generally be used to offset:",
+   "a": [
+    "income from other passive investments.",
+    "salary from the investor's employer.",
+    "interest from corporate bonds.",
+    "dividends from common stock."
+   ],
+   "c": 0,
+   "why": "Passive losses generally offset passive income. Salary is earned income, and bond interest and stock dividends are portfolio income. Unused passive losses generally carry forward."
+  },
+  {
+   "q": "A limited partnership is being liquidated. In what order are the following parties normally paid?",
+   "a": [
+    "Creditors, limited partners, general partner",
+    "Creditors, general partner, limited partners",
+    "Limited partners, creditors, general partner",
+    "General partner, creditors, limited partners"
+   ],
+   "c": 0,
+   "why": "Creditors come first. Limited partners are paid before the general partner."
   }
  ],
  "annuities": [
@@ -3067,6 +3991,50 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "States set how long it lasts, generally 10 to 30 days."
+  },
+  {
+   "q": "Which of the following statements about a variable annuity is true?",
+   "a": [
+    "The investment risk in the separate account is borne by the contract owner.",
+    "It may be sold by an individual who holds only an insurance license.",
+    "Its earnings are taxed each year during the accumulation phase.",
+    "The insurance company guarantees the return of the separate account."
+   ],
+   "c": 0,
+   "why": "A variable annuity is a security because the owner carries the investment risk. Earnings grow tax deferred."
+  },
+  {
+   "q": "A 62-year-old customer invested $40,000 of after-tax money in a nonqualified variable annuity that is now worth $55,000. If the customer withdraws $10,000 without annuitizing, how is the withdrawal taxed?",
+   "a": [
+    "The entire $10,000 is taxed as ordinary income.",
+    "The entire $10,000 is taxed as a long-term capital gain.",
+    "The entire $10,000 is a tax-free return of principal.",
+    "The entire $10,000 is taxed as ordinary income, plus a 10% penalty."
+   ],
+   "c": 0,
+   "why": "Earnings come out first, and the contract has $15,000 of them. The customer is over 59½, so no penalty applies."
+  },
+  {
+   "q": "An annuity owner with no spouse or dependents wants the largest possible monthly payment and is not concerned about leaving money to anyone. Which of the following payout options best meets this goal?",
+   "a": [
+    "Life only",
+    "Life with a 10-year period certain",
+    "Life with a 20-year period certain",
+    "Joint and last survivor"
+   ],
+   "c": 0,
+   "why": "Payments stop at the owner's death, so the insurer can pay more each month. Added guarantees lower the payment."
+  },
+  {
+   "q": "A 58-year-old customer owns a variable annuity that will have no surrender charge after next month. A registered representative recommends exchanging it now for a new variable annuity with similar features, higher annual fees and a new seven-year surrender period. Which of the following is the best evaluation of this recommendation?",
+   "a": [
+    "It is unsuitable, because the customer pays more and gains little benefit.",
+    "It is unsuitable, because annuities may not be exchanged after age 55.",
+    "It is suitable, because the exchange is not subject to current taxes.",
+    "It is suitable, because all variable annuities have surrender charges."
+   ],
+   "c": 0,
+   "why": "Tax deferral alone doesn't justify an exchange. The customer would face higher costs and a new surrender period."
   }
  ],
  "529-and-able": [
@@ -3168,11 +4136,22 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The person who opens it stays in control and can change the beneficiary."
+  },
+  {
+   "q": "A grandparent opens a 529 savings plan for a grandchild who later decides not to attend college. Which of the following actions allows the grandparent to avoid taxes and penalties on the account's earnings?",
+   "a": [
+    "Naming another eligible family member as the beneficiary",
+    "Withdrawing the entire balance within one year of opening the account",
+    "Withdrawing the money to buy a car for the grandchild",
+    "Transferring the account to a taxable brokerage account"
+   ],
+   "c": 0,
+   "why": "The beneficiary may be changed to another eligible family member. Earnings on nonqualified withdrawals are taxed and usually carry a 10% penalty."
   }
  ],
  "options-basics": [
   {
-   "q": "A stock is at $52, and a 50 call has a premium of 3.50. How does that premium break down?",
+   "q": "A stock trades at $52. Before expiration, a $50 call costs $3.50 per share. How does that premium break down?",
    "a": [
     "$2.00 intrinsic, $1.50 time",
     "$1.50 intrinsic, $2.00 time",
@@ -3393,6 +4372,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "3 contracts x 100 shares x $1.50."
+  },
+  {
+   "q": "An investor who has no position in XYZ stock writes 1 XYZ October 50 call at a premium of $4. Which of the following statements about this position is correct?",
+   "a": [
+    "The maximum gain is $400, and the potential loss is unlimited.",
+    "The maximum gain is unlimited, and the maximum loss is $400.",
+    "The maximum gain is $400, and the maximum loss is $4,600.",
+    "The breakeven price at expiration is $46."
+   ],
+   "c": 0,
+   "why": "One standard call covers 100 shares. The writer can keep at most $4 × 100 = $400, but the cost to buy shares for delivery can rise without limit. Breakeven at expiration is $50 + $4 = $54."
+  },
+  {
+   "q": "An investor buys 1 ABC June 40 call at a premium of $3. At expiration, ABC stock is trading at $48. If the investor exercises the call and immediately sells the stock, what is the profit before commissions?",
+   "a": [
+    "$500",
+    "$300",
+    "$800",
+    "$1,100"
+   ],
+   "c": 0,
+   "why": "The stock is worth $8 more than the strike price. $8 - $3 premium = $5 per share, or $500 for 100 shares."
   }
  ],
  "put-options": [
@@ -3483,6 +4484,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "If the put is exercised, the seller must buy at the strike price."
+  },
+  {
+   "q": "An investor buys 1 XYZ September 60 put at a premium of $5. The stock is trading at $48 at expiration. What is the investor's profit before commissions?",
+   "a": [
+    "$700",
+    "$500",
+    "$1,200",
+    "$1,700"
+   ],
+   "c": 0,
+   "why": "The put is worth $60 - $48 = $12. $12 - $5 premium = $7 per share, or $700 for 100 shares."
+  },
+  {
+   "q": "An investor writes one standard GHI November 30 put for a premium of $2 per share and has no other position. Ignoring fees, what is the investor's maximum possible loss?",
+   "a": [
+    "$2,800",
+    "Unlimited",
+    "$3,000",
+    "$200"
+   ],
+   "c": 0,
+   "why": "If the stock falls to zero, the investor must buy 100 shares at $30, a cost of $3,000. The $200 premium reduces the loss to $2,800."
   }
  ],
  "covered-calls-protective-puts": [
@@ -3543,7 +4566,7 @@ window.EXAM_ONLY = {
    "see": "closing-options"
   },
   {
-   "q": "An investor owns stock at $40 and sells a 45 call for $1.50. What is the most they can make?",
+   "q": "An investor buys 100 shares at $40 and writes one standard $45 call for $1.50 per share. Ignoring fees and dividends, what is the maximum total gain?",
    "a": [
     "$650",
     "$150",
@@ -3596,6 +4619,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The premium lowers the cost by $2."
+  },
+  {
+   "q": "A customer owns 100 shares of a stock that has risen sharply. The customer wants to keep the stock but protect against a large decline over the next three months. Which of the following positions best meets this goal?",
+   "a": [
+    "Buying a put on the stock",
+    "Writing a put on the stock",
+    "Buying a call on the stock",
+    "Writing a call on the stock"
+   ],
+   "c": 0,
+   "why": "A long put gives the right to sell at the strike price. A covered call brings in income but protects only by the amount of the premium."
+  },
+  {
+   "q": "An investor buys 100 shares of ABC at $45 and writes 1 ABC 50 call at a premium of $2. What is the maximum possible gain on the combined position?",
+   "a": [
+    "$700",
+    "$200",
+    "$500",
+    "$4,300"
+   ],
+   "c": 0,
+   "why": "The investor can gain $5 on the stock up to the strike price and keeps the $2 premium. $7 x 100 = $700."
   }
  ],
  "investment-risks": [
@@ -3611,7 +4656,7 @@ window.EXAM_ONLY = {
    "why": "The problem hit one company, not the whole market."
   },
   {
-   "q": "Which investor faces the most reinvestment risk?",
+   "q": "Over the next five years, which investor most frequently faces the risk of reinvesting maturing principal at lower rates?",
    "a": [
     "One who keeps rolling over 3-month T-bills",
     "One holding a 20-year zero-coupon bond",
@@ -3666,7 +4711,7 @@ window.EXAM_ONLY = {
    "why": "The government is expected to pay, but the price can still swing a lot."
   },
   {
-   "q": "An American buys bonds from the German government. Compared with Treasuries, which risk is added?",
+   "q": "An American buys euro-denominated bonds from the German government. Compared with Treasuries, which risk is added?",
    "a": [
     "Currency risk",
     "Prepayment risk",
@@ -3686,6 +4731,17 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Credit risk, also called default risk, is the chance of not being paid."
+  },
+  {
+   "q": "Which of the following risks cannot be reduced by owning a diversified portfolio of common stocks?",
+   "a": [
+    "Market risk",
+    "Business risk",
+    "Regulatory risk that affects one industry",
+    "Financial risk of a single company"
+   ],
+   "c": 0,
+   "why": "Market, or systematic, risk affects nearly all stocks. Risks tied to one company or industry can be reduced by diversifying."
   }
  ],
  "diversification": [
@@ -3787,6 +4843,17 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Positive alpha means the manager beat what the market risk alone would explain."
+  },
+  {
+   "q": "An investor holds shares of 12 different regional banks. To reduce nonsystematic risk most effectively, the investor should:",
+   "a": [
+    "add stocks from several unrelated industries.",
+    "buy the bank shares on margin.",
+    "add shares of three more regional banks.",
+    "move all of the money into the largest bank."
+   ],
+   "c": 0,
+   "why": "The banks are likely to be affected by the same events. Spreading money across industries reduces the risk tied to any one of them."
   }
  ],
  "order-types": [
@@ -3900,6 +4967,50 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Remember BLiSS: Buy Limits and Sell Stops go below."
+  },
+  {
+   "q": "A customer owns stock trading at $52 and enters a good-til-canceled order to sell 100 shares at 48 stop, 47 limit. After the close, the company reports poor earnings. The stock opens the next morning at $44 and keeps falling. Which of the following is the most likely outcome?",
+   "a": [
+    "The order is triggered, but the shares are not sold.",
+    "The shares are sold at about $44.",
+    "The shares are sold at $48.",
+    "The shares are sold at $47."
+   ],
+   "c": 0,
+   "why": "The opening trade at $44 triggers the $48 sell stop. The resulting limit order can sell only at $47 or higher, so it stays unfilled as the price falls."
+  },
+  {
+   "q": "A stock is trading at $50 per share. An investor wants to buy it only if the price falls to $46 or lower. Which of the following orders should the investor enter?",
+   "a": [
+    "Buy limit at $46",
+    "Buy stop at $46",
+    "Sell limit at $46",
+    "Sell stop at $46"
+   ],
+   "c": 0,
+   "why": "A $46 buy limit sets the most the investor will pay. The order may fill at $46 or less, or it may never fill."
+  },
+  {
+   "q": "An investor owns stock that has risen from $30 to $70 per share. The investor wants to trigger a market order to sell if the stock trades at or below $63. Which order should be entered?",
+   "a": [
+    "Sell stop at $63",
+    "Buy stop at $63",
+    "Buy limit at $63",
+    "Sell limit at $63"
+   ],
+   "c": 0,
+   "why": "A sell stop at $63 triggers a market order when the stock trades at or below $63. The execution price may be lower. A sell limit at $63 could fill immediately near $70."
+  },
+  {
+   "q": "A customer enters a limit order to buy stock and gives no instruction about how long the order should remain open. If the order is not executed by the close, it will be:",
+   "a": [
+    "canceled at the end of the day.",
+    "held open for 30 days.",
+    "converted to a market order at the next opening.",
+    "carried over until it is executed."
+   ],
+   "c": 0,
+   "why": "An order is treated as a day order unless the customer specifies otherwise, such as good-til-canceled."
   }
  ],
  "bid-ask": [
@@ -4001,6 +5112,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The spread is the ask minus the bid."
+  },
+  {
+   "q": "A stock is quoted at 24.10 bid, 24.25 ask. A customer who enters a market order to sell 100 shares will most likely receive:",
+   "a": [
+    "$24.10 per share.",
+    "$24.15 per share.",
+    "$24.25 per share.",
+    "$24.35 per share."
+   ],
+   "c": 0,
+   "why": "The bid is what a buyer offers. A market sell order can execute at the $24.10 bid if the quote holds and enough shares are bid for."
+  },
+  {
+   "q": "A market maker quotes a stock at 15.20 bid, 15.32 ask. The difference of $0.12 per share is known as the:",
+   "a": [
+    "spread.",
+    "premium.",
+    "commission.",
+    "accrued interest."
+   ],
+   "c": 0,
+   "why": "The spread is the ask price minus the bid price. Stocks that trade less often usually have wider spreads."
+  },
+  {
+   "q": "A broker-dealer sells stock to a customer from its own inventory. In this transaction, the firm acts as a:",
+   "a": [
+    "principal and earns a markup.",
+    "broker and earns a markup.",
+    "principal and earns a commission.",
+    "broker and earns a commission."
+   ],
+   "c": 0,
+   "why": "A firm that trades from its own account is a principal, or dealer. A firm that finds the other side for a customer is an agent, or broker, and charges a commission."
   }
  ],
  "long-and-short": [
@@ -4082,15 +5226,15 @@ window.EXAM_ONLY = {
    "why": "The best case is a stock that falls to zero. The possible loss is what's unlimited."
   },
   {
-   "q": "A stock has fallen 12% today. What happens to short sales for the rest of the day?",
+   "q": "A listed stock falls 12% from the prior close, triggering SEC Rule 201. Which restriction generally applies to nonexempt short sales for the rest of the day?",
    "a": [
-    "They must be above the best bid",
+    "They must be priced above the national best bid",
     "They're banned completely",
     "They need SEC approval",
     "Nothing changes"
    ],
    "c": 0,
-   "why": "After a 10% drop, short sales can't push the price down further. The limit lasts through the next day."
+   "why": "The alternative uptick rule is triggered by a decline of at least 10% from the prior close. It generally applies through the end of the next trading day."
   },
   {
    "q": "Someone who expects a stock to fall is:",
@@ -4113,6 +5257,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Long means the seller owns the stock. Short means it's borrowed."
+  },
+  {
+   "q": "An investor sells 100 shares of a stock short at $35 per share. What is the maximum possible loss on this position?",
+   "a": [
+    "Unlimited",
+    "$35,000",
+    "$3,500",
+    "$1,750"
+   ],
+   "c": 0,
+   "why": "The investor must buy the shares back, and there is no limit on how high the price can go."
+  },
+  {
+   "q": "A customer wants to sell stock short. Which of the following is required?",
+   "a": [
+    "A margin account",
+    "A fee-based advisory account",
+    "A discretionary account",
+    "A joint account"
+   ],
+   "c": 0,
+   "why": "Short sales involve borrowed shares, so they must take place in a margin account."
+  },
+  {
+   "q": "An investor sold 100 shares short at $80 and later buys 100 shares at $65 to close the position. Before costs, the investor has:",
+   "a": [
+    "a gain of $1,500.",
+    "a loss of $1,500.",
+    "a loss of $6,500.",
+    "a gain of $6,500."
+   ],
+   "c": 0,
+   "why": "The investor sold at $80 and bought at $65. $15 x 100 = $1,500."
   }
  ],
  "settlement": [
@@ -4214,6 +5391,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Regular-way settlement has been T+1 since May 2024."
+  },
+  {
+   "q": "A customer buys stock in a cash account, does not pay for it, and uses the proceeds from selling the same stock to cover the purchase. As a result, the account will be:",
+   "a": [
+    "frozen for 90 days.",
+    "reported to SIPC.",
+    "closed within 30 days.",
+    "converted to a margin account."
+   ],
+   "c": 0,
+   "why": "This is freeriding. During the 90-day freeze, the customer must have the full cash in the account before buying."
+  },
+  {
+   "q": "A customer buys 100 shares of common stock in a regular-way trade on a Friday. If there are no holidays, the trade will settle on the following:",
+   "a": [
+    "Monday.",
+    "Friday.",
+    "Tuesday.",
+    "Wednesday."
+   ],
+   "c": 0,
+   "why": "Regular-way settlement for stock is one business day after the trade date."
+  },
+  {
+   "q": "A customer buys $5,000 of stock in a cash account and has paid nothing by the Regulation T deadline. If no extension is obtained, the broker-dealer must generally:",
+   "a": [
+    "cancel or liquidate the unpaid purchase.",
+    "report the customer to the Federal Reserve.",
+    "transfer the securities to a margin account.",
+    "lend the customer the money at the prime rate."
+   ],
+   "c": 0,
+   "why": "Regulation T generally requires the firm to cancel or liquidate the unpaid purchase promptly. The amount due here exceeds the $1,000 exception."
   }
  ],
  "margin": [
@@ -4327,6 +5537,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Equity is $30,000, and $30,000 / $50,000 is 60%."
+  },
+  {
+   "q": "A customer's margin account holds stock worth $20,000 and has a debit balance of $10,000. If the stock falls to $14,000, what is the customer's equity?",
+   "a": [
+    "$4,000",
+    "$3,500",
+    "$7,000",
+    "$10,000"
+   ],
+   "c": 0,
+   "why": "Equity is market value minus the debit balance: $14,000 - $10,000 = $4,000. The debit balance doesn't change when the price does."
+  },
+  {
+   "q": "A customer opens a margin account and buys 400 shares of a listed stock at $30 per share as the first trade. Under Regulation T, the customer must deposit:",
+   "a": [
+    "$6,000.",
+    "$2,000.",
+    "$3,000.",
+    "$12,000."
+   ],
+   "c": 0,
+   "why": "At $30 per share, 400 shares cost $12,000. The 50% Regulation T initial margin requirement is $6,000."
+  },
+  {
+   "q": "What is FINRA's minimum maintenance requirement for a customer's long positions in margin-eligible stocks in a regular margin account?",
+   "a": [
+    "25% of the current market value",
+    "30% of the current market value",
+    "50% of the original purchase price",
+    "50% of the current market value"
+   ],
+   "c": 0,
+   "why": "The 30% figure applies to most short stock positions. Regulation T's 50% is the initial requirement. Firms may set higher levels."
   }
  ],
  "account-types": [
@@ -4440,6 +5683,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "A qualified principal reviews the customer's experience and finances first."
+  },
+  {
+   "q": "A customer calls a registered representative and says, \"Buy 200 shares of ABC today whenever you think the price is right.\" The customer has not signed any written authorization. The representative may:",
+   "a": [
+    "enter the order, because only time and price are left to the representative.",
+    "not enter the order, because the customer did not choose the action.",
+    "enter the order only after a principal approves it as discretionary.",
+    "not enter the order until the customer signs a power of attorney."
+   ],
+   "c": 0,
+   "why": "The customer chose the action, the asset and the amount. Choosing only the time or price isn't discretion, and the instruction is good for that day."
+  },
+  {
+   "q": "A retired customer makes one or two trades a year. A registered representative recommends moving the customer to an account that charges 1.25% of assets each year and includes unlimited trading. This recommendation raises a concern about:",
+   "a": [
+    "reverse churning.",
+    "selling away.",
+    "freeriding.",
+    "interpositioning."
+   ],
+   "c": 0,
+   "why": "Placing a customer who rarely trades in a fee-based account mainly to collect the fee is reverse churning."
   }
  ],
  "account-registrations": [
@@ -4532,7 +5797,7 @@ window.EXAM_ONLY = {
    "why": "The money belongs to the child, but the custodian manages it."
   },
   {
-   "q": "In a joint account, one owner calls to sell some stock. The firm should:",
+   "q": "Both owners of a joint account have individual trading authority. One calls to sell some stock. The firm should:",
    "a": [
     "Accept the order",
     "Wait for the other owner to agree",
@@ -4541,11 +5806,66 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Either owner can trade. But checks are made out to all of the owners."
+  },
+  {
+   "q": "Two siblings own a brokerage account as joint tenants with right of survivorship. When one sibling dies, that sibling's interest in the account passes to:",
+   "a": [
+    "the surviving sibling.",
+    "the deceased sibling's estate.",
+    "the beneficiary named in the deceased sibling's will.",
+    "the deceased sibling's spouse."
+   ],
+   "c": 0,
+   "why": "With right of survivorship, the surviving owner takes the whole account. It doesn't pass through the will."
+  },
+  {
+   "q": "A parent is the custodian of an UTMA account for a 10-year-old child. Which of the following actions is prohibited in the account?",
+   "a": [
+    "Buying securities on margin",
+    "Buying shares of a mutual fund",
+    "Selling a stock at a loss",
+    "Reinvesting cash dividends"
+   ],
+   "c": 0,
+   "why": "Custodial accounts can't use margin. The custodian must manage the assets prudently for the child."
+  },
+  {
+   "q": "A registered representative learns that a customer with an individual account has died. Which of the following should the firm do first?",
+   "a": [
+    "Mark the account as deceased and cancel all open orders",
+    "Transfer the assets to the customer's closest relative",
+    "Sell all of the securities and mail a check to the family",
+    "Continue to follow the instructions of the person with power of attorney"
+   ],
+   "c": 0,
+   "why": "The firm freezes activity and waits for documents such as a death certificate and letters testamentary. A power of attorney ends at death."
+  },
+  {
+   "q": "Three friends own an account as tenants in common, with interests of 50%, 30% and 20%. If the friend who owns 50% dies, that interest passes to:",
+   "a": [
+    "the deceased friend's estate.",
+    "the state in which the account was opened.",
+    "the two surviving friends in proportion to their interests.",
+    "the two surviving friends equally."
+   ],
+   "c": 0,
+   "why": "Tenants in common have no right of survivorship. Each owner's share goes to that owner's estate."
+  },
+  {
+   "q": "An unmarried customer wants the assets in an individual brokerage account to pass directly to a niece without going through probate. The customer wants to keep full control of the account while alive. Which of the following registrations best meets these goals?",
+   "a": [
+    "Transfer on death",
+    "Joint tenants with right of survivorship",
+    "Tenants in common",
+    "Uniform Transfers to Minors Act"
+   ],
+   "c": 0,
+   "why": "Transfer on death names a beneficiary who has no rights until the owner dies. Joint registration would make the niece an owner now."
   }
  ],
  "retirement-accounts": [
   {
-   "q": "A 62-year-old opened a Roth IRA 8 years ago and takes out $15,000. How is it taxed?",
+   "q": "A 62-year-old first contributed to a Roth IRA eight years ago and now takes out $15,000. How is the distribution taxed federally?",
    "a": [
     "It isn't taxed",
     "As ordinary income",
@@ -4612,7 +5932,7 @@ window.EXAM_ONLY = {
    "see": "deferred-comp"
   },
   {
-   "q": "A 74-year-old's IRA was worth $255,000 at the end of last year. The IRS divisor is 25.5. What is this year's RMD?",
+   "q": "A 74-year-old's traditional IRA was worth $255,000 at the end of last year. The IRS divisor is 25.5. What is this year's RMD?",
    "a": [
     "$10,000",
     "$25,500",
@@ -4638,8 +5958,8 @@ window.EXAM_ONLY = {
    "a": [
     "A Roth IRA",
     "A traditional IRA",
-    "A SEP IRA",
-    "A SIMPLE IRA"
+    "A traditional SEP IRA",
+    "A traditional SIMPLE IRA"
    ],
    "c": 0,
    "why": "The money was already taxed, so the IRS isn't waiting for it."
@@ -4654,6 +5974,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Transfers have no tax, no 60-day clock and no yearly limit."
+  },
+  {
+   "q": "A 63-year-old customer opened a first Roth IRA eight years ago and has contributed every year since. If the customer withdraws the entire account this year, the withdrawal will be:",
+   "a": [
+    "free of federal income tax.",
+    "taxed as a long-term capital gain.",
+    "taxed on the earnings only, plus a 10% penalty.",
+    "taxed as ordinary income."
+   ],
+   "c": 0,
+   "why": "The customer is over 59½ and has met the five-year rule, so the withdrawal is qualified and tax free."
+  },
+  {
+   "q": "A 45-year-old customer withdraws $8,000 from a traditional IRA to buy a car. All contributions to the IRA were tax deductible. For federal tax purposes, the withdrawal is generally subject to:",
+   "a": [
+    "ordinary income tax and a 10% penalty.",
+    "a 10% penalty only.",
+    "ordinary income tax only.",
+    "long-term capital gains tax only."
+   ],
+   "c": 0,
+   "why": "The customer is under 59½, and buying a car isn't an exception to the early withdrawal penalty."
   }
  ],
  "know-your-customer": [
@@ -4669,7 +6011,7 @@ window.EXAM_ONLY = {
    "why": "With a short time horizon, safety and quick access matter more than growth."
   },
   {
-   "q": "A representative recommends the more expensive of two nearly identical funds because it pays a bigger commission. Which rule does this break most directly?",
+   "q": "A representative recommends to a retail customer the more expensive of two nearly identical funds because it pays a bigger commission. Which rule does this break most directly?",
    "a": [
     "Regulation Best Interest",
     "Regulation T",
@@ -4724,7 +6066,7 @@ window.EXAM_ONLY = {
    "why": "Identity information is required. Financial details are not, but the firm needs them to recommend anything."
   },
   {
-   "q": "How often must a firm send customers their account information to check?",
+   "q": "For a retail account subject to the account record rule, how often must the broker send the customer updated information for verification after the initial mailing, even if nothing has changed?",
    "a": [
     "At least every 36 months",
     "Every month",
@@ -4755,6 +6097,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Regulation Best Interest and suitability need a recommendation. Knowing your customer doesn't."
+  },
+  {
+   "q": "Under the customer identification program rules, a broker-dealer must obtain all of the following before opening an account for an individual except the customer's:",
+   "a": [
+    "employment history.",
+    "taxpayer or other identification number.",
+    "residential or business address.",
+    "date of birth."
+   ],
+   "c": 0,
+   "why": "The required items are name, date of birth, address and an identification number. Other facts are collected for the customer's profile."
+  },
+  {
+   "q": "A 34-year-old customer with a high income, a well-funded retirement plan and an aggressive risk tolerance has saved $80,000 for a down payment on a home. The customer plans to buy the home in about 12 months and asks a registered representative how to invest the money until then. Which of the following recommendations is most suitable?",
+   "a": [
+    "A money market fund, because the customer will need the money soon",
+    "A variable annuity, because the customer's earnings would be tax deferred",
+    "A long-term municipal bond fund, because the customer has a high income",
+    "A growth stock fund, because the customer has an aggressive risk tolerance"
+   ],
+   "c": 0,
+   "why": "The customer needs the down payment within a year. A money market fund offers liquidity and seeks to preserve principal. The stock and long-term bond funds could lose value just when the customer needs the cash."
+  },
+  {
+   "q": "A customer names a sibling as the trusted contact person on a brokerage account. The firm may contact the sibling to:",
+   "a": [
+    "discuss possible financial exploitation of the customer.",
+    "obtain approval for a recommended trade.",
+    "receive instructions to withdraw money.",
+    "request payment for a margin call."
+   ],
+   "c": 0,
+   "why": "The firm may discuss suspected exploitation with the sibling. Being named a trusted contact alone gives the sibling no authority to trade or withdraw money."
   }
  ],
  "money-laundering": [
@@ -4879,6 +6254,50 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "It's a crime even when the cash itself is legal."
+  },
+  {
+   "q": "A customer deposits $6,000 in cash at a broker-dealer in the morning and another $5,500 in cash that afternoon. Which of the following actions must the firm take?",
+   "a": [
+    "File a currency transaction report, because the deposits total more than $10,000 in one day",
+    "Notify the customer that a suspicious activity report has been filed",
+    "Freeze the account until the customer proves where the cash came from",
+    "Take no action, because neither deposit is more than $10,000"
+   ],
+   "c": 0,
+   "why": "Cash deposits made on the same day are added together. Telling a customer about a suspicious activity report isn't allowed."
+  },
+  {
+   "q": "Over four days, a customer makes cash deposits of $9,500, $9,200, $9,800 and $9,000 at different branches of the same firm. The customer is most likely attempting to:",
+   "a": [
+    "avoid the filing of a currency transaction report.",
+    "qualify for a mutual fund breakpoint.",
+    "avoid the Regulation T initial margin requirement.",
+    "increase the coverage provided by SIPC."
+   ],
+   "c": 0,
+   "why": "Cash transactions totaling more than $10,000 in one business day generally trigger a currency transaction report. Deliberately splitting deposits to avoid that report is illegal structuring."
+  },
+  {
+   "q": "A firm files a suspicious activity report about a customer. The customer later asks the registered representative whether any reports have been filed. The representative should:",
+   "a": [
+    "not disclose that a report was filed.",
+    "confirm the report but not explain the reason for it.",
+    "tell the customer to request a copy from the SEC.",
+    "give the customer a copy after redacting the firm's notes."
+   ],
+   "c": 0,
+   "why": "It's illegal to tell the subject of a suspicious activity report that it exists."
+  },
+  {
+   "q": "Before opening an account, a broker-dealer finds that the applicant's name matches a name on the Specially Designated Nationals list. This list is maintained by the:",
+   "a": [
+    "Office of Foreign Assets Control.",
+    "Municipal Securities Rulemaking Board.",
+    "Securities Investor Protection Corporation.",
+    "Federal Open Market Committee."
+   ],
+   "c": 0,
+   "why": "The Office of Foreign Assets Control (OFAC) is part of the U.S. Treasury. U.S. firms generally cannot transact with anyone confirmed to be on its Specially Designated Nationals list without authorization."
   }
  ],
  "measuring-returns": [
@@ -4992,6 +6411,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "$300 of income plus $500 of growth is $800, or 8% of $10,000."
+  },
+  {
+   "q": "In a taxable brokerage account, a customer sells 100 shares of a stock at a loss and buys 100 shares of the same stock 20 days later. For federal tax purposes, the loss is:",
+   "a": [
+    "disallowed for now and added to the cost basis of the new shares.",
+    "deductible only if the new shares are held for more than one year.",
+    "deductible in full in the year of the sale.",
+    "permanently lost, with no effect on the new shares."
+   ],
+   "c": 0,
+   "why": "Repurchasing the same stock within 30 days of the loss triggers the wash sale rule. The disallowed loss increases the replacement shares' cost basis, deferring the loss."
+  },
+  {
+   "q": "An investor buys a stock at $50 per share, receives $2 per share in dividends and sells the stock one year later at $54 per share. What is the investor's total return?",
+   "a": [
+    "12%",
+    "4%",
+    "8%",
+    "16%"
+   ],
+   "c": 0,
+   "why": "The gain is $4 and the dividends are $2. $6 / $50 = 12%."
+  },
+  {
+   "q": "A bond fund returned 9% during a year in which inflation was 5%. The investor’s approximate real rate of return was:",
+   "a": [
+    "4%.",
+    "5%.",
+    "9%.",
+    "14%."
+   ],
+   "c": 0,
+   "why": "To approximate real return, subtract inflation from the nominal return. 9% − 5% = 4%."
   }
  ],
  "market-manipulation": [
@@ -5085,7 +6537,7 @@ window.EXAM_ONLY = {
    "why": "Firms can't work together or bully each other over prices."
   },
   {
-   "q": "A firm quotes the same over-the-counter stock in two different systems. The quotes must:",
+   "q": "Under FINRA Rule 6438, a firm displays priced quotations for the same OTC equity security in two real-time quotation systems. The firm must generally:",
    "a": [
     "Show the same price",
     "Be at least a penny apart",
@@ -5093,7 +6545,7 @@ window.EXAM_ONLY = {
     "Last for only a minute"
    ],
    "c": 0,
-   "why": "Two prices for one stock would mislead other investors."
+   "why": "A member displaying priced quotations for the same OTC equity security in multiple real-time quotation media generally must display the same bid and offer prices in each."
   },
   {
    "q": "A trader buys heavily right at 9:30 a.m. to push up a stock's first price. This is called:",
@@ -5116,13 +6568,46 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Firms must sell new issues to the public. In a cash account, freeriding means selling before paying."
+  },
+  {
+   "q": "A trader learns that a large customer order to buy a thinly traded stock is about to be entered. The trader buys the stock for the firm's account first. This prohibited practice is known as:",
+   "a": [
+    "front running.",
+    "marking the close.",
+    "backing away.",
+    "interpositioning."
+   ],
+   "c": 0,
+   "why": "Front running is trading ahead of a customer's large order to profit from the price change it may cause."
+  },
+  {
+   "q": "A trader repeatedly buys and sells the same stock between accounts the trader owns to make the stock appear actively traded. No change in beneficial ownership occurs. This activity is best described as:",
+   "a": [
+    "market manipulation through wash trades.",
+    "a normal market-making activity.",
+    "a legal form of arbitrage.",
+    "a stabilizing transaction."
+   ],
+   "c": 0,
+   "why": "Trades with no real change in ownership create a false picture of demand. They are prohibited under the Securities Exchange Act of 1934."
+  },
+  {
+   "q": "A person buys shares of a small company, posts false claims about a new product on social media and sells the shares after the price jumps. This scheme is known as:",
+   "a": [
+    "a pump and dump.",
+    "a matched order.",
+    "marking the close.",
+    "spoofing."
+   ],
+   "c": 0,
+   "why": "The person inflates the price with false information and then sells to investors who believed it."
   }
  ],
  "insider-trading": [
   {
-   "q": "A worker at a printing company sees secret merger papers and buys the stock before the news comes out. Is this insider trading?",
+   "q": "A printing company employee breaches a duty of confidentiality by trading on secret merger plans before the news comes out. Is this insider trading?",
    "a": [
-    "Yes, anyone can break the law this way",
+    "Yes, the worker misused material nonpublic information",
     "Yes, but only if the stock goes up",
     "No, the worker isn't an executive",
     "No, the worker wasn't paid for a tip"
@@ -5217,6 +6702,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The public needs a chance to see it before insiders can trade."
+  },
+  {
+   "q": "A company's chief financial officer privately warns a close friend of a large, unexpected loss so the friend can sell before the public announcement. The friend knows the information is confidential and sells on the tip. Who may be liable for insider trading?",
+   "a": [
+    "Both the officer and the friend",
+    "The officer only",
+    "The friend only",
+    "Neither, because the friend does not work for the company"
+   ],
+   "c": 0,
+   "why": "The officer deliberately gave material nonpublic information to a friend as a trading advantage. The friend knew about the breach and traded on the tip. Both may be liable."
+  },
+  {
+   "q": "A printing company employee agrees to keep a client's merger plans confidential. Using those plans, the employee secretly buys shares of the target before the merger is announced. Which statement is true?",
+   "a": [
+    "The employee has violated insider trading rules by using material nonpublic information.",
+    "The employee has not violated insider trading rules unless the merger is completed.",
+    "The employee has not violated insider trading rules, because the employee is not a corporate officer.",
+    "The employee has violated insider trading rules only if the stock was bought on margin."
+   ],
+   "c": 0,
+   "why": "The employee breached a duty of confidentiality by trading on material nonpublic information. This is insider trading under the misappropriation theory."
   }
  ],
  "records-and-privacy": [
@@ -5243,7 +6750,7 @@ window.EXAM_ONLY = {
    "why": "Basic corporate documents are kept as long as the firm exists."
   },
   {
-   "q": "Hackers steal customer data from a firm. Under Regulation S-P, how soon must the affected customers be told?",
+   "q": "A broker-dealer becomes aware of a breach requiring customer notice under Regulation S-P. With no authorized delay, what is the outside deadline for notifying affected customers?",
    "a": [
     "Within 30 days",
     "Within 90 days",
@@ -5251,7 +6758,7 @@ window.EXAM_ONLY = {
     "Only if they ask"
    ],
    "c": 0,
-   "why": "The firm also has to have written procedures for handling a breach."
+   "why": "Notify affected customers as soon as practicable, no later than 30 days after becoming aware of a covered incident, absent an authorized delay."
   },
   {
    "q": "How often must a firm review its business continuity plan?",
@@ -5318,11 +6825,22 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The statement itself tells customers to do this. It protects them if there's a dispute."
+  },
+  {
+   "q": "Which of the following is a primary purpose of a broker-dealer's business continuity plan?",
+   "a": [
+    "Making sure customers can reach their funds and securities after a disruption",
+    "Setting the sales goals for each branch office",
+    "Guaranteeing that the firm remains profitable during a recession",
+    "Protecting customers against losses caused by market declines"
+   ],
+   "c": 0,
+   "why": "The plan covers data backup, communication, alternate locations and access to customer assets in an emergency."
   }
  ],
  "prohibited-conduct": [
   {
-   "q": "A representative buys a stock for a customer without asking, and it doubles. Is this a violation?",
+   "q": "A representative buys stock without authorization in a nondiscretionary account. The stock doubles. Is this a violation?",
    "a": [
     "Yes, the trade was unauthorized",
     "Yes, but only if the customer complains",
@@ -5388,11 +6906,11 @@ window.EXAM_ONLY = {
    "why": "Gains and losses follow what each one put in: 30%."
   },
   {
-   "q": "A firm's rules allow loans between reps and close family. Whose loan would still be a problem?",
+   "q": "A firm permits immediate-family loans and ordinary bank loans on standard terms. Borrowing from which customer would still pose a problem under these rules?",
    "a": [
     "A customer the rep met last month",
     "The rep's mother",
-    "A bank that's a customer",
+    "A bank lending on its usual commercial terms",
     "The rep's brother"
    ],
    "c": 0,
@@ -5419,6 +6937,50 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The firm can call the trusted contact and may hold a suspicious withdrawal for a while."
+  },
+  {
+   "q": "Which of the following is the strongest sign of churning in a customer's account?",
+   "a": [
+    "Frequent trades that generate high costs with little benefit to the customer",
+    "Several purchases of different funds from the same fund family",
+    "A long-term position that has not been traded in three years",
+    "A large loss on a single stock that the customer asked to buy"
+   ],
+   "c": 0,
+   "why": "Churning is excessive trading to generate commissions. Regulators look at turnover and costs compared with the account's size and goals."
+  },
+  {
+   "q": "To persuade a customer to buy a stock, a registered representative promises to reimburse any losses from personal funds. This action is:",
+   "a": [
+    "prohibited, because a representative may not guarantee a customer against loss.",
+    "prohibited, unless the customer signs a written release.",
+    "permitted, if the amount is less than $5,000.",
+    "permitted, because the money belongs to the representative."
+   ],
+   "c": 0,
+   "why": "A representative may not promise to cover a customer's investment losses. A written release cannot authorize that guarantee."
+  },
+  {
+   "q": "A registered representative deposits a customer's check into the representative's personal bank account and plans to forward the money to the firm the next day. This action is an example of:",
+   "a": [
+    "commingling.",
+    "churning.",
+    "front running.",
+    "freeriding."
+   ],
+   "c": 0,
+   "why": "Customer money can't be mixed with a representative's own money, even for a short time."
+  },
+  {
+   "q": "A 74-year-old customer suddenly asks to wire most of an account to a person the customer met online last week. The firm reasonably believes that the customer is being financially exploited. Under FINRA rules, the firm may:",
+   "a": [
+    "place a temporary hold on the withdrawal.",
+    "close the account and keep the assets.",
+    "transfer the assets to the trusted contact person.",
+    "require a relative to approve all future trades."
+   ],
+   "c": 0,
+   "why": "FINRA allows temporary holds for customers age 65 or older and for certain other vulnerable adults."
   }
  ],
  "registration": [
@@ -5445,7 +7007,7 @@ window.EXAM_ONLY = {
    "why": "The U4 has to stay current, and that includes small changes such as an address."
   },
   {
-   "q": "A representative left the business three years ago and didn't join the Maintaining Qualifications Program. What happened to their registration?",
+   "q": "A representative left the business three years ago and did not join the Maintaining Qualifications Program. What normally happened to the representative’s qualification for that registration category?",
    "a": [
     "It lapsed after two years",
     "It's good for five years",
@@ -5553,6 +7115,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "State securities laws are often called blue-sky laws."
+  },
+  {
+   "q": "A college student who is not employed by a broker-dealer passes the SIE. Which of the following statements is true?",
+   "a": [
+    "The result is valid for four years.",
+    "The student may immediately recommend securities to customers.",
+    "The result is valid for two years.",
+    "The student must join a member firm within 30 days."
+   ],
+   "c": 0,
+   "why": "For an unregistered candidate, a passing SIE result is valid for four years. Passing the SIE alone does not authorize someone to recommend or sell securities."
+  },
+  {
+   "q": "Which of the following events would subject an individual to statutory disqualification from the securities industry?",
+   "a": [
+    "A felony conviction six years ago",
+    "A personal bankruptcy two years ago",
+    "A speeding ticket last year",
+    "A customer complaint that was denied"
+   ],
+   "c": 0,
+   "why": "Any felony conviction within the past 10 years is disqualifying. A bankruptcy must be disclosed on Form U4 but isn't disqualifying."
+  },
+  {
+   "q": "Which of the following documents does a member firm file to register a new representative with FINRA?",
+   "a": [
+    "Form U4",
+    "Form ADV",
+    "Form 10-K",
+    "Form U5"
+   ],
+   "c": 0,
+   "why": "The firm files Form U4 to register a representative and Form U5 to report a termination. Investment advisers use Form ADV, and public companies file Form 10-K each year."
   }
  ],
  "continuing-education": [
@@ -5645,7 +7240,7 @@ window.EXAM_ONLY = {
    "why": "The Firm Element is written by each firm."
   },
   {
-   "q": "A rep leaves the business and joins no program. After how long does the registration lapse?",
+   "q": "After leaving the industry, how long does a representative’s registration qualification generally remain valid without the Maintaining Qualifications Program?",
    "a": [
     "2 years",
     "6 months",
@@ -5667,7 +7262,7 @@ window.EXAM_ONLY = {
    "why": "Products and rules change, so the training plan has to keep up."
   },
   {
-   "q": "Which people have to finish FINRA's own training by December 31?",
+   "q": "Which registered people must normally complete the Regulatory Element by December 31 each year, beginning the year after initial registration?",
    "a": [
     "Every registered person",
     "Only new representatives",
@@ -5676,6 +7271,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "It's due every year by December 31."
+  },
+  {
+   "q": "A registered representative does not complete the Regulatory Element of continuing education by the December 31 deadline. Which of the following applies until the training is completed?",
+   "a": [
+    "The representative may not conduct securities business.",
+    "The representative may contact only existing customers.",
+    "The representative may trade but may not earn new commissions.",
+    "The representative may continue working under closer supervision."
+   ],
+   "c": 0,
+   "why": "The registration becomes inactive. An inactive person can't perform activities that require registration."
+  },
+  {
+   "q": "Which of the following statements about the Firm Element of continuing education is true?",
+   "a": [
+    "It is planned by the member firm based on its business and risks.",
+    "It is completed once, during the first year of registration.",
+    "It is written by the SEC and is the same for all firms.",
+    "It is required only after a customer files a complaint."
+   ],
+   "c": 0,
+   "why": "Firms review their training needs each year. FINRA assigns the Regulatory Element."
+  },
+  {
+   "q": "A registered representative in good standing leaves the industry to care for a family member and joins the Maintaining Qualifications Program. If all program requirements are met, how long may the representative stay away without having to requalify by exam?",
+   "a": [
+    "Up to five years",
+    "Up to three years",
+    "Up to ten years",
+    "Up to two years"
+   ],
+   "c": 0,
+   "why": "FINRA's Maintaining Qualifications Program lets eligible participants maintain exam qualifications for up to five years after termination by completing annual continuing education. The usual period is two years."
   }
  ],
  "communications": [
@@ -5799,6 +7427,50 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "It also has to say that past results don't guarantee future ones."
+  },
+  {
+   "q": "A registered representative plans to email the same message about a fund to 40 retail customers and prospects on the same day. Under FINRA rules, this message is classified as:",
+   "a": [
+    "retail communication.",
+    "correspondence.",
+    "institutional communication.",
+    "a public appearance."
+   ],
+   "c": 0,
+   "why": "A message to more than 25 retail investors within 30 calendar days is a retail communication. For 25 or fewer, it's correspondence."
+  },
+  {
+   "q": "Over 30 calendar days, a registered representative sends a letter about a new bond issue to 18 retail customers. No other retail investors receive it. This letter is considered:",
+   "a": [
+    "correspondence.",
+    "an exempt prospectus.",
+    "institutional communication.",
+    "retail communication."
+   ],
+   "c": 0,
+   "why": "Correspondence goes to 25 or fewer retail investors within 30 calendar days."
+  },
+  {
+   "q": "A registered representative in New York (Eastern Time) wants to cold-call residential prospects in California (Pacific Time). Under FINRA's general calling hours, what is the earliest time in New York the calls may begin?",
+   "a": [
+    "11:00 a.m.",
+    "8:00 a.m.",
+    "9:00 a.m.",
+    "12:00 p.m."
+   ],
+   "c": 0,
+   "why": "Calls are allowed from 8 a.m. to 9 p.m. in the called person's local time. 8 a.m. Pacific is 11 a.m. Eastern."
+  },
+  {
+   "q": "A registered representative creates a public business profile promoting the firm’s investment products on a social media site. Under FINRA rules, this profile is generally treated as:",
+   "a": [
+    "static content that requires prior principal approval.",
+    "personal content that is outside the firm's responsibility.",
+    "interactive content that requires no supervision.",
+    "institutional communication that requires no approval."
+   ],
+   "c": 0,
+   "why": "Content that stays posted is treated like an advertisement. Live, interactive posts are supervised in a similar way to correspondence."
   }
  ],
  "gifts-and-side-jobs": [
@@ -5814,7 +7486,7 @@ window.EXAM_ONLY = {
    "why": "The host attended, so it isn't a gift. It still has to be reasonable and not too frequent."
   },
   {
-   "q": "A wholesaler already gave a representative a $180 gift this year. Under FINRA's current limit, how much more can the wholesaler give this year?",
+   "q": "A member firm gave a representative of another firm a $180 business gift this year. Assuming no other gifts, how much more may the same firm give that person this year under FINRA’s general gift limit?",
    "a": [
     "$120",
     "$0",
@@ -5847,9 +7519,9 @@ window.EXAM_ONLY = {
    "why": "MSRB Rule G-37 allows up to $250 for an official the person can vote for."
   },
   {
-   "q": "A municipal finance professional gives $100 to a governor in another state, whom they can't vote for. What can happen?",
+   "q": "A municipal finance professional contributes $100 to a governor who can influence the state’s selection of municipal underwriters. The professional cannot vote for this governor. What can happen?",
    "a": [
-    "A two-year ban on business with that issuer",
+    "A two-year ban on certain municipal securities business with that issuer",
     "Nothing, because it's under $250",
     "A lifetime ban from the industry",
     "The governor has to leave office"
@@ -5902,7 +7574,7 @@ window.EXAM_ONLY = {
    "why": "Prizes for selling one company's product push reps toward it, whether or not it fits the customer."
   },
   {
-   "q": "Which contribution can a municipal finance professional make without causing a two-year ban?",
+   "q": "Each candidate can influence the issuer’s choice of municipal underwriter. Which contribution by a municipal finance professional qualifies for the small-contribution exception for one election?",
    "a": [
     "$250 to a mayor they can vote for",
     "$250 to a mayor they can't vote for",
@@ -5922,6 +7594,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The firm has to know about private deals and approve the paid ones, because it must supervise them."
+  },
+  {
+   "q": "A registered representative wants to earn extra income by working weekends for a family member's catering business. Before starting, the representative must:",
+   "a": [
+    "give prior written notice to the member firm.",
+    "wait until the end of the calendar year.",
+    "obtain written approval from FINRA.",
+    "file a new Form U4 with the state."
+   ],
+   "c": 0,
+   "why": "Outside business activities require written notice to the firm before they begin, even when they have nothing to do with securities."
+  },
+  {
+   "q": "A registered representative is offered a fee to help a friend's private company sell its shares to investors. The offering has no connection to the representative's firm. The representative may participate only if:",
+   "a": [
+    "the firm gives prior written approval.",
+    "the friend's company registers with FINRA.",
+    "the fee is less than $300.",
+    "the investors are not customers of the firm."
+   ],
+   "c": 0,
+   "why": "This is a private securities transaction for pay. Doing it without the firm's written approval is called selling away."
+  },
+  {
+   "q": "A municipal finance professional who is not eligible to vote for a candidate for mayor contributes $200 to the candidate's campaign. If the candidate can influence the city's bond business, which of the following is the most likely result under MSRB rules?",
+   "a": [
+    "The firm may be banned from certain municipal business with the city for two years.",
+    "The city may not issue municipal bonds for two years.",
+    "The candidate must withdraw from the election.",
+    "There is no effect, because the contribution is less than $250."
+   ],
+   "c": 0,
+   "why": "The $250 exception applies only to candidates the professional can vote for. For other candidates, any contribution can trigger the ban."
   }
  ],
  "complaints-and-arbitration": [
@@ -6057,6 +7762,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The tradeoff is that there's almost no way to appeal."
+  },
+  {
+   "q": "A customer and a member firm complete a FINRA arbitration hearing, and the customer is unhappy with the award. Which of the following statements is true?",
+   "a": [
+    "The award is final and binding, with very limited grounds for a court challenge.",
+    "The award takes effect only if both parties agree to it.",
+    "The customer may appeal the award to the National Adjudicatory Council.",
+    "The customer may reject the award and request mediation."
+   ],
+   "c": 0,
+   "why": "Arbitration awards are binding. The National Adjudicatory Council hears appeals in disciplinary cases, not customer arbitrations."
+  },
+  {
+   "q": "Which of the following is considered a written customer complaint under FINRA rules?",
+   "a": [
+    "An email stating that a trade was made without the customer's permission",
+    "A text message asking for the current price of a stock",
+    "A phone call asking for a copy of an account statement",
+    "A letter asking the firm to change the customer's address"
+   ],
+   "c": 0,
+   "why": "A written complaint alleges a problem with the way the account was handled. Email and text messages count as written."
+  },
+  {
+   "q": "A customer files a FINRA arbitration claim for $30,000 against a member firm. Which of the following statements about the case is true?",
+   "a": [
+    "It qualifies for simplified arbitration with one arbitrator.",
+    "It must be heard by a panel of three arbitrators.",
+    "It may not proceed until mediation has failed.",
+    "It must be decided by the National Adjudicatory Council."
+   ],
+   "c": 0,
+   "why": "Claims of $50,000 or less use a simplified process. Mediation is voluntary."
   }
  ],
  "money-and-inflation": [
@@ -6147,11 +7885,44 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The real return is the 2% earned minus the 5% rise in prices."
+  },
+  {
+   "q": "Which of the following is most commonly used to measure changes in the prices that consumers pay for goods and services?",
+   "a": [
+    "Consumer Price Index",
+    "Gross domestic product",
+    "Balance of trade",
+    "Index of Leading Economic Indicators"
+   ],
+   "c": 0,
+   "why": "The CPI tracks the price of a basket of goods and services and is a common measure of inflation."
+  },
+  {
+   "q": "Congress passes a law that reduces income taxes and increases spending on highways during a recession. This is an example of:",
+   "a": [
+    "expansionary fiscal policy.",
+    "restrictive fiscal policy.",
+    "restrictive monetary policy.",
+    "expansionary monetary policy."
+   ],
+   "c": 0,
+   "why": "Taxes and government spending are fiscal policy. Lower taxes and higher spending are meant to increase demand."
+  },
+  {
+   "q": "An economy is experiencing high unemployment and slow growth while consumer prices continue to rise quickly. This condition is best described as:",
+   "a": [
+    "stagflation.",
+    "a peak.",
+    "a recovery.",
+    "deflation."
+   ],
+   "c": 0,
+   "why": "Stagflation combines a stagnant economy with inflation. In deflation, prices fall."
   }
  ],
  "going-public-paperwork": [
   {
-   "q": "A new issue is priced at $18 and starts to slip. Which bid by the underwriters breaks the rules?",
+   "q": "A new issue is priced at $18. Which stabilizing bid exceeds the offering price limit?",
    "a": [
     "$18.25",
     "$17.50",
@@ -6175,13 +7946,13 @@ window.EXAM_ONLY = {
   {
    "q": "Which of these brings new money into the company itself?",
    "a": [
-    "A follow-on offering",
+    "A follow-on offering of newly issued shares",
     "A secondary sale by the founder",
     "A trade on the NYSE",
     "A 2-for-1 stock split"
    ],
    "c": 0,
-   "why": "The company sells new shares in a follow-on. In the others, investors trade old shares or nothing is sold at all."
+   "why": "Proceeds from newly issued shares go to the company. An existing shareholder receives the proceeds when selling their own shares."
   },
   {
    "q": "An issuer sells securities in one state and isn't registering with the SEC. The state reviews the offering by itself. Which method is this?",
@@ -6217,7 +7988,7 @@ window.EXAM_ONLY = {
    "why": "FINRA Rule 5250 keeps quotes honest."
   },
   {
-   "q": "A founder sells some of her own shares in a registered offering, and the company sells none. What is this?",
+   "q": "The founder of a public company sells some of her own shares in a registered offering, and the company sells none. What is this?",
    "a": [
     "A secondary offering",
     "An initial public offering",
@@ -6248,6 +8019,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Buyers can still ask for the full prospectus for free."
+  },
+  {
+   "q": "The founder of a publicly traded company sells 1 million of their own shares in a registered secondary offering. Which of the following statements about the offering is true?",
+   "a": [
+    "The proceeds go to the founder, and the number of outstanding shares does not change.",
+    "The proceeds go to the company, and the number of outstanding shares does not change.",
+    "The proceeds go to the founder, and the number of outstanding shares increases.",
+    "The proceeds go to the company, and the number of outstanding shares increases."
+   ],
+   "c": 0,
+   "why": "No new shares are created. In a follow-on offering of new shares, the company gets the money and existing owners are diluted."
+  },
+  {
+   "q": "Which of the following statements about a tombstone advertisement is true?",
+   "a": [
+    "It announces basic facts about an issue and is not an offer to sell.",
+    "It must include a forecast of the issuer's earnings.",
+    "It shows that the SEC has approved the security.",
+    "It must be delivered to each buyer in place of a prospectus."
+   ],
+   "c": 0,
+   "why": "A tombstone announces a new issue and gives limited facts such as the issuer and underwriters. It does not replace a prospectus or indicate SEC approval."
+  },
+  {
+   "q": "Which of the following items is normally missing from a preliminary prospectus, also known as a red herring?",
+   "a": [
+    "The final public offering price",
+    "The issuer's financial statements",
+    "The planned use of the proceeds",
+    "A description of the issuer's business"
+   ],
+   "c": 0,
+   "why": "A preliminary prospectus may include an estimated price range. The final public offering price appears in the final prospectus."
   }
  ],
  "securities-laws": [
@@ -6338,6 +8142,50 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Congress passed it in 1970 to protect customers of brokerage firms that fail."
+  },
+  {
+   "q": "A SIPC-member broker-dealer fails while holding $200,000 of securities and $280,000 of cash for one customer. If none of the customer's property can be recovered, what is the maximum amount that SIPC will cover?",
+   "a": [
+    "$450,000",
+    "$250,000",
+    "$480,000",
+    "$500,000"
+   ],
+   "c": 0,
+   "why": "SIPC covers up to $500,000, but no more than $250,000 of that can be for cash. $200,000 + $250,000 = $450,000."
+  },
+  {
+   "q": "A corporation plans a large public offering of debentures. Which of the following laws requires an independent trustee to protect the interests of the bondholders?",
+   "a": [
+    "Trust Indenture Act of 1939",
+    "Securities Investor Protection Act of 1970",
+    "Investment Company Act of 1940",
+    "Securities Exchange Act of 1934"
+   ],
+   "c": 0,
+   "why": "The 1939 Act requires a written contract, called an indenture, and a qualified trustee for large corporate bond issues."
+  },
+  {
+   "q": "The primary purpose of the Securities Act of 1933 is to:",
+   "a": [
+    "require full and fair disclosure for new issues of securities.",
+    "insure customers against the failure of a broker-dealer.",
+    "set registration standards for investment advisers.",
+    "regulate trading in the secondary market."
+   ],
+   "c": 0,
+   "why": "The 1933 Act covers new issues. The Securities Exchange Act of 1934 covers secondary market trading."
+  },
+  {
+   "q": "The Securities Exchange Act of 1934 addresses all of the following except:",
+   "a": [
+    "the registration of new issues before they are sold.",
+    "the regulation of broker-dealers and exchanges.",
+    "the prohibition of manipulative trading practices.",
+    "the creation of the SEC."
+   ],
+   "c": 0,
+   "why": "Registration of new issues falls under the Securities Act of 1933."
   }
  ],
  "more-munis": [
@@ -6450,6 +8298,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Rule G-17 says to deal fairly with everyone and never deceive them."
+  },
+  {
+   "q": "A municipal authority issues industrial development revenue bonds to build a factory that will be leased to a private corporation. An investor should evaluate the credit quality of these bonds mainly by reviewing the:",
+   "a": [
+    "corporation's ability to make lease payments.",
+    "federal government's guarantee of the bonds.",
+    "municipality's ability to collect property taxes.",
+    "state's legal limit on general obligation debt."
+   ],
+   "c": 0,
+   "why": "The company's lease payments support the bonds, so their credit quality depends on the company."
+  },
+  {
+   "q": "In a competitive sale of new municipal bonds, the issuer awards the bonds to the underwriter that:",
+   "a": [
+    "submits the bid with the lowest interest cost.",
+    "agrees to hold the bonds until maturity.",
+    "submits the bid with the highest interest cost.",
+    "was chosen by the issuer before the sale."
+   ],
+   "c": 0,
+   "why": "The issuer wants to borrow at the lowest cost. In a negotiated sale, the issuer chooses the underwriter first."
   }
  ],
  "treasury-auctions": [
@@ -6540,6 +8410,17 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The limit keeps one buyer from controlling the market."
+  },
+  {
+   "q": "An individual investor submits a noncompetitive bid in an auction of Treasury notes. The investor will:",
+   "a": [
+    "receive the yield set by the auction.",
+    "be filled only after all of the competitive bids.",
+    "specify the lowest yield they will accept.",
+    "pay a higher price than the competitive bidders."
+   ],
+   "c": 0,
+   "why": "Noncompetitive bids are filled in full and receive the same yield as the winning competitive bids."
   }
  ],
  "bond-fine-print": [
@@ -6588,7 +8469,7 @@ window.EXAM_ONLY = {
    "why": "Munis count every month as 30 days. Two months is 60 days, and settlement day doesn't count."
   },
   {
-   "q": "When does accrued interest stop adding up on a bond that is being sold?",
+   "q": "A regular corporate bond trade on Friday settles the following Monday. Accrued interest is owed to the seller through which day?",
    "a": [
     "The day before settlement",
     "The trade date",
@@ -6630,6 +8511,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The money is usually held in Treasuries, so the old bonds become very safe."
+  },
+  {
+   "q": "An investor buys a corporate bond in the secondary market between interest payment dates. Which of the following statements about accrued interest is true?",
+   "a": [
+    "The buyer pays the seller the interest earned since the last payment.",
+    "The seller pays the buyer the interest earned since the last payment.",
+    "The issuer sends each owner a separate check on the settlement date.",
+    "The seller gives up the interest earned since the last payment."
+   ],
+   "c": 0,
+   "why": "The buyer will receive the full next payment, so the buyer pays the seller for the part the seller earned."
+  },
+  {
+   "q": "A bond indenture requires the issuer to set aside money at regular intervals to retire the debt. This arrangement is known as a:",
+   "a": [
+    "sinking fund.",
+    "syndicate account.",
+    "separate account.",
+    "reserve requirement."
+   ],
+   "c": 0,
+   "why": "A sinking fund helps make sure that money is available to repay bondholders."
   }
  ],
  "oil-and-gas": [
@@ -6689,7 +8592,7 @@ window.EXAM_ONLY = {
    "why": "Depreciation is for equipment that wears out."
   },
   {
-   "q": "Which program gives an investor no deductions and no income while waiting for the price to rise?",
+   "q": "Which investment typically offers no current rent or depreciation while an investor waits for appreciation?",
    "a": [
     "Raw land",
     "Equipment leasing",
@@ -6697,7 +8600,7 @@ window.EXAM_ONLY = {
     "Existing apartment buildings"
    ],
    "c": 0,
-   "why": "Land can't be depreciated and earns no rent."
+   "why": "Unleased, undeveloped land produces no rent. Land itself cannot be depreciated."
   },
   {
    "q": "Why do some investors use a tenants-in-common deal after selling a property?",
@@ -6720,6 +8623,17 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Exploratory drilling has the highest risk and the highest possible reward."
+  },
+  {
+   "q": "Which of the following types of oil and gas programs has the greatest risk and the greatest potential reward?",
+   "a": [
+    "Exploratory drilling",
+    "Developmental drilling",
+    "Royalty",
+    "Income"
+   ],
+   "c": 0,
+   "why": "Exploratory, or wildcat, programs drill in unproven areas. Income programs buy wells that are already producing."
   }
  ],
  "annuity-units": [
@@ -6760,7 +8674,7 @@ window.EXAM_ONLY = {
    "q": "When do accumulation units turn into annuity units?",
    "a": [
     "When the contract is annuitized",
-    "When the first payment is made",
+    "When the owner makes the first contribution",
     "When the owner turns 59½",
     "When the surrender charge ends"
    ],
@@ -6810,6 +8724,17 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The number of units is fixed when payments begin."
+  },
+  {
+   "q": "An investor has annuitized a variable annuity that has an assumed interest rate (AIR) of 4%. If the separate account earns an annualized 6% during the month, the investor's next payment will be:",
+   "a": [
+    "higher than the previous payment.",
+    "lower than the previous payment.",
+    "the same as the previous payment.",
+    "equal to 6% of the original investment."
+   ],
+   "c": 0,
+   "why": "Payments rise when the separate account earns more than the AIR, fall when it earns less, and stay level when it matches."
   }
  ],
  "closing-options": [
@@ -6900,11 +8825,22 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The Options Clearing Corporation assigns the notice to a firm that has a short position."
+  },
+  {
+   "q": "An investor owns 1 DEF August 30 call that has gained value. The investor wants to take the profit without buying the stock. Which of the following transactions closes the position?",
+   "a": [
+    "Selling 1 DEF August 30 call",
+    "Buying 1 DEF August 30 call",
+    "Selling 1 DEF August 30 put",
+    "Buying 1 DEF August 30 put"
+   ],
+   "c": 0,
+   "why": "A long option is closed by selling the same contract. The type, strike price and expiration must all match."
   }
  ],
  "market-indexes": [
   {
-   "q": "In a price-weighted index, Company A has 1 billion shares at $20 and Company B has 10 million shares at $200. Which moves the index more?",
+   "q": "In a price-weighted index, Company A has 1 billion shares at $20 and Company B has 10 million shares at $200. If both share prices rise 5%, which moves the index more?",
    "a": [
     "Company B",
     "Company A",
@@ -6990,6 +8926,17 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "A 9% gain looks different when similar investments gained 15%."
+  },
+  {
+   "q": "Which of the following indexes is price weighted, so that a stock with a higher share price has a greater effect on its value?",
+   "a": [
+    "Dow Jones Industrial Average",
+    "Nasdaq Composite Index",
+    "S&P 500 Index",
+    "Russell 2000 Index"
+   ],
+   "c": 0,
+   "why": "The Dow is weighted by share price. The other three are weighted by market value."
   }
  ],
  "order-instructions": [
@@ -7038,7 +8985,7 @@ window.EXAM_ONLY = {
    "why": "The broker picks only the time and price. That isn't full discretion, so it doesn't need written authority."
   },
   {
-   "q": "A customer wants 1,000 shares right away but will accept fewer. Which instruction fits?",
+   "q": "A customer wants to buy up to 1,000 shares immediately, accepts a partial fill and wants any unfilled balance canceled right away. Which instruction fits?",
    "a": [
     "Immediate-or-cancel",
     "Fill-or-kill",
@@ -7080,6 +9027,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Orders can be split to help the customer, never just to raise the firm's pay."
+  },
+  {
+   "q": "A customer wants to buy 5,000 shares immediately and wants the entire order canceled if all 5,000 shares are not available at once. Which of the following instructions should be used?",
+   "a": [
+    "Fill-or-kill",
+    "Immediate-or-cancel",
+    "All-or-none",
+    "Good-til-canceled"
+   ],
+   "c": 0,
+   "why": "Fill-or-kill requires the full order immediately. All-or-none can wait for a full fill, and immediate-or-cancel allows a partial fill."
+  },
+  {
+   "q": "A customer enters an order and allows the floor broker to use judgment about the time and price of execution. This is known as a:",
+   "a": [
+    "not-held order.",
+    "fill-or-kill order.",
+    "day order.",
+    "stop-limit order."
+   ],
+   "c": 0,
+   "why": "The broker isn't held to a particular time or price. The customer still chooses the security, the action and the amount."
   }
  ],
  "margin-paperwork": [
@@ -7169,7 +9138,29 @@ window.EXAM_ONLY = {
     "Only after telling the SEC"
    ],
    "c": 0,
-   "why": "Fully paid shares belong to the customer and must be kept apart."
+   "why": "The broker must enter into a separate written securities lending agreement and provide collateral. Routine margin loan consent alone is insufficient."
+  },
+  {
+   "q": "Which of the following documents pledges a customer's securities as collateral for a margin loan?",
+   "a": [
+    "Hypothecation agreement",
+    "Corporate resolution",
+    "Loan consent form",
+    "Trading authorization"
+   ],
+   "c": 0,
+   "why": "The hypothecation agreement pledges securities to secure the loan. The credit agreement sets the loan terms, and loan consent lets the firm lend the shares."
+  },
+  {
+   "q": "A customer opening a margin account declines to sign the loan consent form. Which of the following statements is true?",
+   "a": [
+    "The account may be opened, because the form is optional.",
+    "The account may not be opened without approval from FINRA.",
+    "The account may be opened for short sales only.",
+    "The account may not be opened, because Regulation T requires the form."
+   ],
+   "c": 0,
+   "why": "The loan consent form lets the firm lend the customer's shares to others, usually short sellers. It isn't required."
   }
  ],
  "adviser-or-broker": [
@@ -7260,6 +9251,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Brokers and advisers both give it to retail customers."
+  },
+  {
+   "q": "A registered representative recommends one of two funds that are equally appropriate for a retail customer, but the recommended fund costs the customer more and pays the representative more. No other difference favors the recommended fund. This recommendation most likely violates:",
+   "a": [
+    "Regulation Best Interest.",
+    "Regulation T.",
+    "Regulation S-P.",
+    "Regulation D."
+   ],
+   "c": 0,
+   "why": "Under Regulation Best Interest, a representative can't put their own interest ahead of the retail customer's. Cost must be considered."
+  },
+  {
+   "q": "Which of the following best describes the standard of care that applies to a registered investment adviser?",
+   "a": [
+    "A fiduciary duty that applies throughout the relationship",
+    "A duty to follow only the customer's written instructions",
+    "A duty that ends once the annual fee has been paid",
+    "A suitability duty that applies only when a trade is recommended"
+   ],
+   "c": 0,
+   "why": "Investment advisers are fiduciaries under the Investment Advisers Act of 1940. They must put the client's interests first."
+  },
+  {
+   "q": "An investment adviser manages $250 million for clients in several states and does not qualify for an exemption. The adviser must register with:",
+   "a": [
+    "the SEC.",
+    "each client's state only.",
+    "FINRA.",
+    "the MSRB."
+   ],
+   "c": 0,
+   "why": "Advisers with $110 million or more under management must generally register with the SEC. Smaller advisers usually register with their state."
   }
  ],
  "deferred-comp": [
@@ -7350,6 +9374,17 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "In a defined contribution plan, such as a 401(k), only the money going in is set."
+  },
+  {
+   "q": "An executive agrees to receive part of this year's pay after retirement under a nonqualified deferred compensation plan. The executive's greatest risk under this plan is that:",
+   "a": [
+    "the company may become insolvent before the pay is received.",
+    "the pay is taxed both now and at retirement.",
+    "the IRS limits the amount that may be deferred to $7,500.",
+    "the plan must cover all employees equally."
+   ],
+   "c": 0,
+   "why": "The executive is a general unsecured creditor of the company. These plans may be offered to selected employees and don't follow qualified plan limits."
   }
  ],
  "more-violations": [
@@ -7358,8 +9393,8 @@ window.EXAM_ONLY = {
    "a": [
     "A teacher with no ties to the business",
     "A registered representative",
-    "The owner of a broker-dealer",
-    "The spouse of a registered representative"
+    "The sole owner of a broker-dealer",
+    "A registered representative’s spouse who shares the same household"
    ],
    "c": 0,
    "why": "People in the business, and the family members they live with or support, are restricted."
@@ -7530,6 +9565,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Ten old shares become one, worth ten times as much. The total is still $300."
+  },
+  {
+   "q": "A customer's shares are held in street name at a brokerage firm. Which of the following statements is true?",
+   "a": [
+    "The firm must forward the issuer's proxy materials to the customer.",
+    "The firm becomes the beneficial owner of the shares.",
+    "The firm receives and keeps the dividends paid on the shares.",
+    "The firm may sell the shares at any time without the customer's approval."
+   ],
+   "c": 0,
+   "why": "In street name, the firm or its nominee is the registered holder. The customer is the beneficial owner and receives the dividends and the right to direct voting."
+  },
+  {
+   "q": "A customer has an open order to sell a stock at 40 stop. The stock goes ex-dividend for a $0.50 cash dividend, and the order is not marked \"do not reduce.\" On the ex-dividend date, the order will be:",
+   "a": [
+    "lowered to 39.50 stop.",
+    "canceled automatically.",
+    "left unchanged at 40 stop.",
+    "raised to 40.50 stop."
+   ],
+   "c": 0,
+   "why": "Open sell stop and buy limit orders are reduced by the dividend, so the normal drop in price doesn't trigger them."
+  },
+  {
+   "q": "A company offers to buy up to 5 million shares of another company at $42 per share. The target's stock was trading at $34 before the announcement. A shareholder of the target company who receives this tender offer:",
+   "a": [
+    "may choose whether to sell shares at the offer price.",
+    "must exchange the shares for stock of the buyer.",
+    "may sell only if the board of directors approves the sale.",
+    "must sell all shares at the offer price."
+   ],
+   "c": 0,
+   "why": "A tender offer is a voluntary corporate action, so each shareholder decides. Mandatory actions, such as stock splits, apply to everyone."
   }
  ],
  "finra-discipline": [
@@ -7631,6 +9699,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Minor rule violations can be settled quickly, with a fine of a few thousand dollars at most."
+  },
+  {
+   "q": "A registered representative settles a FINRA disciplinary matter by signing a letter of acceptance, waiver and consent (AWC). By signing, the representative:",
+   "a": [
+    "accepts a penalty and gives up the right to appeal.",
+    "agrees to have the matter decided by arbitration.",
+    "delays the penalty until a hearing is held.",
+    "admits to a criminal violation of securities law."
+   ],
+   "c": 0,
+   "why": "When FINRA accepts the AWC, the representative accepts the sanctions and waives the right to a hearing or appeal, typically without admitting or denying the findings."
+  },
+  {
+   "q": "A FINRA hearing panel suspends a registered representative for six months. If the representative wants to appeal, the first appeal is normally made to:",
+   "a": [
+    "the National Adjudicatory Council.",
+    "a federal appeals court.",
+    "the SEC.",
+    "the Department of Justice."
+   ],
+   "c": 0,
+   "why": "After the National Adjudicatory Council, the case can go to the SEC and then to a federal appeals court."
   }
  ],
  "trading-halts": [
@@ -7646,7 +9736,7 @@ window.EXAM_ONLY = {
    "why": "Level 3 is a 20% drop."
   },
   {
-   "q": "At 3:40 p.m. the S&P 500 is down 8%. What happens?",
+   "q": "At 3:40 p.m. Eastern time on a regular trading day, the S&P 500 crosses the 7% decline threshold for the first time and is now down 8% from the previous close. What happens?",
    "a": [
     "Trading continues",
     "A 15-minute halt",
@@ -7699,6 +9789,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The listing exchange stops trading so everyone can read the news first."
+  },
+  {
+   "q": "At 3:40 p.m. Eastern Time, the S&P 500 Index falls 13% below the prior day's closing value for the first time that day. Which of the following occurs under the market-wide circuit breaker rules?",
+   "a": [
+    "Trading continues without a market-wide halt.",
+    "Trading halts for 15 minutes and then resumes.",
+    "Trading halts for the remainder of the day.",
+    "Trading halts for five minutes and then resumes."
+   ],
+   "c": 0,
+   "why": "A 7% or 13% decline halts trading only if it occurs before 3:25 p.m. A 20% decline ends trading at any time of day."
+  },
+  {
+   "q": "Which of the following organizations issues listed options and guarantees that the terms of the contracts will be met?",
+   "a": [
+    "Options Clearing Corporation",
+    "Securities Investor Protection Corporation",
+    "Depository Trust Company",
+    "Chicago Board Options Exchange"
+   ],
+   "c": 0,
+   "why": "The Options Clearing Corporation (OCC) issues listed options and guarantees performance by standing between the buyer and seller. It does not guarantee an investment profit."
+  },
+  {
+   "q": "At 3:35 p.m. Eastern Time, the S&P 500 Index falls 20% below the prior day's closing value. Which of the following occurs under the market-wide circuit breaker rules?",
+   "a": [
+    "Trading halts for the remainder of the day.",
+    "Trading continues, because the decline occurred after 3:25 p.m.",
+    "Trading halts for five minutes and then resumes.",
+    "Trading halts for 15 minutes and then resumes."
+   ],
+   "c": 0,
+   "why": "A 20% decline is Level 3, which ends trading at any time of day. The 3:25 p.m. cutoff applies only to Levels 1 and 2."
   }
  ],
  "ipo-extras": [
@@ -7756,6 +9879,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The company and all of the buyers have to be in the same state."
+  },
+  {
+   "q": "The underwriters of an initial public offering of 10 million shares exercise the full overallotment option, also known as a greenshoe. What is the maximum number of shares that may be sold in total?",
+   "a": [
+    "11.5 million",
+    "10.5 million",
+    "11 million",
+    "12.5 million"
+   ],
+   "c": 0,
+   "why": "An overallotment option allows up to 15% more shares: 10 million x 1.15 = 11.5 million."
+  },
+  {
+   "q": "Rule 144A makes it easier to resell unregistered securities to which of the following buyers?",
+   "a": [
+    "Qualified institutional buyers",
+    "Accredited individual investors",
+    "Employees of the issuer",
+    "Residents of the issuer's home state"
+   ],
+   "c": 0,
+   "why": "Qualified institutional buyers generally own and invest at least $100 million in securities."
   }
  ],
  "yield-to-worst": [
@@ -7813,6 +9958,17 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The issuer can borrow again at a lower rate. The bondholder has to reinvest at one."
+  },
+  {
+   "q": "A fixed-rate bond maturing in 15 years and callable at par in five years is currently trading at a premium. Which of the following yields on this bond is the lowest?",
+   "a": [
+    "Yield to call",
+    "Current yield",
+    "Nominal yield",
+    "Yield to maturity"
+   ],
+   "c": 0,
+   "why": "For a premium bond, the order from highest to lowest is nominal, current, yield to maturity and yield to call. An early call means losing the premium sooner."
   }
  ],
  "taxable-munis": [
@@ -7881,6 +10037,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "It usually pays a higher rate to make up for the tax."
+  },
+  {
+   "q": "Which of the following investors would benefit the least from buying tax-exempt municipal bonds?",
+   "a": [
+    "An investor buying them in a traditional IRA",
+    "An investor who lives in the state that issued the bonds",
+    "An investor who holds them jointly in a taxable account",
+    "An investor in the highest federal tax bracket"
+   ],
+   "c": 0,
+   "why": "Interest inside a traditional IRA already grows tax-deferred. Tax-exempt interest brings no extra tax break, and taxable IRA withdrawals count as ordinary income."
+  },
+  {
+   "q": "A municipality needs cash to begin a construction project and expects to repay the short-term debt with the proceeds of a future long-term bond issue. Which of the following securities will the municipality most likely issue?",
+   "a": [
+    "Bond anticipation notes",
+    "Revenue anticipation notes",
+    "Moral obligation bonds",
+    "Tax anticipation notes"
+   ],
+   "c": 0,
+   "why": "BANs are repaid from a later bond issue. TANs are repaid from taxes and RANs from other revenue."
   }
  ],
  "reit-types": [
@@ -7938,6 +10116,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Listed REIT shares trade all day. A building can take months to sell."
+  },
+  {
+   "q": "A 72-year-old customer may need to withdraw money on short notice to pay for medical care. A registered representative is considering a publicly registered, non-traded REIT because of its high stated distribution. The main reason this investment may be unsuitable is its:",
+   "a": [
+    "lack of liquidity.",
+    "exemption from SEC registration.",
+    "low distribution rate.",
+    "currency risk."
+   ],
+   "c": 0,
+   "why": "Non-traded REITs aren't listed on an exchange and are hard to sell. They are registered with the SEC, unlike private REITs."
+  },
+  {
+   "q": "A mortgage REIT earns most of its income from:",
+   "a": [
+    "interest on real estate loans.",
+    "rent from office buildings.",
+    "fees for managing hotels.",
+    "profits from building new homes."
+   ],
+   "c": 0,
+   "why": "Equity REITs own property and collect rent. Mortgage REITs hold loans, so they are sensitive to interest rates."
   }
  ],
  "fund-discounts": [
@@ -8006,6 +10206,50 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Keeping quiet to earn a bigger commission is a breakpoint sale, which is a violation."
+  },
+  {
+   "q": "A customer tells a registered representative that they plan to invest $49,000 in Class A shares of a mutual fund. The fund reduces its sales charge on purchases of $50,000 or more. The representative should:",
+   "a": [
+    "explain that investing $1,000 more would lower the sales charge.",
+    "recommend waiting until the net asset value falls.",
+    "enter the order without comment, because the customer chose the amount.",
+    "suggest dividing the purchase between two unrelated fund families."
+   ],
+   "c": 0,
+   "why": "The $50,000 threshold is a breakpoint. Explain the lower sales charge before the customer decides how much to invest. Steering a purchase just below a breakpoint to earn more compensation is prohibited."
+  },
+  {
+   "q": "An investor signs a letter of intent to qualify for a reduced sales charge on a mutual fund. How long does the investor have to complete the planned purchases?",
+   "a": [
+    "13 months",
+    "6 months",
+    "24 months",
+    "90 days"
+   ],
+   "c": 0,
+   "why": "The letter covers 13 months and may be backdated up to 90 days. If the goal isn't met, the higher sales charge applies."
+  },
+  {
+   "q": "An investor who owns $40,000 of a fund family's Class A shares buys another $15,000 of the same class. The fund reduces its sales charge at $50,000, and the investor receives the lower rate on the new purchase. This benefit is known as:",
+   "a": [
+    "rights of accumulation.",
+    "a letter of intent.",
+    "a conversion privilege.",
+    "dollar cost averaging."
+   ],
+   "c": 0,
+   "why": "Rights of accumulation count the value of shares already owned plus the new purchase, with no time limit."
+  },
+  {
+   "q": "Two index funds track the same index. Fund A has an expense ratio of 0.05%, and Fund B has an expense ratio of 0.75%. All other factors are equal. Over 20 years, an investor in Fund A should expect:",
+   "a": [
+    "a higher return than an investor in Fund B, because less is taken out each year.",
+    "a higher return than an investor in Fund B, because Fund A takes more risk.",
+    "the same return as an investor in Fund B, because the index is the same.",
+    "a lower return than an investor in Fund B, because less research is done."
+   ],
+   "c": 0,
+   "why": "Expenses come out of fund assets every year. When two funds hold the same investments, the one with lower costs should perform better."
   }
  ],
  "variable-life": [
@@ -8063,6 +10307,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Only a minimum death benefit is guaranteed. The cash value rides on the investments."
+  },
+  {
+   "q": "Which of the following features of a variable life insurance policy is guaranteed if all scheduled premiums are paid?",
+   "a": [
+    "A minimum death benefit",
+    "A minimum rate of return on the separate account",
+    "A minimum cash value",
+    "A minimum annual dividend"
+   ],
+   "c": 0,
+   "why": "The death benefit won't fall below a set minimum. The cash value depends on the separate account and isn't guaranteed."
+  },
+  {
+   "q": "Which of the following exchanges would not qualify for tax-deferred treatment under Section 1035?",
+   "a": [
+    "An annuity exchanged for a life insurance policy",
+    "A life insurance policy exchanged for another life insurance policy",
+    "An annuity exchanged for another annuity",
+    "A life insurance policy exchanged for an annuity"
+   ],
+   "c": 0,
+   "why": "An annuity can't be exchanged tax free for life insurance. The other three can qualify."
   }
  ],
  "straddles-and-spreads": [
@@ -8089,7 +10355,7 @@ window.EXAM_ONLY = {
    "why": "The strikes are $10 apart, and the spread cost $4."
   },
   {
-   "q": "An investor thinks a stock will barely move for a month. Which position could profit?",
+   "q": "All options have a $50 strike and the same expiration. If the stock closes at $50 at expiration, which position profits from the premiums?",
    "a": [
     "A short straddle",
     "A long straddle",
@@ -8120,6 +10386,17 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The call is worth $8, minus the $3 paid, times 100 shares."
+  },
+  {
+   "q": "An investor buys a call and a put on the same stock with the same strike price and expiration date. The investor most likely expects the stock price to:",
+   "a": [
+    "move sharply in either direction.",
+    "fall slightly and then recover.",
+    "remain close to the strike price.",
+    "rise slowly over several months."
+   ],
+   "c": 0,
+   "why": "This is a long straddle. It needs a move large enough to cover both premiums."
   }
  ],
  "name-that-risk": [
@@ -8177,6 +10454,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Prices keep rising while the cash earns very little."
+  },
+  {
+   "q": "A retired customer keeps nearly all of their savings in a fixed annuity and long-term certificates of deposit that pay a set amount each month. The greatest risk to the customer over the next 20 years is:",
+   "a": [
+    "inflation risk.",
+    "call risk.",
+    "currency risk.",
+    "market risk."
+   ],
+   "c": 0,
+   "why": "The payments stay the same while the cost of living rises. This is also called purchasing power risk."
+  },
+  {
+   "q": "An investor owns bonds of a small company that rarely trade. The investor needs cash and must accept a price well below the bonds' estimated value to find a buyer. This situation is an example of:",
+   "a": [
+    "liquidity risk.",
+    "reinvestment risk.",
+    "legislative risk.",
+    "inflation risk."
+   ],
+   "c": 0,
+   "why": "Liquidity, or marketability, risk is the chance that an investment can't be sold quickly at a fair price."
+  },
+  {
+   "q": "An investor who relies on bond income sees interest rates fall from 6% to 3%. As the investor's bonds mature, the money can be invested only at the lower rates. This is an example of:",
+   "a": [
+    "reinvestment risk.",
+    "currency risk.",
+    "liquidity risk.",
+    "credit risk."
+   ],
+   "c": 0,
+   "why": "Reinvestment risk is the risk of having to put interest or principal back to work at a lower rate. Even a zero-coupon bond's proceeds face that risk at maturity."
   }
  ],
  "short-margin": [
@@ -8245,6 +10555,17 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "A stock can keep rising with no limit. The other three can lose only what they paid."
+  },
+  {
+   "q": "A customer sells 200 shares short at $50 per share and deposits the 50% required by Regulation T. If the stock rises to $60, what is the equity in the account?",
+   "a": [
+    "$3,000",
+    "$5,000",
+    "$7,000",
+    "$12,000"
+   ],
+   "c": 0,
+   "why": "The credit balance is $10,000 + $5,000 = $15,000. The short stock is now worth $12,000, so equity is $3,000."
   }
  ],
  "business-accounts": [
@@ -8263,7 +10584,7 @@ window.EXAM_ONLY = {
    "q": "A customer becomes too ill to make decisions. Which document lets their son keep managing the account?",
    "a": [
     "A durable power of attorney",
-    "A limited power of attorney",
+    "A nondurable limited power of attorney",
     "A corporate resolution",
     "Letters testamentary"
    ],
@@ -8302,6 +10623,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "With a revocable trust, the creator can still change their mind."
+  },
+  {
+   "q": "Before a corporation may trade securities in a new cash account, the broker-dealer should obtain which of the following?",
+   "a": [
+    "A corporate resolution naming the people who may trade",
+    "Letters testamentary issued by a court",
+    "A personal guarantee from each shareholder",
+    "A partnership agreement signed by all of the owners"
+   ],
+   "c": 0,
+   "why": "The resolution shows who has the authority to act for the corporation. Margin trading also requires permission in the charter or bylaws."
+  },
+  {
+   "q": "A customer grants an adult child standard limited trading authorization over a brokerage account. The child may:",
+   "a": [
+    "enter trades but not withdraw money.",
+    "withdraw money but not enter trades.",
+    "enter trades and withdraw money.",
+    "change the names of the account owners."
+   ],
+   "c": 0,
+   "why": "A limited power of attorney covers trading only. A full power of attorney also allows withdrawals."
+  },
+  {
+   "q": "Which of the following statements about a revocable trust is true?",
+   "a": [
+    "The person who created it may change its terms.",
+    "It becomes effective only after the creator's death.",
+    "It must be approved by the SEC.",
+    "Its assets may never be invested in securities."
+   ],
+   "c": 0,
+   "why": "The creator keeps control and can change or cancel it. An irrevocable trust generally can't be changed."
   }
  ],
  "tax-perk-accounts": [
@@ -8359,11 +10713,44 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "SEP contributions are always fully vested."
+  },
+  {
+   "q": "Which of the following individuals is most likely to be eligible to participate in a 403(b) plan?",
+   "a": [
+    "A teacher at a public school",
+    "A self-employed electrician",
+    "An owner of a small retail store",
+    "An engineer at a publicly traded company"
+   ],
+   "c": 0,
+   "why": "403(b) plans are for employees of public schools and certain nonprofit organizations."
+  },
+  {
+   "q": "Which of the following retirement plans is designed for employees of state and local governments?",
+   "a": [
+    "457 plan",
+    "SIMPLE IRA",
+    "SEP IRA",
+    "Keogh plan"
+   ],
+   "c": 0,
+   "why": "457 plans are deferred compensation plans offered mainly by state and local governments."
+  },
+  {
+   "q": "Which statement about contributions under a standard simplified employee pension (SEP) plan is true?",
+   "a": [
+    "Contributions are made only by the employer.",
+    "The employer must make the same contribution every year.",
+    "Contributions are made only by the employee.",
+    "Employees must work five years before they own the contributions."
+   ],
+   "c": 0,
+   "why": "Only the employer makes SEP plan contributions, which vest immediately. Under a standard SEP, the employer generally contributes the same percentage of pay for each eligible worker and may vary it each year."
   }
  ],
  "suitability": [
   {
-   "q": "An 80-year-old needs income and safety. A rep recommends a leveraged ETF. Which obligation fails most clearly?",
+   "q": "A customer needs income and safety. A representative recommends a leveraged ETF. Which part of evaluating the recommendation most directly concerns whether it fits this individual?",
    "a": [
     "Customer-specific",
     "Quantitative",
@@ -8371,12 +10758,12 @@ window.EXAM_ONLY = {
     "Disclosure of capacity"
    ],
    "c": 0,
-   "why": "It could suit some trader, but not this customer."
+   "why": "The customer’s needs, risk tolerance and time horizon matter. For retail recommendations, Regulation Best Interest requires the broker to act in the customer’s best interest."
   },
   {
    "q": "A pension fund with its own experts gets a recommendation. When has the firm met the customer-specific test?",
    "a": [
-    "When the fund can and does judge for itself",
+    "When the firm reasonably believes the institution can evaluate the risks and the institution affirms it is exercising independent judgment",
     "When the fund makes a profit",
     "When the trade is under $1 million",
     "Never, for institutions"
@@ -8416,6 +10803,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "A firm can still earn money, but it can't put that first."
+  },
+  {
+   "q": "A registered representative exercises discretion over an account subject to FINRA's suitability rule. Each recommended trade appears reasonable on its own, but the total trading costs make a profit unlikely. Which suitability obligation has the representative most likely failed to meet?",
+   "a": [
+    "Quantitative",
+    "Institutional",
+    "Record-keeping",
+    "Reasonable-basis"
+   ],
+   "c": 0,
+   "why": "The quantitative obligation looks at whether a series of recommended trades is excessive when viewed together."
+  },
+  {
+   "q": "A member firm recommends a complex bond strategy to a large insurance company. The firm may satisfy its customer-specific suitability obligation if the insurance company:",
+   "a": [
+    "can evaluate the risks and states that it is using its own judgment.",
+    "agrees in writing never to file a complaint.",
+    "receives a guarantee against losses from the firm.",
+    "has been a customer of the firm for at least five years."
+   ],
+   "c": 0,
+   "why": "This applies to institutional accounts. The firm must also have a reasonable basis to believe that the institution can evaluate the risks independently."
   }
  ],
  "investment-taxes": [
@@ -8469,7 +10878,7 @@ window.EXAM_ONLY = {
     "Corporate bond interest",
     "A long-term capital gain",
     "A qualified dividend",
-    "Municipal bond interest"
+    "Interest on a federally tax-exempt municipal bond"
    ],
    "c": 0,
    "why": "Long-term gains and qualified dividends get lower rates. Most muni interest has no federal tax."
@@ -8484,6 +10893,28 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "The default is first in, first out (FIFO)."
+  },
+  {
+   "q": "An investor buys stock on March 1 of one year and sells it at a profit on April 10 of the following year. For federal tax purposes, the profit is a:",
+   "a": [
+    "long-term capital gain.",
+    "return of capital.",
+    "short-term capital gain.",
+    "qualified dividend."
+   ],
+   "c": 0,
+   "why": "The stock was held for more than one year, so the gain is long term."
+  },
+  {
+   "q": "A customer inherits stock that a parent bought for $10 per share. The stock was worth $90 per share on the date of the parent's death, and the customer sells it three months later for $95 per share. For federal tax purposes, the customer generally has a:",
+   "a": [
+    "long-term gain of $5 per share.",
+    "short-term gain of $5 per share.",
+    "short-term gain of $85 per share.",
+    "long-term gain of $85 per share."
+   ],
+   "c": 0,
+   "why": "Inherited stock usually takes its value on the date of death as the new basis. The gain is treated as long term no matter how long it was held."
   }
  ],
  "research-rules": [
@@ -8541,6 +10972,17 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Otherwise an analyst might praise a company to win its business."
+  },
+  {
+   "q": "A member firm's investment banking department asks to approve a research report about one of its clients before it is published. Under FINRA rules, this request should be:",
+   "a": [
+    "denied, because investment bankers may not approve research reports.",
+    "denied, because firms may not publish research on banking clients.",
+    "allowed, if the report discloses the banking relationship.",
+    "allowed, if the analyst agrees with the changes."
+   ],
+   "c": 0,
+   "why": "Research must be independent of investment banking. The firm may publish research on clients with proper disclosure and separation."
   }
  ],
  "customer-money": [
@@ -8681,10 +11123,10 @@ window.EXAM_ONLY = {
   {
    "q": "All of these go on a rep's Form U4 EXCEPT:",
    "a": [
-    "A speeding ticket",
-    "A bankruptcy",
+    "An ordinary speeding ticket",
+    "A bankruptcy within the past 10 years",
     "A felony charge",
-    "A tax lien"
+    "An unsatisfied tax lien"
    ],
    "c": 0,
    "why": "Money trouble and serious crimes are reported. Traffic tickets aren't."
@@ -8710,6 +11152,39 @@ window.EXAM_ONLY = {
    ],
    "c": 0,
    "why": "Supervisors must look into warning signs, not explain them away."
+  },
+  {
+   "q": "When a registered representative leaves a member firm, the firm must file Form U5 within:",
+   "a": [
+    "30 days.",
+    "10 days.",
+    "60 days.",
+    "90 days."
+   ],
+   "c": 0,
+   "why": "The firm has 30 days after termination to file Form U5. It reports why the representative left and must also be given to the representative."
+  },
+  {
+   "q": "A registered representative moves to a new home address. The representative's Form U4 should generally be updated within:",
+   "a": [
+    "30 days.",
+    "10 days.",
+    "90 days.",
+    "one year."
+   ],
+   "c": 0,
+   "why": "Most changes to Form U4 must be reported within 30 days. Events that cause statutory disqualification have a 10-day limit."
+  },
+  {
+   "q": "An investor wants to review the employment history and disciplinary record of a registered representative at no cost. Which of the following should the investor use?",
+   "a": [
+    "FINRA BrokerCheck",
+    "Form CRS",
+    "EMMA",
+    "EDGAR"
+   ],
+   "c": 0,
+   "why": "BrokerCheck shows public information from the registration database. EDGAR has company filings, and EMMA has municipal bond information."
   }
  ]
 };

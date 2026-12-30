@@ -137,10 +137,10 @@ Object.assign(window.READINGS, {
     columns: ["Stage", "What can the firm do?"],
     rows: [
       ["Before filing", "No offers or sales."],
-      ["Cooling off", "For at least 20 days, use the red herring and take nonbinding indications of interest. No sales."],
+      ["Cooling off", "Use the red herring, hold road shows and take nonbinding indications of interest. No sales."],
       ["Once effective", "Take orders and payment. Deliver the final prospectus."]
     ],
-    insight: "The **red herring** is a preliminary prospectus. It leaves out the final offering price and effective date.",
+    insight: "The **red herring** is a preliminary prospectus. It leaves out the final offering price and effective date. The usual waiting period is 20 days, but the effective date can change. A **road show** is a presentation to potential investors.",
     prompt: "A customer receives a red herring and says, “I might buy 200 shares.” Can the firm record that interest?",
     answer: "**Yes, as a nonbinding indication of interest.** Neither side is committed. The firm must wait until the offering is effective to accept an order or payment.",
     covered: [0, 1, 2],
@@ -260,7 +260,7 @@ Object.assign(window.READINGS, {
     prompt: "The ex-date is Monday and there are no holidays. What is the last trading day to buy and receive this dividend?",
     answer: "**Friday.** A Friday purchase settles on Monday, the next business day. A Monday purchase would be too late.",
     covered: [1, 2, 4],
-    sections: [["Which dates does the board set?", 0], ["Why doesn’t buying just before the ex-date guarantee a profit?", 3]]
+    sections: [["Which dates does the board set?", 0], ["Why doesn’t buying just before the ex-date guarantee a profit?", 3, "If everyone gets a proportional **stock dividend** with no cash choice, the original cost generally spreads over more shares. In a taxable account a gain or loss is generally recognized when the shares are sold."]]
   },
   "splits-buybacks": {
     title: "Does a higher share price make you richer?",
@@ -292,7 +292,7 @@ Object.assign(window.READINGS, {
   },
   "corporate-bonds": {
     title: "What backs the company’s promise?",
-    lead: "An issuer pledges assets to back **secured bonds**. In liquidation, secured creditors have first claim on the pledged assets. A **debenture** is unsecured and relies on the issuer’s promise to pay.",
+    lead: "An issuer pledges assets to back **secured bonds**. In liquidation, secured creditors have first claim on the pledged assets. A **debenture** is unsecured and relies on the issuer’s promise to pay. The **indenture** is the bond contract. A trustee monitors the issuer’s promises for bondholders.",
     columns: ["Asset pledged", "Type of secured bond"],
     rows: [
       ["Real estate", "Mortgage bond"],
@@ -303,7 +303,7 @@ Object.assign(window.READINGS, {
     prompt: "A delivery company pledges its fleet of vans to back a bond. Which type of security is it?",
     answer: "**An equipment trust certificate.** The vans are the pledged equipment. If the company pledged a warehouse instead, it would be a mortgage bond.",
     covered: [1, 2, 3],
-    sections: [["Where does each claim rank in liquidation?", 0]]
+    sections: [["Where does each claim rank in liquidation?", 0], ["What does “trades at 105” mean?", "A corporate bond price is quoted as a **percentage of face value**. Each point is 1% of par. On $1,000 par, a quote of 105 means $1,050. A quote of 98½ means 98.5%, or $985, before accrued interest and fees."]]
   },
   "bond-prices": {
     title: "Why would a $1,000 bond sell for $851?",

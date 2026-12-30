@@ -33,7 +33,8 @@ Object.assign(window.READINGS, {
     covered: [0, 1],
     sections: [
       ["When do the employee and the company report the pay?", 2],
-      ["Who can afford to take that risk?", 3]
+      ["Who can afford to take that risk?", 3],
+      ["How much of a 401(k) match can you keep?", "Your own contributions are always yours. **Vesting** determines how much of an employer match belongs to you. If the employer contributed $6,000 and you’re 75% vested when you leave, you keep $4,500 of the match."]
     ]
   },
   "tax-perk-accounts": {
@@ -68,7 +69,7 @@ Object.assign(window.READINGS, {
     answer: "**An identification number.** Income helps build the investment profile but cannot establish that part of the customer’s identity.",
     covered: [0, 1],
     sections: [
-      ["What does the broker owe a retail customer?", 2],
+      ["What does the broker owe a retail customer?", 2, "A broker-dealer must deliver **Form CRS** to a retail investor at or before the first of these events — a recommendation about a security, strategy or account type, placing an order, or opening a brokerage account. If the recommendation comes first, waiting for account opening is too late."],
       ["Who can help when the firm cannot reach the customer?", 3]
     ]
   },
@@ -173,7 +174,7 @@ Object.assign(window.READINGS, {
     answer: "**The trades were arranged in advance to fake volume.** Other investors see activity that looks like genuine interest.",
     covered: [0, 1],
     sections: [
-      ["Who trades first, and who must honor a quote?", 2],
+      ["Who trades first, and who must honor a quote?", 2, "Under FINRA Rule 6438, a firm displaying prices for the same OTC equity security in multiple real-time quotation systems generally must show the same bid and offer prices in each."],
       ["Which law and rule prohibit deceptive trading?", 3]
     ]
   },

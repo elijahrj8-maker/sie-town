@@ -1,0 +1,91 @@
+/* Exam review and the practice it feeds. */
+.confidence { gap: .75rem; margin: 1rem 0 0; line-height: 1.3; }
+.confidence b, .review-nav, .review-tab, .review-pick span, .coach b, .work, .training-stats b, .daily-mix b, .exam-back { font: 550 1.08rem/1.25 Fredoka, system-ui, sans-serif; }
+.confidence small { display: block; color: var(--soft); }
+.exam-back { display: flex; align-items: center; width: fit-content; min-height: 44px; margin: .8rem 0; color: #17578b; text-underline-offset: .2rem; }
+.report .parts + .btn { margin-top: 1.1rem; }
+.wrap.coaching { max-width: 44rem; }
+.review-tabs, .review-nav, .review-picks, .review-links, .coach, .review-topic, .review-pick span, .work div, .daily-mix li {
+  display: flex; align-items: center; gap: .55rem;
+}
+.review-tabs { padding: .3rem; gap: .2rem; border-radius: 1rem; background: #daebf9; border: 1px solid #bbd7ef; }
+.review-tab { flex: 1; border: 0; min-height: 44px; padding: .35rem .2rem; background: transparent; border-radius: .8rem; color: #225782; cursor: pointer; }
+.review-tab[aria-pressed=true] { background: var(--ink); color: white; box-shadow: 0 2px 0 #82a9c6; }
+.review-tab:disabled { cursor: default; color: var(--soft); }
+.review-nav, .review-topic, .work div, .daily-mix li { justify-content: space-between; }
+.review-nav { margin: .75rem 0 1rem; }
+.review-nav select { font: inherit; max-width: 100%; min-width: 0; min-height: 44px; border: 0; color: var(--ink); text-align: center; background: transparent; cursor: pointer; }
+.review-topic { font-size: .94rem; line-height: 1.3; color: #275f8d; font-weight: 650; margin-bottom: .8rem; }
+.review-topic span:last-child { white-space: nowrap; }
+.card.review-item { padding: clamp(1rem, 4vw, 1.6rem); font-size: 1rem; line-height: 1.46; }
+.review-item h3 { font: 650 1.12rem/1.4 system-ui, sans-serif; text-wrap: pretty; }
+.review-picks { flex-wrap: wrap; align-items: stretch; margin: 1rem 0; }
+.review-pick { flex: 1 1 8rem; min-width: 0; padding: .65rem .8rem; border: 1px solid; border-radius: .9rem; overflow-wrap: anywhere; }
+.review-pick span { font-size: .96rem; gap: .3rem; }
+.review-pick b { display: block; margin-top: .25rem; line-height: 1.32; font-size: 1.04rem; }
+.review-pick.yes { color: #086051; background: #effaf6; border-color: #abdccc; }
+.review-pick.no { color: #9b322b; background: #fff2ef; border-color: #f3ccc3; }
+.coach { margin-bottom: .45rem; }
+.coach b { font-size: 1.32rem; }
+.coach img { border-radius: .85rem; background: #d5efff; object-fit: contain; object-position: center bottom; }
+.review-item p { margin-bottom: .55rem; }
+.reasons summary, .snapshot summary { min-height: 44px; padding: .6rem 0; color: #145c98; font-weight: 650; cursor: pointer; }
+.reasons > div { padding: .6rem 0; border-top: 1px solid var(--line); }
+.reasons p { margin: .18rem 0; }
+.work { margin: .85rem 0 .25rem; overflow: hidden; background: #f3faf8; border: 1px solid #b9dcd1; border-radius: .95rem; font-size: 1rem; }
+.work div { padding: .62rem .8rem; }
+.work div + div { border-top: 1px dashed #adccc3; }
+.work b { text-align: right; font-weight: 550; }
+.work div:last-child { border: 0; color: white; background: #106656; }
+.work div:last-child b { color: #ffec8d; }
+.review-links { margin-top: .5rem; align-items: stretch; }
+.review-links .btn { flex: 1; padding: .4rem; color: #17578b; background: #f4faff; }
+.followup { margin: 1rem 0 .3rem; }
+.followup > button { width: 100%; }
+.followup .ask { padding-top: 1rem; border-top: 2px solid var(--line); }
+.followup .ask h2 { font-size: 1.1rem; }
+.mini-recap { padding-top: .75rem; }
+.mini-recap .btn { margin: .5rem 0; }
+.daily-mix { background: #eff7ff; border-radius: 1rem; padding: .35rem 1rem; margin-bottom: 1rem; }
+.daily-mix li { padding: .5rem 0; }
+.daily-mix li + li { border-top: 1px solid var(--line); }
+.daily-mix b { font-size: 1.3rem; }
+.wrap.card.snapshot { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding: clamp(1rem, 4vw, 1.65rem); margin-top: .25rem; }
+.snapshot .parts { font-size: 1rem; }
+.training-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin: 0; overflow-wrap: anywhere; }
+.snapshot .guess-count { font-size: .95rem; margin: .75rem 0 0; }
+.training-stats > div { background: #eef7ff; border: 1px solid #cfe4f5; border-radius: 1rem; padding: .8rem; }
+.training-stats dt { font-size: .93rem; font-weight: 600; line-height: 1.25; }
+.training-stats dd { margin: .25rem 0 0; }
+.training-stats b { font-size: 1.65rem; display: block; color: #165f8e; }
+.training-stats small { color: var(--soft); line-height: 1.3; display: block; }
+.snapshot details { margin-top: .35rem; font-size: .95rem; }
+@media (max-width: 800px) {
+  .wrap.card.snapshot { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .review-tab, .review-nav, .review-nav .btn, .review-links .btn, .work { font-size: .96rem; }
+  .review-nav .btn { padding-inline: .65rem; }
+  .review-nav, .review-links { gap: .35rem; }
+  .review-pick { padding: .6rem; }
+  .work div { padding-inline: .55rem; }
+  .review-item h3 { font-size: 1.04rem; }
+  .review-pick span { font-size: .9rem; }
+  .training-stats > div { padding: .7rem; }
+  .snapshot .parts { line-height: 1.25; }
+}
+@media (max-width: 360px) {
+  .review-tab { font-size: .85rem; }
+  .review-links .icon { display: none; }
+  .review-nav .btn { padding-inline: .45rem; }
+  .review-pick { flex-basis: 7rem; }
+}
+.short-exams { align-self: start; padding: 1.4rem; }
+.mini-sizes { display: grid; gap: .8rem; }
+.mini-sizes .btn { padding-inline: .5rem; font-size: 1rem; }
+.short-exams a { display: flex; align-items: center; min-height: 44px; margin-top: .9rem; color: #17578b; font-weight: 600; text-underline-offset: .2rem; }
+.short-exams .quiet { margin-top: 1rem; }
+@media (max-width: 600px) {
+  .ready .actor { display: none; }
+  .ready .row .btn { flex: 1 1 100%; }
+}

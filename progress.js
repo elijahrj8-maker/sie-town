@@ -9,6 +9,49 @@
   function link(href, text, cls) { return el("a", { class: cls || "btn", href: href }, text); }
 
   // ---------------------------------------------------------------- what to work on, and the five signs you're ready
+  function snapshot(d) {
+    // Never infer a guess, a first attempt or recall from an older exam score.
+    var past = d.past.filter(function (p) {
+      return Array.isArray(p.parts) && p.parts.length === 4 && p.parts.every(function (v, i) {
+        return Array.isArray(v) && v[1] === SECTIONS[i].count && Number.isInteger(v[0]) && v[0] >= 0 && v[0] <= v[1];
+      });
+    }).slice(0, 2);
+    var tracked = past.filter(function (p) {
+      return [p.old, p.freshRight, p.guesses, p.freshGuesses, p.guessedRight].every(function (v) { return Number.isInteger(v) && v >= 0 && v <= 75; }) &&
+        p.freshRight <= 75 - p.old && p.freshGuesses <= 75 - p.old && p.guessedRight <= p.guesses;
+    });
+    function total(rows, name) { return rows.reduce(function (sum, p) { return sum + p[name]; }, 0); }
+    function pct(a, n) { return n ? Math.round(100 * a / n) + "%" : "—"; }
+    function stat(label, pair, empty) {
+      return el("div", {}, [el("dt", {}, label), el("dd", {}, [
+        el("b", {}, pct(pair[0], pair[1])), el("small", {}, pair[1] ? pair[0] + " of " + pair[1] : empty)
+      ])]);
+    }
+    var newItems = 75 * tracked.length - total(tracked, "old"), guesses = total(tracked, "guesses");
+    var skills = el("dl", { class: "training-stats" }, [
+      stat("First attempts", d.st.metrics.first, "Answer a new question"),
+      stat("Recall after 7+ days", d.st.metrics.week, "Waiting for a later review"),
+      stat("Unseen exam accuracy", [total(tracked, "freshRight"), newItems], "No new exam items yet"),
+      stat("Guessed on unseen items", [total(tracked, "freshGuesses"), newItems], "No new exam items yet")
+    ]);
+    var parts = past.length ? el("ul", { class: "parts" }, SECTIONS.map(function (s, i) {
+      var correct = past.reduce(function (sum, p) { return sum + p.parts[i][0]; }, 0), of = s.count * past.length;
+      return el("li", {}, [el("span", {}, s.name), el("span", {}, pct(correct, of)),
+        SIE.meter(correct / of, s.name + " " + correct + " of " + of, 100 * correct / of < LEARN.PART ? "weak" : "")]);
+    })) : null;
+    var avg = pct(total(past, "right"), past.length * 75);
+    return el("section", { class: "wrap block card snapshot", "aria-labelledby": "snapshot" }, [
+      el("div", {}, [el("h2", { id: "snapshot" }, "Exam readiness"),
+        el("p", {}, past.length ? "Practice average · " + avg + " over " + (past.length === 1 ? "one exam" : "your last two exams") : "Your scores by section will appear after a full practice exam."),
+        parts]),
+      el("div", {}, [skills, guesses ? el("p", { class: "guess-count" }, "Across all exam questions, you got " + total(tracked, "guessedRight") + " of " + guesses + " guesses right.") : null,
+        el("details", {}, [el("summary", {}, "How these numbers work"),
+        el("p", {}, "First attempts count your first recorded answers to new questions across study and exams. Recall counts answers given without a marked guess after at least seven days away from the same question. Self-ratings and instant retries are excluded."),
+        el("p", {}, "Exam figures use up to two recent full exams. Unseen questions are ones you hadn’t faced on a previous exam. The guess rate includes both correct and incorrect guesses on those questions. New measures start when tracking begins. Your practice results can’t predict a passing score.")]),
+        row([link("review.html", "Daily training", "btn small"), link("exam.html", "Practice exam", "btn small plain")])])
+    ]);
+  }
+
   function focus(d) {
     var weak = LEARN.weak(d.st, d.bests, d.now);
     if (weak.length) return card("focus", "Focus on these next", [SIE.focusList(weak.slice(0, 5)), weak.length > 5 ? el("details", {}, [el("summary", {}, "Show " + (weak.length - 5) + " more"), SIE.focusList(weak.slice(5))]) : null,
@@ -169,7 +212,7 @@
     var d = { now: now, st: st, exam: exam, bests: bests, past: exam.past, asked: tally.asked || Object.keys(bests).length };
     root.replaceChildren(
       el("div", { class: "wrap title" }, [el("h1", {}, "Your progress"), el("p", {}, !d.asked ? "Finish your first lesson to get this page going." : "You've passed " + passed + " of " + LEARN.order().length + " lessons." + (tally.asked ? " You've answered " + many(tally.asked, "different question") + ", and got " + tally.right + " right the last time you saw them." : ""))]),
-      el("div", { class: "wrap two" }, [focus(d), ready(d)]), topics(d), el("div", { class: "wrap two block" }, [scores(d), days(d)]), badges(d), move());
+      snapshot(d), el("div", { class: "wrap two block" }, [focus(d), ready(d)]), topics(d), el("div", { class: "wrap two block" }, [scores(d), days(d)]), badges(d), move());
   }
   addEventListener("storage", function (e) { if (e.key === null || /^sie-(progress|exam|learn)/.test(e.key)) draw(); });      // changed in another tab
   draw();

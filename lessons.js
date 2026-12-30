@@ -836,7 +836,7 @@ window.LESSONS = {
   "idea": "Selling new securities to the public means registering with the SEC, waiting at least 20 days, and giving buyers a prospectus.",
   "summary": [
    "The Securities Act of 1933 covers new issues. It's about full and fair disclosure to investors.",
-   "The 3 phases: pre-filing (no offers, no sales), cooling off (at least 20 days: red herring and indications of interest only), and post-effective (sales allowed, with a final prospectus).",
+   "The 3 phases: pre-filing (no offers, no sales), cooling off (a preliminary prospectus, road shows and nonbinding indications of interest, but no sales), and post-effective (sales allowed, with a final prospectus).",
    "The red herring is the preliminary prospectus. It leaves out the final price and the effective date.",
    "The SEC doesn't approve or guarantee any security. Saying it does is a violation."
   ],
@@ -6627,7 +6627,7 @@ window.LESSONS = {
     "why": "They're a safety contact and have no power over the account."
    },
    {
-    "q": "When must Form CRS be given to a new retail customer?",
+    "q": "When must a broker-dealer deliver Form CRS to a new retail investor?",
     "a": [
      "Within 30 days of the first trade",
      "Only when asked",

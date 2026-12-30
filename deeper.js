@@ -4676,7 +4676,7 @@ window.DEEPER = {
    ],
    [
     "What goes on an order ticket",
-    "The account, the security, buy or sell, how many, the price or order type, the time, and whether it was solicited or used discretion. The firm keeps it for at least three years."
+    "The account, the security, buy or sell, how many, the price or order type, the time, and whether it was solicited or used discretion. The firm keeps it for at least three years. A good-til-canceled (GTC) order remains open until filled, canceled or the firm’s time limit is reached. Splitting an order just to collect extra commissions is prohibited."
    ],
    [
     "Is it discretion?",

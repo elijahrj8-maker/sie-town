@@ -6,11 +6,11 @@
   var STEPS = [
     ["calendar", "Set your exam day", "The study plan splits the lessons, reviews and practice exams over the days you have. No date yet? Pick a pace.", "plan.html", "Make a study plan"],
     ["play", "Do your lessons in five steps", "Guess first, watch the video and see if you were right, read the key points, play the quick game if there is one, then answer five questions. The reading matters: the exam asks about things a short video can't fit.", SIE.link(first), "Open a lesson"],
-    ["review", "Clear your review every day", "The site brings back what you missed the same day, the next day, then further apart. Ten minutes is plenty.", "review.html", "See today's review"],
+    ["review", "Practice a little every day", "Do up to 12 questions at a time. Fix misses today, revisit correct guesses tomorrow and try fresh questions from lessons you’ve started.", "review.html", "See today's review"],
     ["cards", "Learn the words and the numbers", "Flip through the definition cards, and drill the numbers the exam likes to ask about.", "cards.html", "Flip some cards"],
     ["games", "Play when you're tired of reading", "Every game trains something the exam asks for. The Games page suggests one for your weakest topic.", "games.html", "See the games"],
-    ["exam", "Take practice exams, then fix what they show", "Each one is 75 questions in 105 minutes, like the real thing. Afterward, practice the weak spots it lists before you take another.", "exam.html", "Take a practice exam"],
-    ["progress", "Check if you're ready", "Aim for all five signs on the Progress page, including two practice exams at " + LEARN.GOAL + "% or more, and FINRA's own free practice test.", "progress.html#ready", "See the five signs"]];
+    ["exam", "Take practice exams, then fix what they show", "Choose a 75-question exam or a 10- or 20-question mini exam. Mark guesses as you go. Afterward, review your misses and guesses, read the rule and try a related question after the full exam.", "exam.html", "Take a practice exam"],
+    ["progress", "Check if you're ready", "Check first attempts, recall after a week and scores by section. Aim for all five signs, including two full exams at " + LEARN.GOAL + "% or more, and FINRA's own free practice test.", "progress.html#ready", "See the five signs"]];
   root.append(el("div", { class: "wrap title" }, [el("h1", {}, "How to use SIE Town"), el("p", {}, "Follow Mia from picking an exam day to being ready for it.")]),
     el("div", { class: "wrap stage" }, [el("div", { class: "screen" }, video), el("div", { class: "side" }, [el("ol", { class: "how-steps" }, STEPS.map(function (s) {
       return el("li", { class: "card" }, [el("span", { class: "mark" }, SIE.icon(s[0])), el("div", {}, [el("h2", {}, s[1]), el("p", {}, s[2]), el("a", { href: s[3] }, s[4])])]);
